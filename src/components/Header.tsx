@@ -116,21 +116,21 @@ export function Header({ lang }: { lang: Locale }) {
 
       {/* Phone: sticky booking bar at the bottom of the screen */}
       <div
-        className={`fixed inset-x-0 bottom-0 z-30 flex bg-bronze pb-[env(safe-area-inset-bottom)] transition-transform duration-500 ease-(--ease-lux) md:hidden ${
+        className={`fixed inset-x-0 bottom-0 z-30 flex transition-transform duration-500 ease-(--ease-lux) md:hidden ${
           menuOpen ? "translate-y-full" : ""
         }`}
       >
         <button
           type="button"
           onClick={() => dialogRef.current?.showModal()}
-          className="flex-1 py-[1.15rem] text-[0.85rem] font-normal tracking-[0.2em] text-white uppercase active:bg-bronze-dark"
+          className="flex-1 bg-bronze pt-[1.15rem] pb-[calc(1.15rem+env(safe-area-inset-bottom))] text-[0.85rem] font-normal tracking-[0.2em] text-white uppercase active:bg-bronze-dark"
         >
           {ui.bookStay[lang]}
         </button>
         <a
           href={site.phoneHref}
           aria-label={ui.callUs[lang]}
-          className="flex w-[4.5rem] items-center justify-center bg-[#3c3c3b] text-white active:bg-ink"
+          className="flex w-[4.5rem] items-center justify-center bg-[#3c3c3b] pb-[env(safe-area-inset-bottom)] text-white active:bg-ink"
         >
           <IconPhone width={22} height={22} />
         </a>

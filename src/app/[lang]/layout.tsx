@@ -72,7 +72,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
         <main id="main">{children}</main>
         <Footer lang={lang} />
         {/* room for the sticky booking bar on phones */}
-        <div aria-hidden className="h-[3.6rem] bg-forest md:hidden" />
+        <div aria-hidden className="h-[calc(3.6rem+env(safe-area-inset-bottom))] bg-forest md:hidden" />
         <RevealObserver />
       </body>
     </html>
