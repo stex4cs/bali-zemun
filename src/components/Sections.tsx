@@ -1,0 +1,233 @@
+import Link from "next/link";
+import type { CSSProperties, ReactNode } from "react";
+import type { Locale } from "@/lib/i18n";
+import type { Photo as PhotoT } from "@/lib/images";
+import { site } from "@/lib/site";
+import { distances } from "@/content/location";
+import { home, ui } from "@/content/copy";
+import { Photo } from "./Photo";
+import { IconMail, IconPhone, IconPin } from "./Icons";
+
+export function PageHero({
+  photo,
+  lang,
+  kicker,
+  title,
+}: {
+  photo: PhotoT;
+  lang: Locale;
+  kicker: string;
+  title: string;
+}) {
+  return (
+    <section className="relative flex h-[72svh] min-h-[460px] items-end overflow-hidden text-white">
+      <Photo photo={photo} lang={lang} priority className="absolute inset-0" imgClassName="kenburns" />
+      <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/10 to-black/60" />
+      <div className="container-x relative pb-14 md:pb-20">
+        <p className="eyebrow fade-up text-white/85">{kicker}</p>
+        <h1 className="fade-up mt-4 max-w-4xl text-[2.8rem] [animation-delay:120ms] sm:text-6xl md:text-7xl">
+          {title}
+        </h1>
+      </div>
+    </section>
+  );
+}
+
+export function SectionHeading({
+  kicker,
+  title,
+  text,
+  align = "left",
+  light = false,
+}: {
+  kicker?: string;
+  title: string;
+  text?: string;
+  align?: "left" | "center";
+  light?: boolean;
+}) {
+  return (
+    <div className={align === "center" ? "mx-auto max-w-3xl text-center" : "max-w-2xl"} data-reveal>
+      {kicker && <p className={`eyebrow ${light ? "text-bronze" : "text-bronze-dark"}`}>{kicker}</p>}
+      <h2 className={`mt-4 text-[2.3rem] sm:text-5xl md:text-[3.4rem] ${light ? "text-ivory" : ""}`}>{title}</h2>
+      {text && (
+        <p className={`mt-6 text-[1.05rem] leading-relaxed ${light ? "text-ivory/75" : "text-ink/75"}`}>{text}</p>
+      )}
+    </div>
+  );
+}
+
+export function Intro({ kicker, text }: { kicker: string; text: string }) {
+  return (
+    <section className="container-x py-24 md:py-32">
+      <div className="mx-auto max-w-3xl text-center" data-reveal>
+        <p className="eyebrow text-bronze-dark">{kicker}</p>
+        <p className="mt-8 font-display text-[1.4rem] leading-snug text-ink/90 sm:text-[1.7rem] md:text-[1.95rem]">{text}</p>
+      </div>
+    </section>
+  );
+}
+
+/** Image + text block; alternates sides with `reverse`. */
+export function SplitFeature({
+  photo,
+  photo2,
+  lang,
+  kicker,
+  title,
+  text,
+  cta,
+  reverse = false,
+  dark = false,
+  children,
+}: {
+  photo: PhotoT;
+  photo2?: PhotoT;
+  lang: Locale;
+  kicker?: string;
+  title: string;
+  text: string;
+  cta?: { href: string; label: string };
+  reverse?: boolean;
+  dark?: boolean;
+  children?: ReactNode;
+}) {
+  return (
+    <section className={dark ? "bg-forest text-ivory" : ""}>
+      <div className="container-x grid items-center gap-12 py-24 md:grid-cols-12 md:gap-10 md:py-32">
+        <div className={`relative md:col-span-7 ${reverse ? "md:order-2 md:col-start-6" : ""}`} data-reveal>
+          <Photo photo={photo} lang={lang} sizes="(min-width: 768px) 58vw, 100vw" className="aspect-[4/5] sm:aspect-[5/4]" />
+          {photo2 && (
+            <Photo
+              photo={photo2}
+              lang={lang}
+              sizes="(min-width: 768px) 20vw, 40vw"
+              className={`absolute -bottom-10 hidden aspect-[3/4] w-[34%] border-8 md:block ${
+                dark ? "border-forest" : "border-ivory"
+              } ${reverse ? "-left-10" : "-right-10"}`}
+            />
+          )}
+        </div>
+        <div className={`md:col-span-5 ${reverse ? "md:order-1 md:col-start-1 md:pr-10" : "md:pl-14"}`}>
+          <div data-reveal style={{ "--reveal-delay": "120ms" } as CSSProperties}>
+            {kicker && <p className={`eyebrow ${dark ? "text-bronze" : "text-bronze-dark"}`}>{kicker}</p>}
+            <h2 className="mt-4 text-[2.3rem] sm:text-5xl md:text-[3.2rem]">{title}</h2>
+            <p className={`mt-6 text-[1.05rem] leading-relaxed ${dark ? "text-ivory/75" : "text-ink/75"}`}>{text}</p>
+            {children}
+            {cta && (
+              <Link href={cta.href} className={`link-line mt-10 ${dark ? "text-ivory" : "text-ink"}`}>
+                {cta.label}
+              </Link>
+            )}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function FeatureGrid({
+  items,
+  lang,
+  dark = false,
+}: {
+  items: { title: { sr: string; en: string }; text: { sr: string; en: string } }[];
+  lang: Locale;
+  dark?: boolean;
+}) {
+  return (
+    <div className={`grid gap-px sm:grid-cols-2 lg:grid-cols-3 ${dark ? "bg-ivory/15" : "bg-stone"}`}>
+      {items.map((f, i) => (
+        <div
+          key={f.title.en}
+          className={`p-8 md:p-10 ${dark ? "bg-forest" : "bg-ivory"}`}
+          data-reveal
+          style={{ "--reveal-delay": `${(i % 3) * 90}ms` } as CSSProperties}
+        >
+          <p className={`font-display text-lg ${dark ? "text-bronze" : "text-bronze-dark"}`}>{String(i + 1).padStart(2, "0")}</p>
+          <h3 className="mt-3 text-[1.75rem]">{f.title[lang]}</h3>
+          <p className={`mt-3 leading-relaxed ${dark ? "text-ivory/70" : "text-ink/70"}`}>{f.text[lang]}</p>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+export function Distances({ lang }: { lang: Locale }) {
+  return (
+    <ul className="divide-y divide-stone border-y border-stone">
+      {distances.map((d) => (
+        <li key={d.place.en} className="flex items-baseline justify-between gap-6 py-4">
+          <span>{d.place[lang]}</span>
+          <span className="shrink-0 text-sm text-muted">
+            {lang === "sr" ? "cca" : "approx."} {d.km} km · {d.min} min
+          </span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+export function MapEmbed({ lang, className = "" }: { lang: Locale; className?: string }) {
+  return (
+    <div className={`relative overflow-hidden bg-stone ${className}`}>
+      <iframe
+        title={lang === "sr" ? "Mapa — Bali Colosseum Hotel" : "Map — Bali Colosseum Hotel"}
+        src={`${site.mapsEmbed}&hl=${lang === "sr" ? "sr-Latn" : "en"}`}
+        className="absolute inset-0 h-full w-full grayscale-[0.6] contrast-[1.05]"
+        loading="lazy"
+        referrerPolicy="no-referrer-when-downgrade"
+      />
+    </div>
+  );
+}
+
+export function ContactLines({ lang, light = false }: { lang: Locale; light?: boolean }) {
+  const muted = light ? "text-ivory/70" : "text-ink/70";
+  return (
+    <ul className="space-y-4">
+      <li className="flex gap-4">
+        <IconPin className="mt-0.5 shrink-0 text-bronze" />
+        <a href={site.mapsUrl} target="_blank" rel="noopener" className={`${muted} hover:underline`}>
+          {lang === "sr" ? site.address.street : site.address.streetEn}
+          <br />
+          {site.address.postalCode} {site.address.district}, {lang === "sr" ? site.address.city : site.address.cityEn}
+        </a>
+      </li>
+      <li className="flex gap-4">
+        <IconPhone className="mt-0.5 shrink-0 text-bronze" />
+        <a href={site.phoneHref} className={`${muted} hover:underline`}>
+          {site.phone}
+        </a>
+      </li>
+      <li className="flex gap-4">
+        <IconMail className="mt-0.5 shrink-0 text-bronze" />
+        <a href={`mailto:${site.email}`} className={`${muted} hover:underline`}>
+          {site.email}
+        </a>
+      </li>
+    </ul>
+  );
+}
+
+export function CtaBand({ lang, photo }: { lang: Locale; photo: PhotoT }) {
+  return (
+    <section className="relative overflow-hidden text-white">
+      <Photo photo={photo} lang={lang} className="absolute inset-0" />
+      <div className="absolute inset-0 bg-forest/75" />
+      <div className="container-x relative py-28 text-center md:py-36" data-reveal>
+        <p className="eyebrow text-bronze">{site.shortName}</p>
+        <h2 className="mx-auto mt-5 max-w-3xl text-[2.3rem] sm:text-5xl md:text-[3.4rem]">{home.ctaTitle[lang]}</h2>
+        <p className="mx-auto mt-6 max-w-xl text-white/80">{home.ctaText[lang]}</p>
+        <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
+          <a href={site.phoneHref} className="btn btn-primary">
+            <IconPhone width={16} height={16} /> {site.phone}
+          </a>
+          <a href={`mailto:${site.email}`} className="btn btn-outline-light">
+            {ui.writeUs[lang]}
+          </a>
+        </div>
+      </div>
+    </section>
+  );
+}

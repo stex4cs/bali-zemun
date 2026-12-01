@@ -1,0 +1,248 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { BookingForm } from "@/components/BookingForm";
+import { Carousel } from "@/components/Carousel";
+import { HeroSlideshow } from "@/components/HeroSlideshow";
+import { Gallery } from "@/components/Lightbox";
+import { Photo } from "@/components/Photo";
+import { RoomCard } from "@/components/RoomCard";
+import { RoomsFilter } from "@/components/RoomsFilter";
+import { CtaBand, Distances, MapEmbed, SectionHeading, SplitFeature } from "@/components/Sections";
+import { home, pages, ui } from "@/content/copy";
+import { offers } from "@/content/offers";
+import { rooms } from "@/content/rooms";
+import { hasLocale } from "@/lib/i18n";
+import { photos, roomPhotos } from "@/lib/images";
+import { href } from "@/lib/routes";
+import { pageMetadata } from "@/lib/seo";
+import { site } from "@/lib/site";
+
+export async function generateMetadata({ params }: PageProps<"/[lang]">) {
+  const { lang } = await params;
+  if (!hasLocale(lang)) return {};
+  return pageMetadata({
+    lang,
+    route: "home",
+    description:
+      lang === "sr"
+        ? "Wellness i spa hotel sa 4 zvezdice u Zemunu: grejani unutrašnji bazen, sauna, đakuzi, 37 soba i apartmana, restoran, banket sala i besplatan parking. 15 minuta do aerodroma."
+        : "A 4-star wellness and spa hotel in Zemun, Belgrade: heated indoor pool, sauna, jacuzzi, 37 rooms and suites, restaurant, banquet hall and free parking. 15 minutes from the airport.",
+    photo: photos.sauna,
+  });
+}
+
+export default async function Home({ params }: PageProps<"/[lang]">) {
+  const { lang } = await params;
+  if (!hasLocale(lang)) notFound();
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Hotel",
+    name: site.name,
+    url: site.url,
+    telephone: site.phone,
+    email: site.email,
+    starRating: { "@type": "Rating", ratingValue: site.stars },
+    numberOfRooms: site.rooms,
+    checkinTime: site.checkIn,
+    checkoutTime: site.checkOut,
+    petsAllowed: false,
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: site.address.street,
+      addressLocality: "Zemun, Beograd",
+      postalCode: site.address.postalCode,
+      addressCountry: site.address.country,
+    },
+    geo: { "@type": "GeoCoordinates", latitude: site.geo.lat, longitude: site.geo.lng },
+    amenityFeature: ["Indoor pool", "Sauna", "Hot tub", "Spa", "Fitness centre", "Restaurant", "Free parking", "Free WiFi"].map(
+      (name) => ({ "@type": "LocationFeatureSpecification", name, value: true }),
+    ),
+    image: [photos.sauna.src],
+  };
+
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+
+      {/* Hero */}
+      <section className="relative flex h-svh min-h-[620px] flex-col text-white">
+        <HeroSlideshow lang={lang} photos={[photos.sauna, roomPhotos.royalLounge, photos.courtyard, photos.relax]} />
+        <div className="container-x relative z-10 flex flex-1 flex-col items-center justify-center pt-24 pb-36 text-center md:pb-44">
+          <p className="eyebrow fade-up text-white/85">{home.heroKicker[lang]}</p>
+          <h1 className="fade-up mt-6 max-w-5xl text-[2.9rem] leading-[1.04] [animation-delay:150ms] sm:text-6xl md:text-7xl lg:text-[6.2rem]">
+            {home.heroTitle[lang]}
+          </h1>
+          <Link href="#dobrodosli" className="fade-up mt-10 eyebrow flex flex-col items-center gap-3 text-white/80 [animation-delay:400ms] hover:text-white">
+            {ui.discoverMore[lang]}
+            <span className="block h-10 w-px animate-pulse bg-white/70" aria-hidden />
+          </Link>
+        </div>
+        <div className="container-x absolute inset-x-0 bottom-8 z-20 hidden md:block">
+          <div className="fade-up mx-auto max-w-5xl [animation-delay:500ms]">
+            <BookingForm lang={lang} />
+          </div>
+        </div>
+      </section>
+      <div className="bg-sand p-5 md:hidden">
+        <BookingForm lang={lang} />
+      </div>
+
+      {/* Intro */}
+      <section id="dobrodosli" className="container-x scroll-mt-20 py-24 md:py-36">
+        <div className="mx-auto max-w-4xl text-center" data-reveal>
+          <p className="eyebrow text-bronze-dark">{home.introTitle[lang]}</p>
+          <p className="mt-8 font-display text-[1.4rem] leading-snug text-ink/90 sm:text-[1.7rem] md:text-[1.95rem]">{home.introText[lang]}</p>
+          <Link href={href(lang, "wellness")} className="link-line mt-10">
+            {ui.discoverMore[lang]}
+          </Link>
+        </div>
+        <dl className="mx-auto mt-20 grid max-w-5xl grid-cols-2 gap-y-10 border-t border-stone pt-12 md:grid-cols-4" data-reveal>
+          {home.stats.map((s) => (
+            <div key={s.label.en} className="text-center">
+              <dt className="sr-only">{s.label[lang]}</dt>
+              <dd>
+                <span className="block font-display text-5xl text-bronze-dark md:text-6xl">{s.value}</span>
+                <span className="eyebrow mt-3 block text-muted">{s.label[lang]}</span>
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      {/* Offers */}
+      <section className="bg-sand py-24 md:py-32">
+        <div className="container-x">
+          <Carousel
+            lang={lang}
+            header={<SectionHeading kicker={pages.offers.kicker[lang]} title={home.offersTitle[lang]} text={home.offersText[lang]} />}
+          >
+            {offers.map((o) => (
+              <article key={o.id} className="group flex h-full flex-col bg-ivory">
+                <Photo
+                  photo={o.photo}
+                  lang={lang}
+                  sizes="(min-width: 1024px) 32vw, (min-width: 640px) 46vw, 82vw"
+                  className="aspect-[4/3]"
+                  imgClassName="transition-transform duration-[1400ms] ease-(--ease-lux) group-hover:scale-105"
+                />
+                <div className="flex flex-1 flex-col p-7 md:p-8">
+                  <h3 className="text-3xl">{o.title[lang]}</h3>
+                  <p className="mt-4 leading-relaxed text-ink/75">{o.text[lang]}</p>
+                  <Link href={`${href(lang, "offers")}#${o.id}`} className="link-line mt-auto self-start pt-8 text-bronze-dark">
+                    {ui.discoverMore[lang]}
+                  </Link>
+                </div>
+              </article>
+            ))}
+          </Carousel>
+        </div>
+      </section>
+
+      {/* Rooms */}
+      <section className="container-x py-24 md:py-32">
+        <RoomsFilter
+          lang={lang}
+          header={<SectionHeading kicker={pages.rooms.kicker[lang]} title={home.roomsTitle[lang]} text={home.roomsText[lang]} />}
+          items={rooms.map((room) => ({
+            key: room.slug,
+            category: room.category,
+            node: <RoomCard room={room} lang={lang} />,
+          }))}
+        />
+        <div className="mt-14 text-center">
+          <Link href={href(lang, "rooms")} className="btn btn-outline">
+            {ui.viewAllRooms[lang]}
+          </Link>
+        </div>
+      </section>
+
+      {/* Wellness */}
+      <SplitFeature
+        dark
+        lang={lang}
+        photo={photos.sauna}
+        photo2={photos.robe}
+        kicker={pages.wellness.title[lang]}
+        title={home.wellnessTitle[lang]}
+        text={home.wellnessText[lang]}
+        cta={{ href: href(lang, "wellness"), label: ui.discoverMore[lang] }}
+      >
+        <ul className="mt-8 grid grid-cols-2 gap-x-6 gap-y-3 text-sm text-ivory/80">
+          {pages.wellness.features.slice(0, 6).map((f) => (
+            <li key={f.title.en} className="flex items-center gap-3">
+              <span className="h-px w-5 bg-bronze" aria-hidden />
+              {f.title[lang]}
+            </li>
+          ))}
+        </ul>
+      </SplitFeature>
+
+      {/* Dining */}
+      <SplitFeature
+        reverse
+        lang={lang}
+        photo={photos.courtyard}
+        photo2={photos.plated}
+        kicker={pages.dining.title[lang]}
+        title={home.diningTitle[lang]}
+        text={home.diningText[lang]}
+        cta={{ href: href(lang, "dining"), label: ui.discoverMore[lang] }}
+      />
+
+      {/* Events */}
+      <section className="relative flex min-h-[80svh] items-end overflow-hidden text-white">
+        <Photo photo={photos.gala} lang={lang} className="absolute inset-0" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent" />
+        <div className="container-x relative grid gap-8 pt-40 pb-16 md:grid-cols-2 md:items-end md:pb-24" data-reveal>
+          <div>
+            <p className="eyebrow text-bronze">{pages.events.title[lang]}</p>
+            <h2 className="mt-4 text-4xl sm:text-5xl md:text-6xl">{home.eventsTitle[lang]}</h2>
+          </div>
+          <div className="md:pl-10">
+            <p className="leading-relaxed text-white/80">{home.eventsText[lang]}</p>
+            <Link href={href(lang, "events")} className="link-line mt-8 text-white">
+              {ui.discoverMore[lang]}
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Location */}
+      <section className="container-x grid gap-14 py-24 md:grid-cols-12 md:gap-10 md:py-32">
+        <div className="md:col-span-5">
+          <SectionHeading kicker="Altina · Zemun" title={home.locationTitle[lang]} text={home.locationText[lang]} />
+          <div className="mt-10" data-reveal>
+            <p className="eyebrow mb-4 text-muted">{home.distancesTitle[lang]}</p>
+            <Distances lang={lang} />
+            <a href={site.mapsUrl} target="_blank" rel="noopener" className="link-line mt-8">
+              {ui.getDirections[lang]}
+            </a>
+          </div>
+        </div>
+        <div className="md:col-span-7 md:pl-8" data-reveal>
+          <MapEmbed lang={lang} className="h-[420px] md:h-full md:min-h-[560px]" />
+        </div>
+      </section>
+
+      {/* Gallery */}
+      <section className="bg-sand py-24 md:py-32">
+        <div className="container-x">
+          <div className="mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+            <SectionHeading kicker={pages.gallery.kicker[lang]} title={home.galleryTitle[lang]} />
+            <Link href={href(lang, "gallery")} className="link-line self-start md:self-auto">
+              {ui.viewGallery[lang]}
+            </Link>
+          </div>
+          <Gallery
+            lang={lang}
+            layout="strip"
+            items={[photos.sauna, roomPhotos.signatureBed, photos.restaurant, photos.relax, photos.dinnerCouple, roomPhotos.royalLounge].map((photo) => ({ photo }))}
+          />
+        </div>
+      </section>
+
+      <CtaBand lang={lang} photo={photos.lounge} />
+    </>
+  );
+}

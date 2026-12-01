@@ -1,0 +1,199 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
+import type { Locale } from "@/lib/i18n";
+import { href, switchLocalePath } from "@/lib/routes";
+import { site } from "@/lib/site";
+import { nav, ui } from "@/content/copy";
+import { BookingForm } from "./BookingForm";
+import { IconClose, IconMail, IconPhone } from "./Icons";
+import { Logo } from "./Logo";
+
+export function Header({ lang }: { lang: Locale }) {
+  const pathname = usePathname();
+  const [scrolled, setScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const dialogRef = useRef<HTMLDialogElement>(null);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  // Close the menu on navigation.
+  useEffect(() => setMenuOpen(false), [pathname]);
+
+  useEffect(() => {
+    document.documentElement.style.overflow = menuOpen ? "hidden" : "";
+    if (!menuOpen) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setMenuOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [menuOpen]);
+
+  const solid = scrolled && !menuOpen;
+  const other: Locale = lang === "sr" ? "en" : "sr";
+
+  return (
+    <>
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:bg-ivory focus:px-4 focus:py-2"
+      >
+        {ui.skipToContent[lang]}
+      </a>
+      <header
+        className={`fixed inset-x-0 top-0 z-50 transition-[background-color,color,box-shadow,padding] duration-500 ease-(--ease-lux) ${
+          solid
+            ? "bg-ivory/95 text-ink shadow-[0_1px_0_rgba(0,0,0,0.06)] backdrop-blur-md"
+            : "bg-gradient-to-b from-black/45 to-transparent text-white"
+        } ${menuOpen ? "text-white!" : ""}`}
+      >
+        <div className={`container-x grid grid-cols-[1fr_auto_1fr] items-center ${solid ? "py-3" : "py-5"} transition-[padding] duration-500`}>
+          <div className="flex items-center gap-6">
+            <button
+              type="button"
+              onClick={() => setMenuOpen((v) => !v)}
+              aria-expanded={menuOpen}
+              aria-controls="site-menu"
+              className="group flex items-center gap-3"
+            >
+              <span className="relative block h-3 w-7" aria-hidden>
+                <span
+                  className={`absolute left-0 h-px w-full bg-current transition-transform duration-500 ${menuOpen ? "top-1.5 rotate-45" : "top-0"}`}
+                />
+                <span
+                  className={`absolute left-0 h-px bg-current transition-all duration-500 ${menuOpen ? "top-1.5 w-full -rotate-45" : "top-3 w-5 group-hover:w-full"}`}
+                />
+              </span>
+              <span className="eyebrow hidden sm:inline">{menuOpen ? ui.close[lang] : ui.menu[lang]}</span>
+            </button>
+          </div>
+
+          <Link href={href(lang, "home")} aria-label={site.name} className="justify-self-center">
+            <Logo />
+          </Link>
+
+          <div className="flex items-center justify-end gap-4 md:gap-6">
+            <Link
+              href={switchLocalePath(pathname, other)}
+              hrefLang={other}
+              className="eyebrow hidden opacity-80 transition-opacity hover:opacity-100 sm:inline"
+              aria-label={other === "en" ? "English" : "Srpski"}
+            >
+              {other.toUpperCase()}
+            </Link>
+            <a href={site.phoneHref} className="hidden lg:flex items-center gap-2 eyebrow opacity-80 hover:opacity-100" aria-label={ui.callUs[lang]}>
+              <IconPhone width={16} height={16} />
+              <span className="tracking-[0.12em]">{site.phone}</span>
+            </a>
+            <button
+              type="button"
+              onClick={() => dialogRef.current?.showModal()}
+              className={`btn min-h-0! px-4! py-2.5! md:px-6! ${solid ? "btn-primary" : "btn-outline-light"}`}
+            >
+              {ui.book[lang]}
+            </button>
+          </div>
+        </div>
+      </header>
+
+      {/* Full-screen menu */}
+      <div
+        id="site-menu"
+        className={`fixed inset-0 z-40 bg-forest text-ivory transition-[opacity,visibility] duration-700 ease-(--ease-lux) ${
+          menuOpen ? "visible opacity-100" : "invisible opacity-0"
+        }`}
+        aria-hidden={!menuOpen}
+        inert={!menuOpen}
+      >
+        <div className="container-x flex h-full flex-col justify-between overflow-y-auto pt-28 pb-10 md:flex-row md:items-end md:pt-36 md:pb-16">
+          <nav aria-label={ui.menu[lang]}>
+            <ul className="space-y-1 md:space-y-2">
+              {nav.map((item, i) => (
+                <li
+                  key={item.key}
+                  className={`transition-[opacity,transform] duration-700 ease-(--ease-lux) ${menuOpen ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"}`}
+                  style={{ transitionDelay: menuOpen ? `${120 + i * 55}ms` : "0ms" }}
+                >
+                  <Link
+                    href={href(lang, item.key)}
+                    className="font-display text-4xl leading-tight text-ivory/85 transition-colors hover:text-bronze sm:text-5xl md:text-6xl"
+                  >
+                    {item.label[lang]}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <div className="mt-12 space-y-6 text-sm md:mt-0 md:text-right">
+            <div>
+              <p className="eyebrow mb-2 text-bronze">{ui.address[lang]}</p>
+              <p className="text-ivory/80">
+                {lang === "sr" ? site.address.street : site.address.streetEn}
+                <br />
+                {site.address.postalCode} {site.address.district}, {lang === "sr" ? site.address.city : site.address.cityEn}
+              </p>
+            </div>
+            <div>
+              <p className="eyebrow mb-2 text-bronze">{ui.reception[lang]}</p>
+              <a href={site.phoneHref} className="block text-ivory/80 hover:text-ivory">
+                {site.phone}
+              </a>
+              <a href={`mailto:${site.email}`} className="block text-ivory/80 hover:text-ivory">
+                {site.email}
+              </a>
+            </div>
+            <div className="flex gap-4 md:justify-end">
+              <Link href={switchLocalePath(pathname, "sr")} hrefLang="sr" className={`eyebrow ${lang === "sr" ? "text-bronze" : "text-ivory/60 hover:text-ivory"}`}>
+                Srpski
+              </Link>
+              <Link href={switchLocalePath(pathname, "en")} hrefLang="en" className={`eyebrow ${lang === "en" ? "text-bronze" : "text-ivory/60 hover:text-ivory"}`}>
+                English
+              </Link>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Booking panel */}
+      <dialog
+        ref={dialogRef}
+        className="m-0 ml-auto h-dvh max-h-none w-full max-w-md bg-ivory p-0 text-ink backdrop:bg-black/50 backdrop:backdrop-blur-sm"
+        onClick={(e) => e.target === dialogRef.current && dialogRef.current?.close()}
+        aria-labelledby="booking-title"
+      >
+        <div className="flex h-full flex-col p-8 md:p-10">
+          <div className="flex items-start justify-between">
+            <div>
+              <p className="eyebrow text-bronze-dark">{site.shortName}</p>
+              <h2 id="booking-title" className="mt-3 text-4xl">
+                {ui.bookStay[lang]}
+              </h2>
+            </div>
+            <button type="button" onClick={() => dialogRef.current?.close()} aria-label={ui.close[lang]} className="p-2 -mr-2">
+              <IconClose />
+            </button>
+          </div>
+          <div className="mt-10">
+            <BookingForm lang={lang} variant="stacked" onDone={() => dialogRef.current?.close()} />
+            <p className="mt-3 text-xs text-muted">{ui.bookingNote[lang]}</p>
+          </div>
+          <div className="mt-auto border-t border-stone pt-6 text-sm">
+            <p className="eyebrow mb-3 text-muted">{ui.reception[lang]}</p>
+            <a href={site.phoneHref} className="flex items-center gap-3 py-1 hover:text-bronze-dark">
+              <IconPhone width={18} height={18} /> {site.phone}
+            </a>
+            <a href={`mailto:${site.email}`} className="flex items-center gap-3 py-1 hover:text-bronze-dark">
+              <IconMail width={18} height={18} /> {site.email}
+            </a>
+          </div>
+        </div>
+      </dialog>
+    </>
+  );
+}
