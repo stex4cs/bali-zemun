@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useState, type FormEvent } from "react";
+import { useId, useState, useSyncExternalStore, type FormEvent } from "react";
 import type { Locale } from "@/lib/i18n";
 import { useCurrency } from "@/lib/currency";
 import { bookingUrl } from "@/lib/site";
@@ -14,18 +14,19 @@ const addDays = (value: string, days: number) => {
   return iso(d);
 };
 
+const noop = () => () => {};
+
 type Props = { lang: Locale; variant?: "bar" | "stacked"; onDone?: () => void };
 
 export function BookingForm({ lang, variant = "bar", onDone }: Props) {
   const id = useId();
-  const [today, setToday] = useState("");
+  // Today's date on the client only (empty during server render).
+  const today = useSyncExternalStore(noop, () => iso(new Date()), () => "");
   const [checkin, setCheckin] = useState("");
   const [checkout, setCheckout] = useState("");
   const [adults, setAdults] = useState(2);
   const [children, setChildren] = useState(0);
   const currency = useCurrency();
-
-  useEffect(() => setToday(iso(new Date())), []);
 
   function submit(e: FormEvent) {
     e.preventDefault();

@@ -29,7 +29,11 @@ export function Header({ lang }: { lang: Locale }) {
   }, []);
 
   // Close the menu on navigation.
-  useEffect(() => setMenuOpen(false), [pathname]);
+  const [lastPath, setLastPath] = useState(pathname);
+  if (pathname !== lastPath) {
+    setLastPath(pathname);
+    setMenuOpen(false);
+  }
 
   useEffect(() => {
     document.documentElement.style.overflow = menuOpen ? "hidden" : "";
