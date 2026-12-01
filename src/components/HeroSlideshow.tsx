@@ -37,7 +37,7 @@ export function HeroSlideshow({ photos, lang, interval = 6500 }: { photos: Photo
       ))}
       <div className="absolute inset-0 bg-gradient-to-b from-black/35 via-black/15 to-black/55" />
       {photos.length > 1 && (
-        <div className="absolute right-5 bottom-40 z-10 flex flex-col gap-2 md:right-10 md:bottom-36">
+        <div className="absolute right-5 bottom-10 z-10 flex flex-col gap-2 md:right-10 md:bottom-36">
           {photos.map((p, i) => (
             <button
               key={p.src}

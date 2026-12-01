@@ -65,8 +65,15 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       {/* Hero */}
       <section className="relative flex h-svh min-h-[620px] flex-col text-white">
         <HeroSlideshow lang={lang} photos={[photos.sauna, roomPhotos.royalLounge, photos.courtyard, photos.relax]} />
-        <div className="container-x relative z-10 flex flex-1 flex-col items-center justify-center pt-24 pb-36 text-center md:pb-44">
-          <p className="eyebrow fade-up text-white/85">{home.heroKicker[lang]}</p>
+        <div className="container-x relative z-10 flex flex-1 flex-col items-center justify-center pt-24 pb-20 text-center md:pb-44">
+          <p className="eyebrow fade-up text-white/85">
+            {home.heroKicker[lang].split(" · ").map((part, i) => (
+              <span key={part} className={i ? "mt-2 block sm:mt-0 sm:inline" : ""}>
+                {i > 0 && <span className="hidden sm:inline"> · </span>}
+                {part}
+              </span>
+            ))}
+          </p>
           <h1 className="fade-up mt-6 max-w-5xl text-[2.9rem] leading-[1.04] [animation-delay:150ms] sm:text-6xl md:text-7xl lg:text-[6.2rem]">
             {home.heroTitle[lang]}
           </h1>
@@ -81,9 +88,6 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
           </div>
         </div>
       </section>
-      <div className="bg-sand p-5 md:hidden">
-        <BookingForm lang={lang} />
-      </div>
 
       {/* Intro */}
       <section id="dobrodosli" className="container-x scroll-mt-20 py-24 md:py-36">

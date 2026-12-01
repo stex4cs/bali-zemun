@@ -60,14 +60,15 @@ export function Header({ lang }: { lang: Locale }) {
             : "bg-gradient-to-b from-black/45 to-transparent text-white"
         } ${menuOpen ? "text-white!" : ""}`}
       >
-        <div className={`container-x grid grid-cols-[1fr_auto_1fr] items-center ${solid ? "py-3" : "py-5"} transition-[padding] duration-500`}>
-          <div className="flex items-center gap-6">
+        <div className={`container-x flex items-center justify-between md:grid md:grid-cols-[1fr_auto_1fr] ${solid ? "py-3" : "py-5"} transition-[padding] duration-500`}>
+          <div className="order-last flex items-center gap-6 md:order-none">
             <button
               type="button"
               onClick={() => setMenuOpen((v) => !v)}
               aria-expanded={menuOpen}
               aria-controls="site-menu"
-              className="group flex items-center gap-3"
+              aria-label={menuOpen ? ui.close[lang] : ui.menu[lang]}
+              className="group -mr-2 flex items-center gap-3 p-2 md:mr-0 md:p-0"
             >
               <span className="relative block h-3 w-7" aria-hidden>
                 <span
@@ -81,11 +82,11 @@ export function Header({ lang }: { lang: Locale }) {
             </button>
           </div>
 
-          <Link href={href(lang, "home")} aria-label={site.name} className="justify-self-center">
+          <Link href={href(lang, "home")} aria-label={site.name} className="md:justify-self-center">
             <Logo />
           </Link>
 
-          <div className="flex items-center justify-end gap-4 md:gap-6">
+          <div className="hidden items-center justify-end gap-6 md:flex">
             <button
               type="button"
               onClick={() => setPickerOpen(true)}
@@ -105,13 +106,35 @@ export function Header({ lang }: { lang: Locale }) {
             <button
               type="button"
               onClick={() => dialogRef.current?.showModal()}
-              className={`btn min-h-0! px-4! py-2.5! md:px-6! ${solid ? "btn-primary" : "btn-outline-light"}`}
+              className={`btn min-h-0! px-6! py-2.5! ${solid ? "btn-primary" : "btn-outline-light"}`}
             >
               {ui.book[lang]}
             </button>
           </div>
         </div>
       </header>
+
+      {/* Phone: sticky booking bar at the bottom of the screen */}
+      <div
+        className={`fixed inset-x-0 bottom-0 z-30 flex bg-bronze pb-[env(safe-area-inset-bottom)] transition-transform duration-500 ease-(--ease-lux) md:hidden ${
+          menuOpen ? "translate-y-full" : ""
+        }`}
+      >
+        <button
+          type="button"
+          onClick={() => dialogRef.current?.showModal()}
+          className="flex-1 py-[1.15rem] text-[0.85rem] font-normal tracking-[0.2em] text-white uppercase active:bg-bronze-dark"
+        >
+          {ui.bookStay[lang]}
+        </button>
+        <a
+          href={site.phoneHref}
+          aria-label={ui.callUs[lang]}
+          className="flex w-[4.5rem] items-center justify-center bg-[#3c3c3b] text-white active:bg-ink"
+        >
+          <IconPhone width={22} height={22} />
+        </a>
+      </div>
 
       {/* Full-screen menu */}
       <div

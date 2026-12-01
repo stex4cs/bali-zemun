@@ -71,6 +71,8 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
         <Header lang={lang} />
         <main id="main">{children}</main>
         <Footer lang={lang} />
+        {/* room for the sticky booking bar on phones */}
+        <div aria-hidden className="h-[3.6rem] bg-forest md:hidden" />
         <RevealObserver />
       </body>
     </html>
