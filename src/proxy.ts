@@ -1,36 +1,38 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { slugs, type RouteKey } from "@/lib/routes";
+import { defaultLocale, locales, type Locale } from "@/lib/i18n";
+import { prefixedLocales, routeKeys, slugs } from "@/lib/routes";
 
-const srToInternal = new Map<string, string>(
-  (Object.keys(slugs) as RouteKey[])
-    .filter((k) => k !== "home")
-    .map((k) => [slugs[k].sr, slugs[k].en]),
-);
-const internalToSr = new Map<string, string>(
-  [...srToInternal.entries()].map(([sr, internal]) => [internal, sr]),
+// public slug -> internal (english) slug, per locale
+const toInternal = Object.fromEntries(
+  locales.map((lang) => [
+    lang,
+    new Map(routeKeys.filter((k) => k !== "home").map((k) => [slugs[k][lang], slugs[k].en])),
+  ]),
+) as Record<Locale, Map<string, string>>;
+
+const internalToDefault = new Map(
+  routeKeys.filter((k) => k !== "home").map((k) => [slugs[k].en, slugs[k][defaultLocale]]),
 );
 
 export function proxy(request: NextRequest) {
-  const { pathname } = request.nextUrl;
-  const segments = pathname.split("/").filter(Boolean);
+  const segments = request.nextUrl.pathname.split("/").filter(Boolean);
+  const url = request.nextUrl.clone();
 
-  // English: /en/... maps 1:1 to the internal routes.
-  if (segments[0] === "en") return NextResponse.next();
-
-  // Someone typed an internal Serbian URL (/sr/rooms) -> send them to the public one (/sobe).
-  if (segments[0] === "sr") {
+  // Someone typed an internal default-locale URL (/sr/rooms) -> public one (/sobe).
+  if (segments[0] === defaultLocale) {
     const [, first, ...rest] = segments;
-    const url = request.nextUrl.clone();
     url.pathname =
-      "/" + [first ? (internalToSr.get(first) ?? first) : "", ...rest].filter(Boolean).join("/");
+      "/" + [first ? (internalToDefault.get(first) ?? first) : "", ...rest].filter(Boolean).join("/");
     return NextResponse.redirect(url, 308);
   }
 
-  // Serbian public URL -> internal /sr/<english-slug>/...
-  const [first, ...rest] = segments;
-  const url = request.nextUrl.clone();
-  url.pathname =
-    "/sr" + (first ? "/" + [srToInternal.get(first) ?? `__${first}`, ...rest].join("/") : "");
+  const prefix = prefixedLocales.find((l) => l === segments[0]);
+  const lang: Locale = prefix ?? defaultLocale;
+  const [first, ...rest] = prefix ? segments.slice(1) : segments;
+
+  // Unknown slugs get a "__" marker so they 404 instead of exposing internal paths.
+  const internal = first ? (toInternal[lang].get(first) ?? `__${first}`) : "";
+  url.pathname = "/" + [lang, internal, ...rest].filter(Boolean).join("/");
   return NextResponse.rewrite(url);
 }
 

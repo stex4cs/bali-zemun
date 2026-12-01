@@ -28,7 +28,7 @@ export default async function WellnessPage({ params }: PageProps<"/[lang]/wellne
       <section className="bg-forest py-24 text-ivory md:py-32">
         <div className="container-x">
           <div className="mb-14">
-            <SectionHeading light kicker={copy.title[lang]} title={lang === "sr" ? "Sve za telo i duh" : "Everything for body and mind"} />
+            <SectionHeading light kicker={copy.title[lang]} title={copy.featuresTitle[lang]} />
           </div>
           <FeatureGrid dark lang={lang} items={copy.features} />
         </div>
@@ -38,7 +38,7 @@ export default async function WellnessPage({ params }: PageProps<"/[lang]/wellne
         lang={lang}
         photo={photos.relax}
         photo2={photos.facial}
-        kicker={lang === "sr" ? "Dnevni spa" : "Spa day pass"}
+        kicker={copy.dayPassKicker[lang]}
         title={copy.dayPassTitle[lang]}
         text={copy.dayPassText[lang]}
       >

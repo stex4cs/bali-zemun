@@ -1,4 +1,4 @@
-import type { Locale } from "./i18n";
+import { l, type L10n, type Locale } from "./i18n";
 
 /**
  * While the site uses temporary placeholder photos (borrowed from the reference
@@ -18,12 +18,11 @@ export const site = {
   // TODO: confirm the real e-mail address with the hotel.
   email: "info@bali.rs",
   address: {
+    // Official street address — kept in Serbian Latin in every language so it matches GPS/taxi apps.
     street: "Ugrinovački put 22. deo, br. 31",
-    streetEn: "Ugrinovački put 22. deo, No. 31",
     district: "Altina, Zemun",
     postalCode: "11080",
-    city: "Beograd",
-    cityEn: "Belgrade",
+    city: l("Beograd", "Belgrade", "Belgrad", "Белград") as L10n,
     country: "RS",
   },
   geo: { lat: 44.85602, lng: 20.35177 },
@@ -40,11 +39,18 @@ export const site = {
   },
 };
 
+export const currencies = ["EUR", "RSD", "USD", "GBP", "CHF"] as const;
+export type Currency = (typeof currencies)[number];
+export const defaultCurrency: Currency = "EUR";
+
+const bookingLang: L10n = { sr: "sr", en: "en-gb", de: "de", ru: "ru" };
+
 export type BookingQuery = {
   checkin?: string; // YYYY-MM-DD
   checkout?: string;
   adults?: number;
   children?: number;
+  currency?: Currency;
   lang: Locale;
 };
 
@@ -52,13 +58,14 @@ export type BookingQuery = {
  * Where the "Book" buttons send guests. For now this is the hotel's Booking.com
  * listing with the chosen dates prefilled; swap for a direct booking engine later.
  */
-export function bookingUrl({ checkin, checkout, adults = 2, children = 0, lang }: BookingQuery) {
+export function bookingUrl({ checkin, checkout, adults = 2, children = 0, currency, lang }: BookingQuery) {
   const url = new URL("https://www.booking.com/hotel/rs/bali-colosseum.html");
   if (checkin) url.searchParams.set("checkin", checkin);
   if (checkout) url.searchParams.set("checkout", checkout);
   url.searchParams.set("group_adults", String(adults));
   url.searchParams.set("group_children", String(children));
   url.searchParams.set("no_rooms", "1");
-  url.searchParams.set("lang", lang === "sr" ? "sr" : "en-gb");
+  url.searchParams.set("lang", bookingLang[lang]);
+  if (currency) url.searchParams.set("selected_currency", currency);
   return url.toString();
 }

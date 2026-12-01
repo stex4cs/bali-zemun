@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ogLocale, type Locale } from "./i18n";
+import { defaultLocale, hrefLang, locales, ogLocale, type Locale } from "./i18n";
 import type { Photo } from "./images";
 import { href, type RouteKey } from "./routes";
 import { PLACEHOLDER_MODE, site } from "./site";
@@ -25,7 +25,10 @@ export function pageMetadata({
     description,
     alternates: {
       canonical: url(lang),
-      languages: { "sr-Latn": url("sr"), en: url("en"), "x-default": url("sr") },
+      languages: {
+        ...Object.fromEntries(locales.map((l) => [hrefLang[l], url(l)])),
+        "x-default": url(defaultLocale),
+      },
     },
     openGraph: {
       type: "website",

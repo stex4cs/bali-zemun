@@ -3,18 +3,22 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import type { Locale } from "@/lib/i18n";
-import { href, switchLocalePath } from "@/lib/routes";
+import { useCurrency } from "@/lib/currency";
+import { localeNames, type Locale } from "@/lib/i18n";
+import { href } from "@/lib/routes";
 import { site } from "@/lib/site";
 import { nav, ui } from "@/content/copy";
 import { BookingForm } from "./BookingForm";
 import { IconClose, IconMail, IconPhone } from "./Icons";
+import { LanguagePicker } from "./LanguagePicker";
 import { Logo } from "./Logo";
 
 export function Header({ lang }: { lang: Locale }) {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [pickerOpen, setPickerOpen] = useState(false);
+  const currency = useCurrency();
   const dialogRef = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
@@ -36,7 +40,6 @@ export function Header({ lang }: { lang: Locale }) {
   }, [menuOpen]);
 
   const solid = scrolled && !menuOpen;
-  const other: Locale = lang === "sr" ? "en" : "sr";
 
   return (
     <>
@@ -79,14 +82,18 @@ export function Header({ lang }: { lang: Locale }) {
           </Link>
 
           <div className="flex items-center justify-end gap-4 md:gap-6">
-            <Link
-              href={switchLocalePath(pathname, other)}
-              hrefLang={other}
-              className="eyebrow hidden opacity-80 transition-opacity hover:opacity-100 sm:inline"
-              aria-label={other === "en" ? "English" : "Srpski"}
+            <button
+              type="button"
+              onClick={() => setPickerOpen(true)}
+              className="eyebrow hidden items-center gap-2 opacity-80 transition-opacity hover:opacity-100 sm:flex"
+              aria-label={`${ui.language[lang]} / ${ui.currency[lang]}`}
             >
-              {other.toUpperCase()}
-            </Link>
+              <svg aria-hidden viewBox="0 0 24 24" width={15} height={15} fill="none" stroke="currentColor" strokeWidth={1.3}>
+                <circle cx="12" cy="12" r="9" />
+                <path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z" />
+              </svg>
+              {lang.toUpperCase()} · {currency}
+            </button>
             <a href={site.phoneHref} className="hidden lg:flex items-center gap-2 eyebrow opacity-80 hover:opacity-100" aria-label={ui.callUs[lang]}>
               <IconPhone width={16} height={16} />
               <span className="tracking-[0.12em]">{site.phone}</span>
@@ -134,9 +141,9 @@ export function Header({ lang }: { lang: Locale }) {
             <div>
               <p className="eyebrow mb-2 text-bronze">{ui.address[lang]}</p>
               <p className="text-ivory/80">
-                {lang === "sr" ? site.address.street : site.address.streetEn}
+                {site.address.street}
                 <br />
-                {site.address.postalCode} {site.address.district}, {lang === "sr" ? site.address.city : site.address.cityEn}
+                {site.address.postalCode} {site.address.district}, {site.address.city[lang]}
               </p>
             </div>
             <div>
@@ -148,17 +155,18 @@ export function Header({ lang }: { lang: Locale }) {
                 {site.email}
               </a>
             </div>
-            <div className="flex gap-4 md:justify-end">
-              <Link href={switchLocalePath(pathname, "sr")} hrefLang="sr" className={`eyebrow ${lang === "sr" ? "text-bronze" : "text-ivory/60 hover:text-ivory"}`}>
-                Srpski
-              </Link>
-              <Link href={switchLocalePath(pathname, "en")} hrefLang="en" className={`eyebrow ${lang === "en" ? "text-bronze" : "text-ivory/60 hover:text-ivory"}`}>
-                English
-              </Link>
-            </div>
+            <button
+              type="button"
+              onClick={() => setPickerOpen(true)}
+              className="eyebrow inline-flex items-center gap-2 border border-ivory/30 px-4 py-2.5 text-ivory/80 transition-colors hover:border-ivory hover:text-ivory"
+            >
+              {localeNames[lang]} · {currency}
+            </button>
           </div>
         </div>
       </div>
+
+      <LanguagePicker lang={lang} open={pickerOpen} onClose={() => setPickerOpen(false)} />
 
       {/* Booking panel */}
       <dialog

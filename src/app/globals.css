@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-display: var(--font-display-face), "Gilda Display", Georgia, serif;
+  --font-display: var(--font-display-face), var(--font-display-cyrillic), "Gilda Display", Georgia, serif;
   --font-sans: var(--font-jost), "Jost", system-ui, sans-serif;
 }
 

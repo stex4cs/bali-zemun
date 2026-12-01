@@ -51,7 +51,7 @@ export function Footer({ lang }: { lang: Locale }) {
             © 2026 {site.name}. {footer.rights[lang]}
           </p>
           <p>
-            {lang === "sr" ? site.address.street : site.address.streetEn}, {site.address.postalCode} {lang === "sr" ? "Zemun, Beograd" : "Zemun, Belgrade"}
+            {site.address.street}, {site.address.postalCode} Zemun, {site.address.city[lang]}
           </p>
         </div>
       </div>

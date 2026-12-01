@@ -33,7 +33,7 @@ export default async function ContactPage({ params }: PageProps<"/[lang]/contact
           <div className="mt-10 border-t border-stone pt-8 text-sm text-ink/70">
             <p className="eyebrow mb-3 text-muted">{ui.reception[lang]}</p>
             <p>
-              {lang === "sr" ? "Prijava od" : "Check-in from"} {site.checkIn} · {lang === "sr" ? "Odjava do" : "Check-out by"} {site.checkOut}
+              {ui.checkInFrom[lang]} {site.checkIn} · {ui.checkOutBy[lang]} {site.checkOut}
             </p>
           </div>
         </div>

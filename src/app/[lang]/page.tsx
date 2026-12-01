@@ -8,7 +8,7 @@ import { Photo } from "@/components/Photo";
 import { RoomCard } from "@/components/RoomCard";
 import { RoomsFilter } from "@/components/RoomsFilter";
 import { CtaBand, Distances, MapEmbed, SectionHeading, SplitFeature } from "@/components/Sections";
-import { home, pages, ui } from "@/content/copy";
+import { home, meta, pages, ui } from "@/content/copy";
 import { offers } from "@/content/offers";
 import { rooms } from "@/content/rooms";
 import { hasLocale } from "@/lib/i18n";
@@ -23,10 +23,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]">) {
   return pageMetadata({
     lang,
     route: "home",
-    description:
-      lang === "sr"
-        ? "Wellness i spa hotel sa 4 zvezdice u Zemunu: grejani unutrašnji bazen, sauna, đakuzi, 37 soba i apartmana, restoran, banket sala i besplatan parking. 15 minuta do aerodroma."
-        : "A 4-star wellness and spa hotel in Zemun, Belgrade: heated indoor pool, sauna, jacuzzi, 37 rooms and suites, restaurant, banquet hall and free parking. 15 minutes from the airport.",
+    description: meta.homeDescription[lang],
     photo: photos.sauna,
   });
 }

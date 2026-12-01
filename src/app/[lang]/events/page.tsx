@@ -49,13 +49,9 @@ export default async function EventsPage({ params }: PageProps<"/[lang]/events">
         dark
         lang={lang}
         photo={photos.bride}
-        kicker={lang === "sr" ? "Planiranje" : "Planning"}
-        title={lang === "sr" ? "Recite nam šta slavite" : "Tell us what you're celebrating"}
-        text={
-          lang === "sr"
-            ? "Pošaljite nam datum, broj gostiju i vrstu događaja. Pripremićemo predlog menija, raspored sale i ponudu za smeštaj vaših gostiju."
-            : "Send us the date, number of guests and type of event. We'll prepare a menu proposal, room layout and an accommodation offer for your guests."
-        }
+        kicker={copy.planKicker[lang]}
+        title={copy.planTitle[lang]}
+        text={copy.planText[lang]}
       >
         <Link href={href(lang, "contact")} className="btn btn-primary mt-10">
           {ui.enquire[lang]}

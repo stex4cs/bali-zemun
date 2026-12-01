@@ -1,11 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { Gilda_Display, Jost } from "next/font/google";
+import { Gilda_Display, Jost, Prata } from "next/font/google";
 import { notFound } from "next/navigation";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { RevealObserver } from "@/components/Reveal";
 import { hasLocale, htmlLang, locales } from "@/lib/i18n";
 import { PLACEHOLDER_MODE, site } from "@/lib/site";
+import { meta } from "@/content/copy";
 import "../globals.css";
 
 const display = Gilda_Display({
@@ -15,8 +16,16 @@ const display = Gilda_Display({
   display: "swap",
 });
 
+// Gilda has no Cyrillic; Prata (a close match) covers Russian headings.
+const displayCyrillic = Prata({
+  subsets: ["cyrillic"],
+  weight: "400",
+  variable: "--font-display-cyrillic",
+  display: "swap",
+});
+
 const sans = Jost({
-  subsets: ["latin", "latin-ext"],
+  subsets: ["latin", "latin-ext", "cyrillic"],
   weight: ["300", "400", "500"],
   variable: "--font-jost",
   display: "swap",
@@ -30,14 +39,12 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Promise<Metadata> {
   const { lang } = await params;
-  const description =
-    lang === "sr"
-      ? "Bali Colosseum je wellness i spa hotel sa 4 zvezdice u Zemunu (Altina), Beograd: grejani unutrašnji bazen, sauna, đakuzi, 37 soba i apartmana, restoran i besplatan parking."
-      : "Bali Colosseum is a 4-star wellness and spa hotel in Zemun (Altina), Belgrade: heated indoor pool, sauna, jacuzzi, 37 rooms and suites, restaurant and free parking.";
+  if (!hasLocale(lang)) return {};
+  const description = meta.siteDescription[lang];
   return {
     metadataBase: new URL(site.url),
     title: {
-      default: lang === "sr" ? `${site.name} — Wellness & Spa hotel u Zemunu` : `${site.name} — Wellness & Spa hotel in Belgrade`,
+      default: `${site.name} — ${meta.siteTitle[lang]}`,
       template: `%s | ${site.name}`,
     },
     description,
@@ -56,7 +63,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
   if (!hasLocale(lang)) notFound();
 
   return (
-    <html lang={htmlLang[lang]} className={`${display.variable} ${sans.variable}`} suppressHydrationWarning>
+    <html lang={htmlLang[lang]} className={`${display.variable} ${displayCyrillic.variable} ${sans.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
       </head>

@@ -1,13 +1,13 @@
-import type { L10n } from "@/lib/i18n";
+import { l, type L10n } from "@/lib/i18n";
 
 /** Approximate driving distances from the hotel. TODO: double-check with the hotel. */
 export const distances: { place: L10n; km: number; min: number }[] = [
-  { place: { sr: "Aerodrom Nikola Tesla", en: "Nikola Tesla Airport" }, km: 13, min: 15 },
-  { place: { sr: "Centar Zemuna i Gardoš", en: "Zemun centre & Gardoš Tower" }, km: 6, min: 12 },
-  { place: { sr: "Zemunski kej (Dunav)", en: "Zemun Quay (Danube)" }, km: 6, min: 12 },
-  { place: { sr: "Štark Arena", en: "Štark Arena" }, km: 9, min: 14 },
-  { place: { sr: "TC Ušće", en: "Ušće Shopping Centre" }, km: 10, min: 15 },
-  { place: { sr: "Knez Mihailova i Kalemegdan", en: "Knez Mihailova St. & Kalemegdan" }, km: 12, min: 20 },
-  { place: { sr: "Beogradski sajam", en: "Belgrade Fair" }, km: 13, min: 18 },
-  { place: { sr: "Ada Ciganlija", en: "Ada Ciganlija" }, km: 14, min: 20 },
+  { place: l("Aerodrom Nikola Tesla", "Nikola Tesla Airport", "Flughafen Nikola Tesla", "Аэропорт имени Николы Теслы"), km: 13, min: 15 },
+  { place: l("Centar Zemuna i Gardoš", "Zemun centre & Gardoš Tower", "Zentrum Zemun & Gardoš-Turm", "Центр Земуна и башня Гардош"), km: 6, min: 12 },
+  { place: l("Zemunski kej (Dunav)", "Zemun Quay (Danube)", "Kai von Zemun (Donau)", "Набережная Земуна (Дунай)"), km: 6, min: 12 },
+  { place: l("Štark Arena", "Štark Arena", "Štark Arena", "Штарк Арена"), km: 9, min: 14 },
+  { place: l("TC Ušće", "Ušće Shopping Centre", "Einkaufszentrum Ušće", "ТЦ Ушће"), km: 10, min: 15 },
+  { place: l("Knez Mihailova i Kalemegdan", "Knez Mihailova St. & Kalemegdan", "Knez-Mihailova-Straße & Kalemegdan", "Улица Князя Михаила и Калемегдан"), km: 12, min: 20 },
+  { place: l("Beogradski sajam", "Belgrade Fair", "Belgrader Messe", "Белградская ярмарка"), km: 13, min: 18 },
+  { place: l("Ada Ciganlija", "Ada Ciganlija", "Ada Ciganlija", "Ада Циганлия"), km: 14, min: 20 },
 ];

@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useState, type FormEvent } from "react";
 import type { Locale } from "@/lib/i18n";
+import { useCurrency } from "@/lib/currency";
 import { bookingUrl } from "@/lib/site";
 import { ui } from "@/content/copy";
 
@@ -22,12 +23,13 @@ export function BookingForm({ lang, variant = "bar", onDone }: Props) {
   const [checkout, setCheckout] = useState("");
   const [adults, setAdults] = useState(2);
   const [children, setChildren] = useState(0);
+  const currency = useCurrency();
 
   useEffect(() => setToday(iso(new Date())), []);
 
   function submit(e: FormEvent) {
     e.preventDefault();
-    window.open(bookingUrl({ checkin, checkout, adults, children, lang }), "_blank", "noopener");
+    window.open(bookingUrl({ checkin, checkout, adults, children, currency, lang }), "_blank", "noopener");
     onDone?.();
   }
 

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
-import type { Locale } from "@/lib/i18n";
+import { htmlLang, type L10n, type Locale } from "@/lib/i18n";
 import type { Photo as PhotoT } from "@/lib/images";
 import { site } from "@/lib/site";
 import { distances } from "@/content/location";
@@ -131,7 +131,7 @@ export function FeatureGrid({
   lang,
   dark = false,
 }: {
-  items: { title: { sr: string; en: string }; text: { sr: string; en: string } }[];
+  items: { title: L10n; text: L10n }[];
   lang: Locale;
   dark?: boolean;
 }) {
@@ -160,7 +160,7 @@ export function Distances({ lang }: { lang: Locale }) {
         <li key={d.place.en} className="flex items-baseline justify-between gap-6 py-4">
           <span>{d.place[lang]}</span>
           <span className="shrink-0 text-sm text-muted">
-            {lang === "sr" ? "cca" : "approx."} {d.km} km · {d.min} min
+            {ui.approx[lang]} {d.km} km · {d.min} min
           </span>
         </li>
       ))}
@@ -172,8 +172,8 @@ export function MapEmbed({ lang, className = "" }: { lang: Locale; className?: s
   return (
     <div className={`relative overflow-hidden bg-stone ${className}`}>
       <iframe
-        title={lang === "sr" ? "Mapa — Bali Colosseum Hotel" : "Map — Bali Colosseum Hotel"}
-        src={`${site.mapsEmbed}&hl=${lang === "sr" ? "sr-Latn" : "en"}`}
+        title={`${ui.mapTitle[lang]} — ${site.name}`}
+        src={`${site.mapsEmbed}&hl=${htmlLang[lang]}`}
         className="absolute inset-0 h-full w-full grayscale-[0.6] contrast-[1.05]"
         loading="lazy"
         referrerPolicy="no-referrer-when-downgrade"
@@ -189,9 +189,9 @@ export function ContactLines({ lang, light = false }: { lang: Locale; light?: bo
       <li className="flex gap-4">
         <IconPin className="mt-0.5 shrink-0 text-bronze" />
         <a href={site.mapsUrl} target="_blank" rel="noopener" className={`${muted} hover:underline`}>
-          {lang === "sr" ? site.address.street : site.address.streetEn}
+          {site.address.street}
           <br />
-          {site.address.postalCode} {site.address.district}, {lang === "sr" ? site.address.city : site.address.cityEn}
+          {site.address.postalCode} {site.address.district}, {site.address.city[lang]}
         </a>
       </li>
       <li className="flex gap-4">

@@ -1,12 +1,12 @@
-import type { Locale } from "./i18n";
+import { defaultLocale, locales, type Locale } from "./i18n";
 
 /**
  * Public URLs:
  *   Serbian (default) lives at the root:  /sobe, /restoran, /kontakt ...
- *   English lives under /en:              /en/rooms, /en/dining ...
+ *   Other languages live under a prefix:  /en/rooms, /de/zimmer, /ru/nomera ...
  *
  * Internally every page is rendered from app/[lang]/<english-slug>.
- * src/proxy.ts rewrites the Serbian public URLs to /sr/<english-slug>.
+ * src/proxy.ts rewrites the public URLs to /<lang>/<english-slug>.
  */
 export type RouteKey =
   | "home"
@@ -19,25 +19,28 @@ export type RouteKey =
   | "contact";
 
 export const slugs: Record<RouteKey, Record<Locale, string>> = {
-  home: { sr: "", en: "" },
-  rooms: { sr: "sobe", en: "rooms" },
-  wellness: { sr: "wellness-spa", en: "wellness-spa" },
-  dining: { sr: "restoran", en: "dining" },
-  events: { sr: "dogadjaji", en: "events" },
-  offers: { sr: "ponude", en: "offers" },
-  gallery: { sr: "galerija", en: "gallery" },
-  contact: { sr: "kontakt", en: "contact" },
+  home: { sr: "", en: "", de: "", ru: "" },
+  rooms: { sr: "sobe", en: "rooms", de: "zimmer", ru: "nomera" },
+  wellness: { sr: "wellness-spa", en: "wellness-spa", de: "wellness-spa", ru: "wellness-spa" },
+  dining: { sr: "restoran", en: "dining", de: "restaurant", ru: "restoran" },
+  events: { sr: "dogadjaji", en: "events", de: "veranstaltungen", ru: "meropriyatiya" },
+  offers: { sr: "ponude", en: "offers", de: "angebote", ru: "predlozheniya" },
+  gallery: { sr: "galerija", en: "gallery", de: "galerie", ru: "galereya" },
+  contact: { sr: "kontakt", en: "contact", de: "kontakt", ru: "kontakty" },
 };
+
+export const routeKeys = Object.keys(slugs) as RouteKey[];
 
 /** Internal folder name under app/[lang] for each route. */
 export const internalSlug = (key: RouteKey) => slugs[key].en;
 
+/** Locales that use a URL prefix (everything except the default). */
+export const prefixedLocales = locales.filter((l) => l !== defaultLocale);
+
 export function href(lang: Locale, key: RouteKey, sub?: string): string {
-  const parts = [lang === "en" ? "en" : "", slugs[key][lang], sub].filter(Boolean);
+  const parts = [lang === defaultLocale ? "" : lang, slugs[key][lang], sub].filter(Boolean);
   return "/" + parts.join("/");
 }
-
-const keys = Object.keys(slugs) as RouteKey[];
 
 /** Parse a public pathname into locale, route key and optional sub-path. */
 export function parsePublicPath(pathname: string): {
@@ -46,14 +49,15 @@ export function parsePublicPath(pathname: string): {
   sub?: string;
 } {
   const segments = pathname.split("/").filter(Boolean);
-  let lang: Locale = "sr";
-  if (segments[0] === "en") {
-    lang = "en";
+  let lang: Locale = defaultLocale;
+  const prefix = prefixedLocales.find((l) => l === segments[0]);
+  if (prefix) {
+    lang = prefix;
     segments.shift();
   }
   const [first, ...rest] = segments;
   if (!first) return { lang, key: "home" };
-  const key = keys.find((k) => k !== "home" && slugs[k][lang] === first) ?? null;
+  const key = routeKeys.find((k) => k !== "home" && slugs[k][lang] === first) ?? null;
   return { lang, key, sub: rest.join("/") || undefined };
 }
 
