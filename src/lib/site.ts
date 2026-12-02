@@ -1,9 +1,9 @@
 import { l, type L10n, type Locale } from "./i18n";
 
 /**
- * While the site uses temporary placeholder photos (borrowed from the reference
- * site), keep this `true`: every page is marked noindex and robots.txt blocks
- * crawlers. Flip to `false` once the real Bali photos are in place.
+ * While `true`, every page is marked noindex and robots.txt blocks crawlers.
+ * Real hotel photos are in place; flip to `false` once the remaining content
+ * (e-mail, room sizes, offers) is confirmed and the site goes live on bali.rs.
  */
 export const PLACEHOLDER_MODE = true;
 

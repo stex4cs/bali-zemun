@@ -8,12 +8,12 @@ import { photos } from "@/lib/images";
 import { pageMetadata } from "@/lib/seo";
 
 const copy = pages.dining;
-const venuePhotos = [photos.restaurant, photos.barEvening, photos.terraceLunch, photos.tea];
+const venuePhotos = [photos.restaurant, photos.caveLounge, photos.lobby2, photos.table];
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/dining">) {
   const { lang } = await params;
   if (!hasLocale(lang)) return {};
-  return pageMetadata({ lang, route: "dining", title: copy.title[lang], description: copy.metaDescription[lang], photo: photos.courtyard });
+  return pageMetadata({ lang, route: "dining", title: copy.title[lang], description: copy.metaDescription[lang], photo: photos.restaurant2 });
 }
 
 export default async function DiningPage({ params }: PageProps<"/[lang]/dining">) {
@@ -22,7 +22,7 @@ export default async function DiningPage({ params }: PageProps<"/[lang]/dining">
 
   return (
     <>
-      <PageHero lang={lang} photo={photos.courtyard} kicker={copy.kicker[lang]} title={copy.title[lang]} />
+      <PageHero lang={lang} photo={photos.restaurant2} kicker={copy.kicker[lang]} title={copy.title[lang]} />
       <Intro kicker={copy.kicker[lang]} text={copy.intro[lang]} />
 
       <section className="container-x grid gap-x-10 gap-y-20 pb-28 md:grid-cols-2 md:pb-36">
@@ -41,12 +41,12 @@ export default async function DiningPage({ params }: PageProps<"/[lang]/dining">
           <Gallery
             lang={lang}
             layout="strip"
-            items={[photos.dinnerCouple, photos.plated, photos.dessert, photos.dinnerFish, photos.breakfastTable, photos.barCouple].map((photo) => ({ photo }))}
+            items={[photos.restaurant3, photos.fireplace, photos.table2, photos.bar, photos.restaurant, photos.table].map((photo) => ({ photo }))}
           />
         </div>
       </section>
 
-      <CtaBand lang={lang} photo={photos.lounge} />
+      <CtaBand lang={lang} photo={photos.fireplace} />
     </>
   );
 }

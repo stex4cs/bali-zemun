@@ -1,5 +1,5 @@
 import { l, type L10n } from "@/lib/i18n";
-import { photos, type Photo } from "@/lib/images";
+import { photos, roomPhotos, type Photo } from "@/lib/images";
 
 export type Offer = {
   id: string;
@@ -31,7 +31,7 @@ export const offers: Offer[] = [
       ["2 Nächte mit Frühstück", "Pool, Sauna und Whirlpool ohne Limit", "30 Minuten Massage pro Person", "Später Check-out bis 13 Uhr (wenn frei)"],
       ["2 ночи с завтраком", "Бассейн, сауна и джакузи без ограничений", "Массаж 30 минут каждому", "Поздний выезд до 13:00 (если есть возможность)"],
     ),
-    photo: photos.robe,
+    photo: photos.poolLoungers,
   },
   {
     id: "romantic-escape",
@@ -48,7 +48,7 @@ export const offers: Offer[] = [
       ["Eine Nacht in der Suite mit Spa-Zugang", "Das Spa nur für Sie zwei", "Sekt und Obst im Zimmer", "Abendessen für zwei"],
       ["Ночь в люксе с доступом в спа", "Спа только для вас двоих", "Игристое и фрукты в номере", "Ужин на двоих"],
     ),
-    photo: photos.suiteLife,
+    photo: roomPhotos.spaSuite2,
   },
   {
     id: "spa-day",
@@ -65,24 +65,24 @@ export const offers: Offer[] = [
       ["Pool, Sauna und Whirlpool", "Bademantel, Handtücher und Hausschuhe", "Ein Erfrischungsgetränk", "Massage auf Wunsch, mit Termin"],
       ["Бассейн, сауна и джакузи", "Халат, полотенца и тапочки", "Освежающий напиток", "Массаж по желанию, по записи"],
     ),
-    photo: photos.relax,
+    photo: photos.cave2,
   },
   {
     id: "family",
     title: l("Porodični odmor", "Family break", "Familienurlaub", "Семейный отдых"),
     text: l(
-      "Velika soba za celu porodicu, bazen koji deca obožavaju i besplatan parking. Mališani do 5 godina ne plaćaju.",
-      "A big room for the whole family, a pool the kids won't want to leave and free parking. Little ones under 5 stay free.",
-      "Ein großes Zimmer für die ganze Familie, ein Pool, aus dem die Kinder nicht mehr raus wollen, und kostenloses Parken. Kinder unter 5 zahlen nichts.",
-      "Большой номер для всей семьи, бассейн, из которого детей не вытащишь, и бесплатная парковка. Малыши до 5 лет бесплатно.",
+      "Velika soba za celu porodicu i bazen koji deca obožavaju. Mališani do 5 godina ne plaćaju.",
+      "A big room for the whole family and a pool the kids won't want to leave. Little ones under 5 stay free.",
+      "Ein großes Zimmer für die ganze Familie und ein Pool, aus dem die Kinder nicht mehr raus wollen. Kinder unter 5 zahlen nichts.",
+      "Большой номер для всей семьи и бассейн, из которого детей не вытащишь. Малыши до 5 лет бесплатно.",
     ),
     includes: items(
-      ["Četvorokrevetna soba do 45 m²", "Deca do 5 godina besplatno", "Bazen za celu porodicu", "Besplatan parking"],
-      ["Family room up to 45 m²", "Kids under 5 stay free", "Pool for the whole family", "Free parking"],
-      ["Familienzimmer bis 45 m²", "Kinder unter 5 kostenlos", "Pool für die ganze Familie", "Kostenloses Parken"],
-      ["Семейный номер до 45 м²", "Дети до 5 лет бесплатно", "Бассейн для всей семьи", "Бесплатная парковка"],
+      ["Četvorokrevetna soba do 45 m²", "Deca do 5 godina besplatno", "Bazen za celu porodicu", "Besplatan Wi-Fi"],
+      ["Family room up to 45 m²", "Kids under 5 stay free", "Pool for the whole family", "Free Wi-Fi"],
+      ["Familienzimmer bis 45 m²", "Kinder unter 5 kostenlos", "Pool für die ganze Familie", "Kostenloses WLAN"],
+      ["Семейный номер до 45 м²", "Дети до 5 лет бесплатно", "Бассейн для всей семьи", "Бесплатный Wi-Fi"],
     ),
-    photo: photos.family,
+    photo: roomPhotos.premium1,
   },
   {
     id: "business",
@@ -94,11 +94,11 @@ export const offers: Offer[] = [
       "До аэропорта и ярмарки около пятнадцати минут. Быстрый Wi-Fi, тихий номер, а после встреч сауна.",
     ),
     includes: items(
-      ["Prevoz sa aerodroma (uz doplatu)", "Raniji doručak ako vam treba", "Besplatan parking i Wi-Fi", "Bazen i sauna"],
-      ["Airport pick-up (extra charge)", "Early breakfast if you need it", "Free parking and Wi-Fi", "Pool and sauna"],
-      ["Flughafentransfer (gegen Aufpreis)", "Frühes Frühstück, wenn nötig", "Kostenlos Parken und WLAN", "Pool und Sauna"],
-      ["Трансфер из аэропорта (за доплату)", "Ранний завтрак, если нужно", "Бесплатные парковка и Wi-Fi", "Бассейн и сауна"],
+      ["Prevoz sa aerodroma (uz doplatu)", "Raniji doručak ako vam treba", "Besplatan Wi-Fi", "Bazen i sauna"],
+      ["Airport pick-up (extra charge)", "Early breakfast if you need it", "Free Wi-Fi", "Pool and sauna"],
+      ["Flughafentransfer (gegen Aufpreis)", "Frühes Frühstück, wenn nötig", "Kostenloses WLAN", "Pool und Sauna"],
+      ["Трансфер из аэропорта (за доплату)", "Ранний завтрак, если нужно", "Бесплатный Wi-Fi", "Бассейн и сауна"],
     ),
-    photo: photos.business,
+    photo: roomPhotos.standard1,
   },
 ];

@@ -40,7 +40,7 @@ export function Footer({ lang }: { lang: Locale }) {
           <ul className="space-y-3 text-ivory/70">
             <li>{footer.checkInOut[lang]}</li>
             <li>{ui.reception[lang]}</li>
-            <li>{footer.parking[lang]}</li>
+            <li>{footer.wifi[lang]}</li>
             <li>{footer.pets[lang]}</li>
           </ul>
         </div>

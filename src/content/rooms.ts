@@ -55,7 +55,7 @@ export type Room = {
 
 /**
  * Room types and sizes follow the hotel's current OTA listings.
- * TODO: confirm sizes, occupancy and bed setup with the hotel.
+ * TODO: confirm sizes, occupancy, bed setup — and which real room each photo set shows — with the hotel.
  */
 export const rooms: Room[] = [
   {
@@ -78,7 +78,7 @@ export const rooms: Room[] = [
       "Хороший вариант для пар и тех, кто приехал по работе. Двуспальная кровать, рабочий стол, кондиционер и ванная с душем. Выспитесь как следует, а утром до аэропорта пятнадцать минут, до центра двадцать.",
     ),
     highlights: list("ac", "tv", "minibar", "safe", "desk", "wifi"),
-    photos: [r.superior, r.superiorBath, r.twin],
+    photos: [r.standard1, r.standard2, r.standard3],
   },
   {
     slug: "double-with-sauna",
@@ -100,7 +100,7 @@ export const rooms: Room[] = [
       "Для тех, кто любит сауну, но не любит толпу. Сауна прямо в номере, и она только ваша. После неё ждут халат, тапочки и большая удобная кровать.",
     ),
     highlights: list("privateSauna", "robes", "ac", "tv", "minibar", "wifi"),
-    photos: [r.corner, r.cornerBath, r.kingBath],
+    photos: [r.sauna1, r.sauna2, r.sauna3],
   },
   {
     slug: "triple",
@@ -122,7 +122,7 @@ export const rooms: Room[] = [
       "Номер на 30 м² с двуспальной кроватью и диваном-кроватью. Места столько, что никто не спотыкается о чемоданы, ванная с душем.",
     ),
     highlights: list("sofa", "ac", "tv", "minibar", "safe", "wifi"),
-    photos: [r.twin, r.twinBath, r.deluxeBed],
+    photos: [r.triple1, r.triple2, r.triple3],
   },
   {
     slug: "deluxe-quadruple",
@@ -144,7 +144,7 @@ export const rooms: Room[] = [
       "Создан для семей: большой, светлый, несколько кроватей и дополнительный туалет, чтобы утром не стоять в очереди. Дети до 5 лет спят бесплатно в детской кроватке.",
     ),
     highlights: list("extraToilet", "sofa", "ac", "tv", "minibar", "cot"),
-    photos: [r.deluxeBed, r.deluxeBath, r.suiteLounge],
+    photos: [r.deluxe1, r.deluxe2, r.deluxe3],
   },
   {
     slug: "premium-quadruple",
@@ -166,7 +166,7 @@ export const rooms: Room[] = [
       "Большой номер с кроватью king-size, ещё одной двуспальной кроватью и диваном. Есть зона отдыха, можно вечером и в карты сыграть. Отлично для семьи или двух пар.",
     ),
     highlights: list("king", "seating", "extraToilet", "ac", "tv", "minibar"),
-    photos: [r.kingBed, r.kingBath, r.suiteLounge2],
+    photos: [r.premium1, r.premium2, r.premium3],
   },
   {
     slug: "junior-suite-spa",
@@ -188,7 +188,7 @@ export const rooms: Room[] = [
       "Люкс для пар, которым хочется тишины. В стоимость входит время в спа, когда там никого нет: только вы, тёплая вода и покой.",
     ),
     highlights: list("privateSpa", "robes", "ac", "tv", "minibar", "wifi"),
-    photos: [r.suite, r.cornerSuiteBath, r.cornerSuiteLounge],
+    photos: [r.junior1, r.junior2, r.junior3],
   },
   {
     slug: "suite-spa",
@@ -210,7 +210,7 @@ export const rooms: Room[] = [
       "Просторный люкс с отдельной гостиной, в нём удобно и надолго. К нему прилагается приватное время в спа. Хорошо на годовщину или на выходные, когда хочется просто отдохнуть.",
     ),
     highlights: list("privateSpa", "livingRoom", "robes", "ac", "tv", "minibar"),
-    photos: [r.cornerSuiteLounge, r.signatureBed, r.shower],
+    photos: [r.spaSuite1, r.spaSuite2, r.spaSuite3],
   },
   {
     slug: "royal-suite",
@@ -232,7 +232,7 @@ export const rooms: Room[] = [
       "Люкс для тех, кто любит, чтобы было красиво. Большая кровать king-size, салон с диваном и много приятных мелочей. Поместятся и четверо.",
     ),
     highlights: list("king", "lounge", "robes", "ac", "tv", "minibar"),
-    photos: [r.royalLounge, r.royalBed, r.royalBath],
+    photos: [r.royal1, r.royal2, r.royal3],
   },
   {
     slug: "presidential-suite",
@@ -254,7 +254,7 @@ export const rooms: Room[] = [
       "Самый большой люкс после того, что с бассейном. Две спальные зоны с кроватями king-size, большой салон и обеденная зона. Сауна и еда в номер уже входят в цену, так что ни о чём не надо думать.",
     ),
     highlights: list("saunaIncl", "roomServiceIncl", "dining", "lounge", "twoKing", "tv"),
-    photos: [r.royalDining, r.royalBed2, r.signatureLounge],
+    photos: [r.presidential1, r.presidential2, r.presidential3],
   },
   {
     slug: "suite-private-pool",
@@ -276,7 +276,7 @@ export const rooms: Room[] = [
       "Наше самое особенное жильё: 200 м² со своим бассейном, сауной и большим салоном. Для дня рождения, годовщины, предложения руки и сердца или когда просто хочется, чтобы никто не беспокоил.",
     ),
     highlights: list("privatePool", "sauna", "roomService", "lounge", "king", "robes"),
-    photos: [r.signatureLounge, r.signatureBed, r.signatureBath],
+    photos: [r.white1, r.white2, r.white3],
   },
 ];
 

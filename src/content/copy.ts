@@ -60,6 +60,7 @@ export const ui = {
   mapTitle: l("Mapa", "Map", "Karte", "Карта"),
   checkInFrom: l("Prijava od", "Check-in from", "Check-in ab", "Заезд с"),
   checkOutBy: l("Odjava do", "Check-out by", "Check-out bis", "Выезд до"),
+  hotel: l("Hotel", "Hotel", "Hotel", "Отель"),
   pickerTitle: l("Izaberite jezik i valutu", "Select language and currency", "Sprache und Währung", "Язык и валюта"),
   language: l("Jezik", "Language", "Sprache", "Язык"),
   currency: l("Valuta", "Currency", "Währung", "Валюта"),
@@ -82,7 +83,7 @@ export const footer = {
     "Check-in ab 13 Uhr, Check-out bis 11 Uhr",
     "Заезд с 13:00, выезд до 11:00",
   ),
-  parking: l("Parking je besplatan", "Free parking", "Parken kostenlos", "Парковка бесплатная"),
+  wifi: l("Wi-Fi je besplatan", "Free Wi-Fi", "WLAN kostenlos", "Wi-Fi бесплатный"),
   pets: l("Ljubimci, nažalost, ne mogu", "Sorry, no pets", "Haustiere leider nicht erlaubt", "С животными, к сожалению, нельзя"),
   rights: l("Sva prava zadržana.", "All rights reserved.", "Alle Rechte vorbehalten.", "Все права защищены."),
 };
@@ -95,16 +96,16 @@ export const meta = {
     "Отель с бассейном и спа в Белграде",
   ),
   siteDescription: l(
-    "Bali Colosseum je hotel sa 4 zvezdice na Altini u Zemunu. Grejani bazen, sauna, đakuzi, 37 soba i apartmana, restoran i besplatan parking.",
-    "Bali Colosseum is a 4-star hotel in Altina, Zemun (Belgrade). Heated indoor pool, sauna, jacuzzi, 37 rooms and suites, a restaurant and free parking.",
-    "Das Bali Colosseum ist ein 4-Sterne-Hotel in Altina, Zemun (Belgrad). Beheiztes Hallenbad, Sauna, Whirlpool, 37 Zimmer und Suiten, Restaurant und kostenlose Parkplätze.",
-    "Bali Colosseum — отель 4* в районе Алтина, Земун (Белград). Бассейн с подогревом, сауна, джакузи, 37 номеров, ресторан и бесплатная парковка.",
+    "Bali Colosseum je hotel sa 4 zvezdice na Altini u Zemunu. Grejani bazen, sauna, đakuzi, 37 soba i apartmana, restoran i teretana sa bokserskim ringom.",
+    "Bali Colosseum is a 4-star hotel in Altina, Zemun (Belgrade). Heated indoor pool, sauna, jacuzzi, 37 rooms and suites, a restaurant and a gym with a boxing ring.",
+    "Das Bali Colosseum ist ein 4-Sterne-Hotel in Altina, Zemun (Belgrad). Beheiztes Hallenbad, Sauna, Whirlpool, 37 Zimmer und Suiten, Restaurant und Fitnessraum mit Boxring.",
+    "Bali Colosseum — отель 4* в районе Алтина, Земун (Белград). Бассейн с подогревом, сауна, джакузи, 37 номеров, ресторан и тренажёрный зал с боксёрским рингом.",
   ),
   homeDescription: l(
-    "Hotel sa 4 zvezdice u Zemunu: grejani bazen, sauna, đakuzi, 37 soba i apartmana, restoran, sala za proslave i besplatan parking. Petnaest minuta do aerodroma.",
-    "4-star hotel in Zemun, Belgrade: heated indoor pool, sauna, jacuzzi, 37 rooms and suites, restaurant, banquet hall and free parking. Fifteen minutes from the airport.",
-    "4-Sterne-Hotel in Zemun, Belgrad: beheiztes Hallenbad, Sauna, Whirlpool, 37 Zimmer und Suiten, Restaurant, Festsaal und kostenlose Parkplätze. 15 Minuten zum Flughafen.",
-    "Отель 4* в Земуне, Белград: бассейн с подогревом, сауна, джакузи, 37 номеров, ресторан, банкетный зал и бесплатная парковка. 15 минут до аэропорта.",
+    "Hotel sa 4 zvezdice u Zemunu: grejani bazen, sauna, đakuzi, 37 soba i apartmana, restoran, sala za proslave i teretana sa ringom. Petnaest minuta do aerodroma.",
+    "4-star hotel in Zemun, Belgrade: heated indoor pool, sauna, jacuzzi, 37 rooms and suites, restaurant, banquet hall and a gym with a boxing ring. Fifteen minutes from the airport.",
+    "4-Sterne-Hotel in Zemun, Belgrad: beheiztes Hallenbad, Sauna, Whirlpool, 37 Zimmer und Suiten, Restaurant, Festsaal und Fitnessraum mit Boxring. 15 Minuten zum Flughafen.",
+    "Отель 4* в Земуне, Белград: бассейн с подогревом, сауна, джакузи, 37 номеров, ресторан, банкетный зал и тренажёрный зал с рингом. 15 минут до аэропорта.",
   ),
 };
 
@@ -118,10 +119,10 @@ export const home = {
   ),
   introTitle: l("Dobro došli u Bali Colosseum", "Welcome to Bali Colosseum", "Willkommen im Bali Colosseum", "Добро пожаловать в Bali Colosseum"),
   introText: l(
-    "Na Altini, u mirnom delu Zemuna, čeka vas hotel u kom se zaista odmara. Bazen je grejan, pa se pliva i usred zime. Tu su sauna i đakuzi, sobe su prostrane, a parking je besplatan i odmah ispred ulaza. Bilo da dolazite na vikend, poslom ili na proslavu, potrudićemo se da se osećate kao kod kuće. Do aerodroma je petnaestak minuta vožnje, a do centra Beograda dvadesetak.",
-    "In Altina, a quiet part of Zemun, you'll find a hotel where you can properly rest. The pool is heated, so you can swim even in the middle of winter. There's a sauna and a jacuzzi, the rooms are roomy, and parking right by the entrance is free. Whether you're here for a weekend, for work or for a celebration, we'll do our best to make you feel at home. The airport is about fifteen minutes away by car, central Belgrade about twenty.",
-    "In Altina, einem ruhigen Viertel von Zemun, finden Sie ein Hotel, in dem man wirklich zur Ruhe kommt. Der Pool ist beheizt, geschwommen wird also auch mitten im Winter. Dazu gibt es Sauna und Whirlpool, geräumige Zimmer und einen kostenlosen Parkplatz direkt vor der Tür. Ob Wochenende, Geschäftsreise oder Familienfeier: Bei uns sollen Sie sich wie zu Hause fühlen. Zum Flughafen sind es rund 15 Minuten mit dem Auto, ins Belgrader Zentrum etwa 20.",
-    "В Алтине, тихом районе Земуна, есть отель, где можно по-настоящему отдохнуть. Бассейн с подогревом, так что плавать можно даже зимой. Есть сауна и джакузи, номера просторные, а парковка прямо у входа бесплатная. Приезжаете ли вы на выходные, по работе или на праздник, мы постараемся, чтобы вы чувствовали себя как дома. До аэропорта минут пятнадцать на машине, до центра Белграда около двадцати.",
+    "Na Altini, u mirnom delu Zemuna, čeka vas hotel u kom se zaista odmara. Bazen je grejan, pa se pliva i usred zime. Tu su sauna i đakuzi, teretana sa pravim bokserskim ringom, a sobe su prostrane. Bilo da dolazite na vikend, poslom ili na proslavu, potrudićemo se da se osećate kao kod kuće. Do aerodroma je petnaestak minuta vožnje, a do centra Beograda dvadesetak.",
+    "In Altina, a quiet part of Zemun, you'll find a hotel where you can properly rest. The pool is heated, so you can swim even in the middle of winter. There's a sauna and a jacuzzi, a gym with a real boxing ring, and the rooms are roomy. Whether you're here for a weekend, for work or for a celebration, we'll do our best to make you feel at home. The airport is about fifteen minutes away by car, central Belgrade about twenty.",
+    "In Altina, einem ruhigen Viertel von Zemun, finden Sie ein Hotel, in dem man wirklich zur Ruhe kommt. Der Pool ist beheizt, geschwommen wird also auch mitten im Winter. Dazu gibt es Sauna und Whirlpool, einen Fitnessraum mit echtem Boxring und geräumige Zimmer. Ob Wochenende, Geschäftsreise oder Familienfeier: Bei uns sollen Sie sich wie zu Hause fühlen. Zum Flughafen sind es rund 15 Minuten mit dem Auto, ins Belgrader Zentrum etwa 20.",
+    "В Алтине, тихом районе Земуна, есть отель, где можно по-настоящему отдохнуть. Бассейн с подогревом, так что плавать можно даже зимой. Есть сауна и джакузи, тренажёрный зал с настоящим боксёрским рингом, а номера просторные. Приезжаете ли вы на выходные, по работе или на праздник, мы постараемся, чтобы вы чувствовали себя как дома. До аэропорта минут пятнадцать на машине, до центра Белграда около двадцати.",
   ),
   stats: [
     { value: "37", label: l("soba i apartmana", "rooms & suites", "Zimmer & Suiten", "номеров") },
@@ -152,10 +153,10 @@ export const home = {
   ),
   diningTitle: l("Dobro jelo, bez žurbe", "Good food, no rush", "Gutes Essen, ganz ohne Eile", "Вкусно и без спешки"),
   diningText: l(
-    "Doručak je bogat i ima za svakoga, a uveče možete da sednete na večeru uz čašu dobrog vina. Uz bazen je bar, a leti se najlepše sedi na terasi na krovu.",
-    "Breakfast is generous with something for everyone, and in the evening you can sit down to dinner with a glass of good wine. There's a bar by the pool, and in summer the rooftop terrace is the place to be.",
-    "Das Frühstück ist reichlich und für jeden ist etwas dabei. Abends gibt es ein gutes Essen und ein Glas Wein. Am Pool ist eine Bar, und im Sommer sitzt man am schönsten auf der Dachterrasse.",
-    "Завтрак сытный, каждый найдёт что-то по вкусу, а вечером можно спокойно поужинать с бокалом хорошего вина. У бассейна есть бар, а летом лучше всего сидеть на террасе на крыше.",
+    "Doručak je bogat i ima za svakoga, a uveče možete da sednete na večeru uz čašu dobrog vina. Uz bazen je bar, a kafu možete da popijete i u lobiju.",
+    "Breakfast is generous with something for everyone, and in the evening you can sit down to dinner with a glass of good wine. There's a bar by the pool, and you can have a coffee in the lobby too.",
+    "Das Frühstück ist reichlich und für jeden ist etwas dabei. Abends gibt es ein gutes Essen und ein Glas Wein. Am Pool gibt es eine Bar, und einen Kaffee bekommen Sie auch in der Lobby.",
+    "Завтрак сытный, каждый найдёт что-то по вкусу, а вечером можно спокойно поужинать с бокалом хорошего вина. У бассейна есть бар, а кофе можно выпить и в лобби.",
   ),
   eventsTitle: l("Proslave i događaji", "Celebrations & events", "Feiern & Events", "Праздники и мероприятия"),
   eventsText: l(
@@ -247,12 +248,12 @@ export const pages = {
         ),
       },
       {
-        title: l("Teretana", "Gym", "Fitnessraum", "Тренажёрный зал"),
+        title: l("Teretana i ring", "Gym & boxing ring", "Fitness & Boxring", "Зал и ринг"),
         text: l(
-          "Za one koji ni na odmoru ne preskaču trening.",
-          "For those who don't skip a workout, even on holiday.",
-          "Für alle, die auch im Urlaub nicht aufs Training verzichten.",
-          "Для тех, кто и в отпуске не пропускает тренировки.",
+          "Pravi bokserski ring, džakovi, trake i tegovi. Za one koji ni na odmoru ne preskaču trening.",
+          "A real boxing ring, punch bags, treadmills and weights. For those who don't skip a workout, even on holiday.",
+          "Ein echter Boxring, Sandsäcke, Laufbänder und Gewichte. Für alle, die auch im Urlaub nicht aufs Training verzichten.",
+          "Настоящий боксёрский ринг, груши, дорожки и гантели. Для тех, кто и в отпуске не пропускает тренировки.",
         ),
       },
       {
@@ -265,6 +266,14 @@ export const pages = {
         ),
       },
     ],
+    gymKicker: l("Teretana", "Gym", "Fitness", "Тренажёрный зал"),
+    gymTitle: l("Pravi bokserski ring, u hotelu", "A real boxing ring, inside the hotel", "Ein echter Boxring, mitten im Hotel", "Настоящий боксёрский ринг прямо в отеле"),
+    gymText: l(
+      "Ovo retko koji hotel ima. Dole je pravi ring sa svim što ide uz njega: džakovi, kruške, trake za trčanje i tegovi, a sa galerije iznad može da se gleda trening. Dođite da se oznojite, pa pravo u bazen i saunu.",
+      "Not many hotels have one of these. Downstairs there's a real ring with everything that goes with it: punch bags, speed bags, treadmills and weights, and you can watch the training from the gallery above. Work up a sweat, then head straight to the pool and sauna.",
+      "Das hat kaum ein Hotel. Unten steht ein echter Boxring mit allem, was dazugehört: Sandsäcke, Boxbirnen, Laufbänder und Gewichte, und von der Galerie oben kann man beim Training zuschauen. Erst schwitzen, dann ab in den Pool und die Sauna.",
+      "Такое есть далеко не в каждом отеле. Внизу настоящий ринг со всем, что нужно: груши, пневмогруши, беговые дорожки и гантели, а с галереи сверху можно смотреть тренировку. Сначала попотеть, потом сразу в бассейн и сауну.",
+    ),
     dayPassKicker: l("Dnevni spa", "Day pass", "Tageskarte", "Дневной спа"),
     dayPassTitle: l(
       "Ne morate da spavate kod nas da biste došli na bazen",
@@ -314,12 +323,12 @@ export const pages = {
         ),
       },
       {
-        title: l("Terasa na krovu", "Rooftop terrace", "Dachterrasse", "Терраса на крыше"),
+        title: l("Lobi", "Lobby", "Lobby", "Лобби"),
         text: l(
-          "Leti je ovo najlepše mesto u hotelu. Sedi se dugo, pod vedrim nebom.",
-          "In summer, this is the nicest spot in the hotel. Long evenings under the open sky.",
-          "Im Sommer der schönste Platz im Hotel. Lange Abende unter freiem Himmel.",
-          "Летом это лучшее место в отеле. Долгие вечера под открытым небом.",
+          "Jutarnja kafa ili piće pred spavanje, u lobiju koji ćete teško zaboraviti.",
+          "Morning coffee or a nightcap, in a lobby you won't forget in a hurry.",
+          "Der Kaffee am Morgen oder ein Absacker am Abend, in einer Lobby, die man so schnell nicht vergisst.",
+          "Утренний кофе или бокал перед сном в лобби, которое трудно забыть.",
         ),
       },
       {
@@ -333,10 +342,10 @@ export const pages = {
       },
     ],
     metaDescription: l(
-      "Restoran, bar kod bazena i terasa na krovu hotela Bali Colosseum u Zemunu. Doručak, ručak, večera i hrana u sobu.",
-      "Restaurant, pool bar and rooftop terrace at Bali Colosseum Hotel in Zemun. Breakfast, lunch, dinner and room service.",
-      "Restaurant, Poolbar und Dachterrasse im Bali Colosseum in Zemun. Frühstück, Mittag- und Abendessen und Zimmerservice.",
-      "Ресторан, бар у бассейна и терраса на крыше отеля Bali Colosseum в Земуне. Завтрак, обед, ужин и еда в номер.",
+      "Restoran, bar kod bazena i lobi hotela Bali Colosseum u Zemunu. Doručak, ručak, večera i hrana u sobu.",
+      "Restaurant, pool bar and lobby at Bali Colosseum Hotel in Zemun. Breakfast, lunch, dinner and room service.",
+      "Restaurant, Poolbar und Lobby im Bali Colosseum in Zemun. Frühstück, Mittag- und Abendessen und Zimmerservice.",
+      "Ресторан, бар у бассейна и лобби отеля Bali Colosseum в Земуне. Завтрак, обед, ужин и еда в номер.",
     ),
   },
   events: {
@@ -370,10 +379,10 @@ export const pages = {
       {
         title: l("Poslovni sastanci", "Business meetings", "Geschäftstreffen", "Деловые встречи"),
         text: l(
-          "Sala za sastanke, Wi-Fi i kafa. Blizu aerodroma i Sajma, a parking je besplatan.",
-          "A meeting room, Wi-Fi and coffee. Close to the airport and the Fair, with free parking.",
-          "Besprechungsraum, WLAN und Kaffee. Nah am Flughafen und an der Messe, Parken kostenlos.",
-          "Переговорная, Wi-Fi и кофе. Рядом аэропорт и ярмарка, парковка бесплатная.",
+          "Sala za sastanke, Wi-Fi i kafa. Blizu aerodroma i Sajma.",
+          "A meeting room, Wi-Fi and coffee. Close to the airport and the Fair.",
+          "Besprechungsraum, WLAN und Kaffee. Nah am Flughafen und an der Messe.",
+          "Переговорная, Wi-Fi и кофе. Рядом аэропорт и ярмарка.",
         ),
       },
       {
@@ -463,10 +472,10 @@ export const pages = {
     ),
     gettingHere: l("Kako do nas", "Getting here", "Anfahrt", "Как добраться"),
     gettingHereText: l(
-      "Nalazimo se na Ugrinovačkom putu, na Altini u Zemunu. Parking je ispred hotela i besplatan je. Ako dolazite avionom, javite nam kada sletate pa ćemo poslati prevoz (uz doplatu).",
-      "We're on Ugrinovački put in Altina, Zemun. Parking is right in front of the hotel and it's free. Flying in? Tell us when you land and we'll send a car to pick you up (for a small fee).",
-      "Sie finden uns an der Ugrinovački put in Altina, Zemun. Parken können Sie kostenlos direkt vor dem Hotel. Sie kommen mit dem Flugzeug? Sagen Sie uns, wann Sie landen, dann holen wir Sie gegen Aufpreis ab.",
-      "Мы на улице Угриновачки пут, в Алтине, Земун. Парковка перед отелем, бесплатная. Прилетаете? Сообщите время посадки, и мы пришлём машину (за дополнительную плату).",
+      "Nalazimo se na Ugrinovačkom putu, na Altini u Zemunu. Do centra Beograda ima dvadesetak minuta kolima ili taksijem. Ako dolazite avionom, javite nam kada sletate pa ćemo poslati prevoz (uz doplatu).",
+      "We're on Ugrinovački put in Altina, Zemun. Central Belgrade is about twenty minutes by car or taxi. Flying in? Tell us when you land and we'll send a car to pick you up (for a small fee).",
+      "Sie finden uns an der Ugrinovački put in Altina, Zemun. Ins Belgrader Zentrum sind es rund 20 Minuten mit Auto oder Taxi. Sie kommen mit dem Flugzeug? Sagen Sie uns, wann Sie landen, dann holen wir Sie gegen Aufpreis ab.",
+      "Мы на улице Угриновачки пут, в Алтине, Земун. До центра Белграда минут двадцать на машине или такси. Прилетаете? Сообщите время посадки, и мы пришлём машину (за дополнительную плату).",
     ),
     metaDescription: l(
       "Kontakt hotela Bali Colosseum: Ugrinovački put 22. deo br. 31, Zemun (Altina), Beograd. Recepcija non-stop: +381 11 4088 510.",

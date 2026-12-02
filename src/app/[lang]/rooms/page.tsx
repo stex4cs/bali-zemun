@@ -13,7 +13,7 @@ const copy = pages.rooms;
 export async function generateMetadata({ params }: PageProps<"/[lang]/rooms">) {
   const { lang } = await params;
   if (!hasLocale(lang)) return {};
-  return pageMetadata({ lang, route: "rooms", title: copy.title[lang], description: copy.metaDescription[lang], photo: roomPhotos.signatureBed });
+  return pageMetadata({ lang, route: "rooms", title: copy.title[lang], description: copy.metaDescription[lang], photo: roomPhotos.royal1 });
 }
 
 export default async function RoomsPage({ params }: PageProps<"/[lang]/rooms">) {
@@ -22,7 +22,7 @@ export default async function RoomsPage({ params }: PageProps<"/[lang]/rooms">) 
 
   return (
     <>
-      <PageHero lang={lang} photo={roomPhotos.signatureBed} kicker={copy.kicker[lang]} title={copy.title[lang]} />
+      <PageHero lang={lang} photo={roomPhotos.royal1} kicker={copy.kicker[lang]} title={copy.title[lang]} />
       <Intro kicker={copy.kicker[lang]} text={copy.intro[lang]} />
       <section className="container-x pb-28 md:pb-36">
         <RoomsFilter
@@ -31,7 +31,7 @@ export default async function RoomsPage({ params }: PageProps<"/[lang]/rooms">) 
           items={rooms.map((room) => ({ key: room.slug, category: room.category, node: <RoomCard room={room} lang={lang} /> }))}
         />
       </section>
-      <CtaBand lang={lang} photo={photos.view} />
+      <CtaBand lang={lang} photo={photos.hall} />
     </>
   );
 }

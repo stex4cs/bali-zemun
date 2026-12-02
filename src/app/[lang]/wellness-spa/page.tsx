@@ -13,7 +13,7 @@ const copy = pages.wellness;
 export async function generateMetadata({ params }: PageProps<"/[lang]/wellness-spa">) {
   const { lang } = await params;
   if (!hasLocale(lang)) return {};
-  return pageMetadata({ lang, route: "wellness", title: copy.title[lang], description: copy.metaDescription[lang], photo: photos.sauna });
+  return pageMetadata({ lang, route: "wellness", title: copy.title[lang], description: copy.metaDescription[lang], photo: photos.cave });
 }
 
 export default async function WellnessPage({ params }: PageProps<"/[lang]/wellness-spa">) {
@@ -22,7 +22,7 @@ export default async function WellnessPage({ params }: PageProps<"/[lang]/wellne
 
   return (
     <>
-      <PageHero lang={lang} photo={photos.sauna} kicker={copy.kicker[lang]} title={copy.title[lang]} />
+      <PageHero lang={lang} photo={photos.cave} kicker={copy.kicker[lang]} title={copy.title[lang]} />
       <Intro kicker={copy.kicker[lang]} text={copy.intro[lang]} />
 
       <section className="bg-forest py-24 text-ivory md:py-32">
@@ -35,9 +35,25 @@ export default async function WellnessPage({ params }: PageProps<"/[lang]/wellne
       </section>
 
       <SplitFeature
+        reverse
         lang={lang}
-        photo={photos.relax}
-        photo2={photos.facial}
+        photo={photos.ring}
+        photo2={photos.ringAbove}
+        kicker={copy.gymKicker[lang]}
+        title={copy.gymTitle[lang]}
+        text={copy.gymText[lang]}
+      />
+
+      <section className="bg-sand py-20 md:py-24">
+        <div className="container-x">
+          <Gallery lang={lang} layout="strip" items={[photos.ringAbove, photos.ring, photos.punchBag, photos.ring2, photos.spaEntrance].map((photo) => ({ photo }))} />
+        </div>
+      </section>
+
+      <SplitFeature
+        lang={lang}
+        photo={photos.caveLounge}
+        photo2={photos.spaEntrance}
         kicker={copy.dayPassKicker[lang]}
         title={copy.dayPassTitle[lang]}
         text={copy.dayPassText[lang]}
@@ -56,11 +72,11 @@ export default async function WellnessPage({ params }: PageProps<"/[lang]/wellne
         <Gallery
           lang={lang}
           layout="strip"
-          items={[photos.saunaDetail, photos.robe, photos.serum, photos.facial, photos.relax, photos.sauna].map((photo) => ({ photo }))}
+          items={[photos.cave2, photos.poolWaterfall, photos.caveJacuzzi, photos.poolLoungers, photos.caveWater, photos.poolPalm].map((photo) => ({ photo }))}
         />
       </section>
 
-      <CtaBand lang={lang} photo={photos.robe} />
+      <CtaBand lang={lang} photo={photos.caveWater} />
     </>
   );
 }

@@ -8,11 +8,14 @@ Next.js 16 (App Router) + Tailwind CSS 4. Sajt je statičan i spreman za Vercel.
 - Tekstovi: `src/content/` (sobe, ponude, udaljenosti, svi tekstovi stranica)
 - Fotografije: `src/lib/images.ts`
 
+## Fotografije
+Prave fotografije hotela su u `public/images/` (registrovane u `src/lib/images.ts`).
+- `scripts/fix_photos.py` ispravlja perspektivu, horizont i boje originala sa telefona.
+- `scripts/export_web.py` izvozi izabrane slike za web (2200 px, bez EXIF/GPS).
+
 ## Pre puštanja u rad
-1. Zameniti privremene fotografije (trenutno sa reference sajta) pravim slikama u `public/images/` i ažurirati `src/lib/images.ts`.
+1. Proveriti e-mail adresu, veličine soba, koja slika pripada kom tipu sobe, ponude i udaljenosti (označeno sa TODO).
 2. U `src/lib/site.ts` postaviti `PLACEHOLDER_MODE = false` (skida noindex i otvara robots.txt).
-3. Proveriti e-mail adresu, veličine soba, ponude i udaljenosti (označeno sa TODO).
-4. U `next.config.ts` ukloniti `remotePatterns` za privremene slike.
 
 ## Razvoj
 ```bash

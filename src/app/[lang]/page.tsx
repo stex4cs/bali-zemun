@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]">) {
     lang,
     route: "home",
     description: meta.homeDescription[lang],
-    photo: photos.sauna,
+    photo: photos.cave,
   });
 }
 
@@ -52,10 +52,10 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       addressCountry: site.address.country,
     },
     geo: { "@type": "GeoCoordinates", latitude: site.geo.lat, longitude: site.geo.lng },
-    amenityFeature: ["Indoor pool", "Sauna", "Hot tub", "Spa", "Fitness centre", "Restaurant", "Free parking", "Free WiFi"].map(
+    amenityFeature: ["Indoor pool", "Sauna", "Hot tub", "Spa", "Fitness centre", "Restaurant", "Boxing ring", "Free WiFi"].map(
       (name) => ({ "@type": "LocationFeatureSpecification", name, value: true }),
     ),
-    image: [photos.sauna.src],
+    image: [photos.facade.src, photos.pool.src, photos.cave.src],
   };
 
   return (
@@ -64,7 +64,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
 
       {/* Hero */}
       <section className="relative flex h-svh min-h-[620px] flex-col text-white">
-        <HeroSlideshow lang={lang} photos={[photos.sauna, roomPhotos.royalLounge, photos.courtyard, photos.relax]} />
+        <HeroSlideshow lang={lang} photos={[photos.cave, photos.pool, roomPhotos.royal1, photos.restaurant]} />
         <div className="container-x relative z-10 flex flex-1 flex-col items-center justify-center pt-24 pb-20 text-center md:pb-44">
           <p className="eyebrow fade-up text-white/85">
             {home.heroKicker[lang].split(" · ").map((part, i) => (
@@ -162,8 +162,8 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       <SplitFeature
         dark
         lang={lang}
-        photo={photos.sauna}
-        photo2={photos.robe}
+        photo={photos.pool}
+        photo2={roomPhotos.spaSuite2}
         kicker={pages.wellness.title[lang]}
         title={home.wellnessTitle[lang]}
         text={home.wellnessText[lang]}
@@ -183,8 +183,8 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       <SplitFeature
         reverse
         lang={lang}
-        photo={photos.courtyard}
-        photo2={photos.plated}
+        photo={photos.restaurant2}
+        photo2={photos.bar}
         kicker={pages.dining.title[lang]}
         title={home.diningTitle[lang]}
         text={home.diningText[lang]}
@@ -193,7 +193,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
 
       {/* Events */}
       <section className="relative flex min-h-[80svh] items-end overflow-hidden text-white">
-        <Photo photo={photos.gala} lang={lang} className="absolute inset-0" />
+        <Photo photo={photos.restaurant3} lang={lang} className="absolute inset-0" />
         <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent" />
         <div className="container-x relative grid gap-8 pt-40 pb-16 md:grid-cols-2 md:items-end md:pb-24" data-reveal>
           <div>
@@ -238,12 +238,12 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
           <Gallery
             lang={lang}
             layout="strip"
-            items={[photos.sauna, roomPhotos.signatureBed, photos.restaurant, photos.relax, photos.dinnerCouple, roomPhotos.royalLounge].map((photo) => ({ photo }))}
+            items={[photos.cave, roomPhotos.royal1, photos.restaurant, photos.pool, photos.ringAbove, roomPhotos.presidential1].map((photo) => ({ photo }))}
           />
         </div>
       </section>
 
-      <CtaBand lang={lang} photo={photos.lounge} />
+      <CtaBand lang={lang} photo={photos.lobby} />
     </>
   );
 }

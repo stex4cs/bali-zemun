@@ -9,12 +9,12 @@ import { href } from "@/lib/routes";
 import { pageMetadata } from "@/lib/seo";
 
 const copy = pages.events;
-const typePhotos = [photos.wedding, photos.party, photos.boardroom, photos.conference];
+const typePhotos = [photos.table2, photos.restaurant2, photos.lobby, photos.ringAbove];
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/events">) {
   const { lang } = await params;
   if (!hasLocale(lang)) return {};
-  return pageMetadata({ lang, route: "events", title: copy.title[lang], description: copy.metaDescription[lang], photo: photos.gala });
+  return pageMetadata({ lang, route: "events", title: copy.title[lang], description: copy.metaDescription[lang], photo: photos.restaurant3 });
 }
 
 export default async function EventsPage({ params }: PageProps<"/[lang]/events">) {
@@ -23,7 +23,7 @@ export default async function EventsPage({ params }: PageProps<"/[lang]/events">
 
   return (
     <>
-      <PageHero lang={lang} photo={photos.gala} kicker={copy.kicker[lang]} title={copy.title[lang]} />
+      <PageHero lang={lang} photo={photos.restaurant3} kicker={copy.kicker[lang]} title={copy.title[lang]} />
       <Intro kicker={copy.kicker[lang]} text={copy.intro[lang]} />
 
       <section className="container-x grid gap-6 pb-28 sm:grid-cols-2 md:pb-36">
@@ -48,7 +48,7 @@ export default async function EventsPage({ params }: PageProps<"/[lang]/events">
       <SplitFeature
         dark
         lang={lang}
-        photo={photos.bride}
+        photo={photos.table}
         kicker={copy.planKicker[lang]}
         title={copy.planTitle[lang]}
         text={copy.planText[lang]}
@@ -58,7 +58,7 @@ export default async function EventsPage({ params }: PageProps<"/[lang]/events">
         </Link>
       </SplitFeature>
 
-      <CtaBand lang={lang} photo={photos.meeting} />
+      <CtaBand lang={lang} photo={photos.lobby2} />
     </>
   );
 }

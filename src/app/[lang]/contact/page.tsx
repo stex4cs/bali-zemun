@@ -12,7 +12,7 @@ const copy = pages.contact;
 export async function generateMetadata({ params }: PageProps<"/[lang]/contact">) {
   const { lang } = await params;
   if (!hasLocale(lang)) return {};
-  return pageMetadata({ lang, route: "contact", title: copy.title[lang], description: copy.metaDescription[lang], photo: photos.view });
+  return pageMetadata({ lang, route: "contact", title: copy.title[lang], description: copy.metaDescription[lang], photo: photos.facade });
 }
 
 export default async function ContactPage({ params }: PageProps<"/[lang]/contact">) {
@@ -21,7 +21,7 @@ export default async function ContactPage({ params }: PageProps<"/[lang]/contact
 
   return (
     <>
-      <PageHero lang={lang} photo={photos.view} kicker={copy.kicker[lang]} title={copy.title[lang]} />
+      <PageHero lang={lang} photo={photos.facade} kicker={copy.kicker[lang]} title={copy.title[lang]} />
 
       <section className="container-x grid gap-16 py-20 md:grid-cols-12 md:gap-10 md:py-28">
         <div className="md:col-span-4">
