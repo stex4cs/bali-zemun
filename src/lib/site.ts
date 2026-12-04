@@ -11,8 +11,6 @@ export const site = {
   name: "Bali Colosseum Hotel",
   shortName: "Bali Colosseum",
   url: "https://bali.rs",
-  phone: "+381 11 4088 510",
-  phoneHref: "tel:+381114088510",
   email: "balicolosseum.hotel@gmail.com",
   /** Mobile numbers — both reachable on WhatsApp, Viber and Telegram. The first is the main one. */
   mobiles: [

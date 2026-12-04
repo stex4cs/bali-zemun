@@ -27,7 +27,7 @@ const items: GalleryItem[] = [
   ...dedupe([...rooms.flatMap((r) => r.photos), ...folderPhotos(["11"], l("Kupatilo", "Bathroom", "Badezimmer", "Ванная комната"))]).map(
     (photo) => ({ photo, category: "rooms" }),
   ),
-  ...[ph.cave, ph.pool, ph.cave2, ph.poolWaterfall, ph.caveJacuzzi, ph.poolLoungers, ph.caveWater, ph.poolPalm, ph.caveWater2, ph.poolLounge, ph.caveLounge, ph.spaEntrance, ph.ring, ph.ringAbove, ph.punchBag, ph.ring2].map(
+  ...[ph.pool, ph.pool2, ph.poolWaterfall, ph.pool3, ph.poolLoungers, ph.poolPalm, ph.poolLounge, ph.spaEntrance, ph.ring, ph.ringAbove, ph.punchBag, ph.ring2].map(
     (photo) => ({ photo, category: "wellness" }),
   ),
 ];
@@ -42,7 +42,7 @@ for (let i = 0; byCat.some((list) => i < list.length); i++) {
 export async function generateMetadata({ params }: PageProps<"/[lang]/gallery">) {
   const { lang } = await params;
   if (!hasLocale(lang)) return {};
-  return pageMetadata({ lang, route: "gallery", title: copy.title[lang], description: copy.metaDescription[lang], photo: ph.cave2 });
+  return pageMetadata({ lang, route: "gallery", title: copy.title[lang], description: copy.metaDescription[lang], photo: ph.pool2 });
 }
 
 export default async function GalleryPage({ params }: PageProps<"/[lang]/gallery">) {
@@ -52,7 +52,7 @@ export default async function GalleryPage({ params }: PageProps<"/[lang]/gallery
 
   return (
     <>
-      <PageHero lang={lang} photo={ph.cave2} kicker={copy.kicker[lang]} title={copy.title[lang]} />
+      <PageHero lang={lang} photo={ph.pool2} kicker={copy.kicker[lang]} title={copy.title[lang]} />
       <section className="container-x py-20 md:py-28">
         <p className="mb-14 max-w-2xl text-[1.05rem] leading-relaxed text-ink/75">{copy.intro[lang]}</p>
         <Gallery

@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]">) {
     lang,
     route: "home",
     description: meta.homeDescription[lang],
-    photo: photos.cave,
+    photo: photos.pool,
   });
 }
 
@@ -37,7 +37,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
     "@type": "Hotel",
     name: site.name,
     url: site.url,
-    telephone: [site.phone, ...site.mobiles.map((m) => m.display)],
+    telephone: site.mobiles.map((m) => m.display),
     email: site.email,
     checkinTime: site.checkIn,
     checkoutTime: site.checkOut,
@@ -54,7 +54,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
     amenityFeature: ["Indoor pool", "Sauna", "Hot tub", "Spa", "Fitness centre", "Restaurant", "Boxing ring", "Free WiFi"].map(
       (name) => ({ "@type": "LocationFeatureSpecification", name, value: true }),
     ),
-    image: [photos.facade.src, photos.pool.src, photos.cave.src],
+    image: [photos.facade.src, photos.pool.src, photos.lobby.src],
   };
 
   return (
@@ -65,7 +65,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       <section className="relative flex h-svh min-h-[620px] flex-col text-white">
         <HeroSlideshow
           lang={lang}
-          photos={[photos.lobby, photos.restaurant, getRoom("caesar-palace")!.photos[0], photos.cave]}
+          photos={[photos.lobby, photos.restaurant, getRoom("caesar-palace")!.photos[0], photos.pool]}
         />
         <div className="container-x relative z-10 flex flex-1 flex-col items-center justify-center pt-24 pb-20 text-center md:pb-44">
           <p className="eyebrow fade-up text-white/85">{home.heroKicker[lang]}</p>
@@ -187,7 +187,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       <SplitFeature
         lang={lang}
         photo={photos.pool}
-        photo2={photos.cave}
+        photo2={photos.poolPalm}
         kicker={pages.wellness.title[lang]}
         title={home.wellnessTitle[lang]}
         text={home.wellnessText[lang]}
@@ -283,7 +283,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
               photos.lobby,
               photos.restaurant,
               getRoom("suite-private-spa")!.photos[0],
-              photos.cave,
+              photos.pool2,
               photos.ringAbove,
             ].map((photo) => ({ photo }))}
           />

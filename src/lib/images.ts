@@ -42,15 +42,10 @@ export const photos = {
   poolWaterfall: p("wellness/bazen-slap", "Bazen sa slapom na zidu", "Pool with a waterfall mural", "Pool mit Wasserfall-Wandbild", "Бассейн с водопадом на стене"),
   poolLoungers: p("wellness/bazen-lezaljke", "Ležaljke pored bazena", "Loungers by the pool", "Liegen am Pool", "Шезлонги у бассейна"),
   poolPalm: p("wellness/bazen-palma", "Kutak za odmor kod bazena", "Relaxation corner by the pool", "Ruhebereich am Pool", "Зона отдыха у бассейна"),
+  pool2: p("wellness/bazen-2", "Javni bazen hotela", "The hotel pool", "Der Hotelpool", "Бассейн отеля"),
+  pool3: p("wellness/bazen-3", "Bazen i ležaljke", "Pool and loungers", "Pool und Liegen", "Бассейн и шезлонги"),
   poolLounge: p("wellness/bazen-lounge", "Zona za odmor", "Lounge area", "Ruhezone", "Зона отдыха"),
 
-  // Cave pool
-  cave: p("wellness/pecina", "Bazen u pećini", "The cave pool", "Der Höhlenpool", "Бассейн-пещера"),
-  cave2: p("wellness/pecina-2", "Pećina sa bazenom i ležaljkama", "Cave pool with loungers", "Höhlenpool mit Liegen", "Пещера с бассейном и шезлонгами"),
-  caveWater: p("wellness/pecina-bazen", "Voda u pećini", "Water in the cave", "Wasser in der Höhle", "Вода в пещере"),
-  caveWater2: p("wellness/pecina-bazen-2", "Bazen u pećini", "Cave pool", "Höhlenpool", "Бассейн в пещере"),
-  caveJacuzzi: p("wellness/pecina-djakuzi", "Đakuzi u pećini", "Jacuzzi in the cave", "Whirlpool in der Höhle", "Джакузи в пещере"),
-  caveLounge: p("wellness/pecina-lounge", "Odmor u pećini", "Relaxing in the cave", "Entspannen in der Höhle", "Отдых в пещере"),
   spaEntrance: p("wellness/spa-ulaz", "Ulaz u spa centar", "Spa entrance", "Eingang zum Spa", "Вход в спа"),
 
   // Gym

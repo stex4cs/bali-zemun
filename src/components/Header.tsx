@@ -9,7 +9,7 @@ import { href } from "@/lib/routes";
 import { messenger, site } from "@/lib/site";
 import { nav, ui } from "@/content/copy";
 import { BookingForm } from "./BookingForm";
-import { IconClose, IconMail, IconPhone, IconWhatsApp } from "./Icons";
+import { IconClose, IconMail, IconWhatsApp } from "./Icons";
 import { LanguagePicker } from "./LanguagePicker";
 import { Logo } from "./Logo";
 
@@ -188,9 +188,6 @@ export function Header({ lang }: { lang: Locale }) {
                   <IconWhatsApp width={15} height={15} /> {m.display}
                 </a>
               ))}
-              <a href={site.phoneHref} className="block text-ivory/80 hover:text-ivory">
-                {site.phone}
-              </a>
               <a href={`mailto:${site.email}`} className="block text-ivory/80 hover:text-ivory">
                 {site.email}
               </a>
@@ -238,9 +235,6 @@ export function Header({ lang }: { lang: Locale }) {
                 <IconWhatsApp width={18} height={18} /> {m.display}
               </a>
             ))}
-            <a href={site.phoneHref} className="flex items-center gap-3 py-1 hover:text-bronze-dark">
-              <IconPhone width={18} height={18} /> {site.phone}
-            </a>
             <a href={`mailto:${site.email}`} className="flex items-center gap-3 py-1 hover:text-bronze-dark">
               <IconMail width={18} height={18} /> {site.email}
             </a>

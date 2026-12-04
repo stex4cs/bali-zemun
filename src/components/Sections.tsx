@@ -230,15 +230,6 @@ export function ContactLines({ lang, light = false }: { lang: Locale; light?: bo
         </div>
       </li>
       <li className="flex gap-4">
-        <IconPhone className="mt-0.5 shrink-0 text-bronze" />
-        <div>
-          <span className={label}>{ui.landline[lang]}</span>
-          <a href={site.phoneHref} className={`${muted} hover:underline`}>
-            {site.phone}
-          </a>
-        </div>
-      </li>
-      <li className="flex gap-4">
         <IconMail className="mt-0.5 shrink-0 text-bronze" />
         <a href={`mailto:${site.email}`} className={`${muted} break-all hover:underline`}>
           {site.email}

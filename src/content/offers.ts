@@ -67,7 +67,7 @@ export const offers: Offer[] = [
       ["Zugang zu Pools, Sauna und Whirlpool", "Bademantel, Handtücher und Hausschuhe", "Ein Erfrischungsgetränk", "Massage auf Wunsch, nach Reservierung"],
       ["Доступ к бассейнам, сауне и джакузи", "Халат, полотенца и тапочки", "Освежающий напиток", "Массаж по желанию, по записи"],
     ),
-    photo: photos.cave2,
+    photo: photos.pool,
   },
   {
     id: "family",

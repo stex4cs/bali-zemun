@@ -21,10 +21,9 @@ PICKS = {
     "hotel/hodnik-5": "122", "hotel/hodnik-6": "123", "hotel/hodnik-7": "124",
     # wellness — pool with the sky ceiling
     "wellness/bazen": "019", "wellness/bazen-slap": "017", "wellness/bazen-lezaljke": "010",
-    "wellness/bazen-palma": "016", "wellness/bazen-lounge": "021",
-    # wellness — cave pool
-    "wellness/pecina": "191", "wellness/pecina-2": "186", "wellness/pecina-bazen": "085",
-    "wellness/pecina-bazen-2": "074", "wellness/pecina-djakuzi": "190", "wellness/pecina-lounge": "076",
+    "wellness/bazen-palma": "016", "wellness/bazen-lounge": "021", "wellness/bazen-2": "012",
+    "wellness/bazen-3": "014",
+    # (the cave pool, folder 15, belongs to the Caesar Palace suite — exported with the rooms, never as public spa)
     "wellness/spa-ulaz": "211",
     # gym
     "teretana/ring": "036", "teretana/ring-odozgo": "043", "teretana/dzak": "040", "teretana/ring-2": "039",
@@ -35,12 +34,12 @@ PICKS = {
 
 # Room photos: EVERY photo of each sorted room folder (as the hotel asked), exported to
 # public/images/sobe/<NN>/<nnn>.jpg, plus a manifest the site reads (src/content/room-photos.json).
-ROOM_FOLDERS = ["03", "04", "05", "06", "07", "08", "09", "10", "11", "18", "19", "20", "21", "22",
+ROOM_FOLDERS = ["15", "03", "04", "05", "06", "07", "08", "09", "10", "11", "18", "19", "20", "21", "22",
                 "23", "24", "25", "26", "27", "28", "29", "30", "31", "32", "33", "34"]
 # Photos with a finger/hand in frame — never published.
 SKIP = {"003", "056", "104", "106", "111", "121", "215", "088", "170"}
 # Photo shown first for a folder (the best overview shot).
-LEAD = {"03": "055", "04": "031", "05": "004", "06": "024", "07": "045", "08": "051", "09": "058",
+LEAD = {"15": "191", "03": "055", "04": "031", "05": "004", "06": "024", "07": "045", "08": "051", "09": "058",
         "10": "218", "11": "204", "18": "079", "19": "137", "20": "208", "21": "063", "22": "069",
         "23": "099", "24": "103", "25": "108", "26": "114", "27": "119", "28": "127", "29": "134",
         "30": "146", "31": "154", "32": "200", "33": "213", "34": "220"}

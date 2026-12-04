@@ -13,7 +13,7 @@ const copy = pages.wellness;
 export async function generateMetadata({ params }: PageProps<"/[lang]/wellness-spa">) {
   const { lang } = await params;
   if (!hasLocale(lang)) return {};
-  return pageMetadata({ lang, route: "wellness", title: copy.title[lang], description: copy.metaDescription[lang], photo: photos.cave });
+  return pageMetadata({ lang, route: "wellness", title: copy.title[lang], description: copy.metaDescription[lang], photo: photos.poolWaterfall });
 }
 
 export default async function WellnessPage({ params }: PageProps<"/[lang]/wellness-spa">) {
@@ -22,7 +22,7 @@ export default async function WellnessPage({ params }: PageProps<"/[lang]/wellne
 
   return (
     <>
-      <PageHero lang={lang} photo={photos.cave} kicker={copy.kicker[lang]} title={copy.title[lang]} />
+      <PageHero lang={lang} photo={photos.poolWaterfall} kicker={copy.kicker[lang]} title={copy.title[lang]} />
       <Intro kicker={copy.kicker[lang]} text={copy.intro[lang]} />
 
       <section className="bg-forest py-24 text-ivory md:py-32">
@@ -52,7 +52,7 @@ export default async function WellnessPage({ params }: PageProps<"/[lang]/wellne
 
       <SplitFeature
         lang={lang}
-        photo={photos.caveLounge}
+        photo={photos.poolLoungers}
         photo2={photos.spaEntrance}
         kicker={copy.dayPassKicker[lang]}
         title={copy.dayPassTitle[lang]}
@@ -72,11 +72,11 @@ export default async function WellnessPage({ params }: PageProps<"/[lang]/wellne
         <Gallery
           lang={lang}
           layout="strip"
-          items={[photos.cave2, photos.poolWaterfall, photos.caveJacuzzi, photos.poolLoungers, photos.caveWater, photos.poolPalm].map((photo) => ({ photo }))}
+          items={[photos.pool2, photos.pool, photos.pool3, photos.poolPalm, photos.poolLounge, photos.poolWaterfall].map((photo) => ({ photo }))}
         />
       </section>
 
-      <CtaBand lang={lang} photo={photos.caveWater} />
+      <CtaBand lang={lang} photo={photos.pool3} />
     </>
   );
 }

@@ -77,7 +77,6 @@ export const ui = {
     "Preise in Euro, pro Nacht, für die gesamte Unterkunft.",
     "Цены указаны в евро за ночь за весь номер.",
   ),
-  landline: l("Fiksni telefon", "Landline", "Festnetz", "Городской телефон"),
   mobile: l("Mobilni · WhatsApp · Viber · Telegram", "Mobile · WhatsApp · Viber · Telegram", "Mobil · WhatsApp · Viber · Telegram", "Мобильный · WhatsApp · Viber · Telegram"),
   messageUs: l("Pišite nam na WhatsApp", "Message us on WhatsApp", "Schreiben Sie uns auf WhatsApp", "Напишите нам в WhatsApp"),
   whatsappGreeting: l(
@@ -189,17 +188,17 @@ export const home = {
   ),
   wellnessTitle: l("Tri bazena, jedan svet mira", "Three pools, one world of calm", "Drei Pools, eine Welt der Ruhe", "Три бассейна — один мир покоя"),
   wellnessText: l(
-    "Wellness hotela Bali Colosseum obuhvata tri unutrašnja grejana bazena, među kojima su bazen pod oslikanim nebom i bazen u ambijentu pećine sa slapom, kao i 26 sauna, tri privatna đakuzija i prostor za masažu. Za ljubitelje aktivnog odmora tu je i teretana sa profesionalnim bokserskim ringom.",
-    "Wellness at Bali Colosseum comprises three heated indoor pools, among them a pool beneath a painted sky and a grotto pool with a waterfall, along with 26 saunas, three private jacuzzis and massage rooms. For those who prefer an active break, there is also a gym with a professional boxing ring.",
-    "Der Wellnessbereich des Bali Colosseum umfasst drei beheizte Innenpools, darunter einen Pool unter einem gemalten Himmel und einen Grottenpool mit Wasserfall, dazu 26 Saunen, drei private Whirlpools und Massageräume. Wer es aktiver mag, findet einen Fitnessraum mit professionellem Boxring.",
-    "Велнес отеля Bali Colosseum включает три крытых бассейна с подогревом, среди них бассейн под расписным небом и бассейн-грот с водопадом, а также 26 саун, три приватных джакузи и массажные кабинеты. Для любителей активного отдыха есть тренажёрный зал с профессиональным боксёрским рингом.",
+    "Wellness hotela Bali Colosseum obuhvata tri unutrašnja grejana bazena, javni bazen pod oslikanim nebom i privatne bazene Royal apartmana, kao i 26 sauna, tri privatna đakuzija i prostor za masažu. Za ljubitelje aktivnog odmora tu je i teretana sa profesionalnim bokserskim ringom.",
+    "Wellness at Bali Colosseum comprises three heated indoor pools, the hotel pool beneath a painted sky and the private pools of the Royal suites, along with 26 saunas, three private jacuzzis and massage rooms. For those who prefer an active break, there is also a gym with a professional boxing ring.",
+    "Der Wellnessbereich des Bali Colosseum umfasst drei beheizte Innenpools, den Hotelpool unter einem gemalten Himmel und die privaten Pools der Royal-Suiten, dazu 26 Saunen, drei private Whirlpools und Massageräume. Wer es aktiver mag, findet einen Fitnessraum mit professionellem Boxring.",
+    "Велнес отеля Bali Colosseum включает три крытых бассейна с подогревом: бассейн отеля под расписным небом и приватные бассейны королевских люксов, а также 26 саун, три приватных джакузи и массажные кабинеты. Для любителей активного отдыха есть тренажёрный зал с профессиональным боксёрским рингом.",
   ),
   diningTitle: l("Gastronomija u toplom ambijentu", "Fine dining in a warm setting", "Genuss in warmem Ambiente", "Кухня в тёплой атмосфере"),
   diningText: l(
-    "Restoran hotela Bali Colosseum spaja domaću tradiciju i savremenu kuhinju u ambijentu uz kamin. Dan počinje bogatim doručkom, a završava se večerom uz pažljivo odabrana vina. Bar uz bazen i lobi idealni su za kafu ili koktel u opuštenoj atmosferi.",
-    "The restaurant at Bali Colosseum brings together local tradition and contemporary cuisine in a setting warmed by an open fire. The day begins with a generous breakfast and ends with dinner accompanied by carefully selected wines. The pool bar and the lobby are perfect for a coffee or a cocktail in a relaxed atmosphere.",
-    "Das Restaurant des Bali Colosseum verbindet heimische Tradition mit moderner Küche in einem Ambiente am Kamin. Der Tag beginnt mit einem reichhaltigen Frühstück und endet mit einem Abendessen und sorgfältig ausgewählten Weinen. Poolbar und Lobby laden zu Kaffee oder Cocktail in entspannter Atmosphäre ein.",
-    "Ресторан отеля Bali Colosseum сочетает местные традиции и современную кухню в атмосфере у камина. День начинается с щедрого завтрака и завершается ужином с тщательно подобранными винами. Бар у бассейна и лобби идеально подходят для чашки кофе или коктейля в непринуждённой обстановке.",
+    "Restoran hotela Bali Colosseum spaja domaću tradiciju i savremenu kuhinju u ambijentu uz kamin. Pored stalnog menija, naš kuvar rado priprema jela po Vašoj želji, sa pažnjom prema svakom ukusu i potrebi. Bar uz bazen i lobi idealni su za kafu ili koktel u opuštenoj atmosferi.",
+    "The restaurant at Bali Colosseum brings together local tradition and contemporary cuisine in a setting warmed by an open fire. Alongside our regular menu, our chef will gladly prepare dishes made to order, with attention to every taste and requirement. The pool bar and the lobby are perfect for a coffee or a cocktail in a relaxed atmosphere.",
+    "Das Restaurant des Bali Colosseum verbindet heimische Tradition mit moderner Küche in einem Ambiente am Kamin. Neben unserer Speisekarte bereitet unser Küchenchef gern Gerichte ganz nach Ihren Wünschen zu, mit Rücksicht auf jeden Geschmack und jedes Bedürfnis. Poolbar und Lobby laden zu Kaffee oder Cocktail in entspannter Atmosphäre ein.",
+    "Ресторан отеля Bali Colosseum сочетает местные традиции и современную кухню в атмосфере у камина. Помимо основного меню, наш шеф-повар с удовольствием приготовит блюда по Вашему заказу, учитывая любые вкусы и пожелания. Бар у бассейна и лобби идеально подходят для чашки кофе или коктейля в непринуждённой обстановке.",
   ),
   eventsTitle: l("Proslave i poslovni događaji", "Celebrations & business events", "Feiern & Geschäftsveranstaltungen", "Праздники и деловые мероприятия"),
   eventsText: l(
@@ -266,12 +265,12 @@ export const pages = {
         ),
       },
       {
-        title: l("Bazen u pećini", "Grotto pool", "Grottenpool", "Бассейн-грот"),
+        title: l("Privatni bazeni", "Private pools", "Private Pools", "Приватные бассейны"),
         text: l(
-          "Bazen u ambijentu pećine sa stalaktitima, slapom i đakuzijem.",
-          "A pool set in a grotto with stalactites, a waterfall and a jacuzzi.",
-          "Ein Pool in einer Grotte mit Stalaktiten, Wasserfall und Whirlpool.",
-          "Бассейн в гроте со сталактитами, водопадом и джакузи.",
+          "Royal apartmani Caesar Palace i Kleopatra raspolažu sopstvenim bazenom, saunom i đakuzijem.",
+          "The Caesar Palace and Cleopatra Royal suites have a pool, sauna and jacuzzi of their own.",
+          "Die Royal-Suiten Caesar Palace und Kleopatra verfügen über eigenen Pool, Sauna und Whirlpool.",
+          "Королевские люксы Caesar Palace и «Клеопатра» располагают собственным бассейном, сауной и джакузи.",
         ),
       },
       {
@@ -304,10 +303,10 @@ export const pages = {
       {
         title: l("Privatni spa", "Private spa", "Privates Spa", "Приватный спа"),
         text: l(
-          "Tri privatna đakuzija, apartmani sa sopstvenom saunom i Royal apartmani sa privatnim bazenom.",
-          "Three private jacuzzis, suites with their own sauna and Royal suites with a private pool.",
-          "Drei private Whirlpools, Suiten mit eigener Sauna und Royal-Suiten mit privatem Pool.",
-          "Три приватных джакузи, люксы с собственной сауной и королевские люксы с собственным бассейном.",
+          "Tri privatna đakuzija i apartmani sa sopstvenom saunom, za wellness u potpunoj privatnosti.",
+          "Three private jacuzzis and suites with their own sauna, for wellness in complete privacy.",
+          "Drei private Whirlpools und Suiten mit eigener Sauna für Wellness in völliger Privatsphäre.",
+          "Три приватных джакузи и люксы с собственной сауной для велнеса в полной приватности.",
         ),
       },
     ],
@@ -348,19 +347,19 @@ export const pages = {
     title: l("Restoran i bar", "Restaurant & Bar", "Restaurant & Bar", "Ресторан и бар"),
     kicker: l("Gastronomija", "Dining", "Gastronomie", "Гастрономия"),
     intro: l(
-      "U restoranu hotela Bali Colosseum domaća tradicija susreće savremenu kuhinju. Ambijent uz kamin, pažljivo postavljeni stolovi i izbor vina čine ga pravim mestom za poslovni ručak, porodičnu večeru ili večeru udvoje.",
-      "In the restaurant at Bali Colosseum, local tradition meets contemporary cuisine. A setting by the fire, carefully laid tables and a selection of wines make it the right place for a business lunch, a family dinner or dinner for two.",
-      "Im Restaurant des Bali Colosseum trifft heimische Tradition auf moderne Küche. Das Ambiente am Kamin, sorgfältig gedeckte Tische und eine Auswahl an Weinen machen es zum passenden Ort für ein Geschäftsessen, ein Familienessen oder ein Abendessen zu zweit.",
-      "В ресторане отеля Bali Colosseum местные традиции встречаются с современной кухней. Атмосфера у камина, тщательно сервированные столы и подборка вин делают его подходящим местом для делового обеда, семейного ужина или ужина вдвоём.",
+      "U restoranu hotela Bali Colosseum domaća tradicija susreće savremenu kuhinju. Pored stalnog menija, nudimo i jela pripremljena po Vašoj želji: naš kuvar rado će prilagoditi meni Vašem ukusu, posebnim zahtevima u ishrani ili prilici koju obeležavate. Ambijent uz kamin i pažljivo postavljeni stolovi čine restoran pravim mestom za poslovni ručak, porodično okupljanje ili večeru udvoje.",
+      "In the restaurant at Bali Colosseum, local tradition meets contemporary cuisine. Alongside our regular menu, we also offer dishes prepared to order: our chef will gladly tailor the menu to your taste, to any dietary requirements or to the occasion you are celebrating. A setting by the fire and carefully laid tables make it the right place for a business lunch, a family gathering or dinner for two.",
+      "Im Restaurant des Bali Colosseum trifft heimische Tradition auf moderne Küche. Neben unserer Speisekarte bieten wir auch Gerichte nach Ihren Wünschen an: Unser Küchenchef stimmt das Menü gern auf Ihren Geschmack, besondere Ernährungswünsche oder Ihren Anlass ab. Das Ambiente am Kamin und sorgfältig gedeckte Tische machen es zum passenden Ort für ein Geschäftsessen, ein Familientreffen oder ein Abendessen zu zweit.",
+      "В ресторане отеля Bali Colosseum местные традиции встречаются с современной кухней. Помимо основного меню мы предлагаем блюда, приготовленные по Вашему заказу: шеф-повар с удовольствием адаптирует меню к Вашему вкусу, особым требованиям к питанию или поводу, который Вы отмечаете. Атмосфера у камина и тщательно сервированные столы делают ресторан подходящим местом для делового обеда, семейной встречи или ужина вдвоём.",
     ),
     venues: [
       {
         title: l("Restoran", "Restaurant", "Restaurant", "Ресторан"),
         text: l(
-          "Domaća i savremena kuhinja od sezonskih namirnica. Doručak se služi svakog jutra, uz vegetarijanske, veganske, bezglutenske i halal opcije na zahtev.",
-          "Local and contemporary cuisine prepared from seasonal produce. Breakfast is served every morning, with vegetarian, vegan, gluten-free and halal options on request.",
-          "Heimische und moderne Küche aus saisonalen Zutaten. Das Frühstück wird jeden Morgen serviert, auf Wunsch mit vegetarischen, veganen, glutenfreien und Halal-Optionen.",
-          "Местная и современная кухня из сезонных продуктов. Завтрак подаётся каждое утро, по запросу с вегетарианскими, веганскими, безглютеновыми и халяль-вариантами.",
+          "Domaća i savremena kuhinja od sezonskih namirnica, uz jela pripremljena po Vašoj želji. Doručak se služi svakog jutra, uz vegetarijanske, veganske, bezglutenske i halal opcije na zahtev.",
+          "Local and contemporary cuisine prepared from seasonal produce, with dishes made to order on request. Breakfast is served every morning, with vegetarian, vegan, gluten-free and halal options on request.",
+          "Heimische und moderne Küche aus saisonalen Zutaten, auf Wunsch mit Gerichten nach Ihren Vorstellungen. Das Frühstück wird jeden Morgen serviert, auf Wunsch mit vegetarischen, veganen, glutenfreien und Halal-Optionen.",
+          "Местная и современная кухня из сезонных продуктов, а также блюда по Вашему заказу. Завтрак подаётся каждое утро, по запросу с вегетарианскими, веганскими, безглютеновыми и халяль-вариантами.",
         ),
       },
       {
@@ -530,10 +529,10 @@ export const pages = {
       "Отель расположен на улице Угриновачки пут в районе Алтина, Земун, примерно в пятнадцати минутах езды от аэропорта имени Николы Теслы и территории EXPO 2027 и в двадцати минутах от центра Белграда. Трансфер из аэропорта организуем за дополнительную плату, достаточно сообщить нам время прибытия.",
     ),
     metaDescription: l(
-      "Kontakt hotela Bali Colosseum: Ugrinovački put 22. deo br. 31, Zemun (Altina), Beograd. Recepcija 24/7: +381 11 4088 510.",
-      "Contact Bali Colosseum Hotel: Ugrinovački put 22. deo No. 31, Zemun (Altina), Belgrade. Reception 24/7: +381 11 4088 510.",
-      "Kontakt Bali Colosseum Hotel: Ugrinovački put 22. deo Nr. 31, Zemun (Altina), Belgrad. Rezeption 24/7: +381 11 4088 510.",
-      "Контакты отеля Bali Colosseum: Ugrinovački put 22. deo, 31, Земун (Алтина), Белград. Ресепшен 24/7: +381 11 4088 510.",
+      "Kontakt hotela Bali Colosseum: Ugrinovački put 22. deo br. 31, Zemun (Altina), Beograd. Recepcija 24/7: +381 66 939 6781 (WhatsApp, Viber).",
+      "Contact Bali Colosseum Hotel: Ugrinovački put 22. deo No. 31, Zemun (Altina), Belgrade. Reception 24/7: +381 66 939 6781 (WhatsApp, Viber).",
+      "Kontakt Bali Colosseum Hotel: Ugrinovački put 22. deo Nr. 31, Zemun (Altina), Belgrad. Rezeption 24/7: +381 66 939 6781 (WhatsApp, Viber).",
+      "Контакты отеля Bali Colosseum: Ugrinovački put 22. deo, 31, Земун (Алтина), Белград. Ресепшен 24/7: +381 66 939 6781 (WhatsApp, Viber).",
     ),
   },
 };

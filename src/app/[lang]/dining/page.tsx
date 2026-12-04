@@ -8,7 +8,7 @@ import { photos } from "@/lib/images";
 import { pageMetadata } from "@/lib/seo";
 
 const copy = pages.dining;
-const venuePhotos = [photos.restaurant, photos.caveLounge, photos.lobby2, photos.table];
+const venuePhotos = [photos.restaurant, photos.poolLounge, photos.lobby2, photos.table];
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/dining">) {
   const { lang } = await params;
