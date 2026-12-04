@@ -2,28 +2,30 @@ import { notFound } from "next/navigation";
 import { Gallery, type GalleryItem } from "@/components/Lightbox";
 import { CtaBand, PageHero } from "@/components/Sections";
 import { nav, pages, ui } from "@/content/copy";
-import { rooms } from "@/content/rooms";
+import { interiors } from "@/content/interiors";
 import { hasLocale } from "@/lib/i18n";
-import { photos as ph, roomPhotos as rp } from "@/lib/images";
+import { bathrooms, photos as ph } from "@/lib/images";
 import { pageMetadata } from "@/lib/seo";
 
 const copy = pages.gallery;
 
+// Order follows the guest's journey: arrival, restaurant, rooms, spa.
+const order = ["hotel", "dining", "rooms", "wellness"] as const;
+
 const items: GalleryItem[] = [
+  ...[ph.lobby, ph.reception, ph.lobby2, ph.lobby3, ph.lobby4, ph.lobby5, ph.lobby6, ph.ship, ph.ship2, ph.hall, ph.hall2, ph.hall3, ph.hall4, ph.hall5, ph.hall6, ph.hall7, ph.facade].map(
+    (photo) => ({ photo, category: "hotel" }),
+  ),
+  ...[ph.restaurant, ph.restaurant2, ph.restaurant3, ph.fireplace, ph.table, ph.table2, ph.bar].map((photo) => ({ photo, category: "dining" })),
+  ...[...interiors.flatMap((i) => i.photos), ...bathrooms].map((photo) => ({ photo, category: "rooms" })),
   ...[ph.cave, ph.pool, ph.cave2, ph.poolWaterfall, ph.caveJacuzzi, ph.poolLoungers, ph.caveWater, ph.poolPalm, ph.caveWater2, ph.poolLounge, ph.caveLounge, ph.spaEntrance, ph.ring, ph.ringAbove, ph.punchBag, ph.ring2].map(
     (photo) => ({ photo, category: "wellness" }),
   ),
-  ...[
-    ...rooms.flatMap((r) => r.photos.slice(0, 2)),
-    ...[rp.red, rp.blue, rp.burgundy, rp.green, rp.olive, rp.grey, rp.painted, rp.lilac, rp.single, rp.blackWhite, rp.blackGold, rp.goldWhite, rp.studio, rp.silver, rp.bathroom, rp.bathroomMosaic],
-  ].map((photo) => ({ photo, category: "rooms" })),
-  ...[ph.restaurant, ph.restaurant2, ph.restaurant3, ph.fireplace, ph.table, ph.table2, ph.bar].map((photo) => ({ photo, category: "dining" })),
-  ...[ph.facade, ph.lobby, ph.lobby2, ph.reception, ph.hall, ph.hall2].map((photo) => ({ photo, category: "hotel" })),
 ];
 
-// Interleave categories so the "All" view feels varied.
+// "All" view: categories interleaved in journey order so the page feels varied from the start.
 const mixed: GalleryItem[] = [];
-const byCat = ["wellness", "rooms", "dining", "hotel"].map((c) => items.filter((i) => i.category === c));
+const byCat = order.map((c) => items.filter((i) => i.category === c));
 for (let i = 0; byCat.some((list) => i < list.length); i++) {
   for (const list of byCat) if (list[i]) mixed.push(list[i]);
 }
@@ -48,10 +50,10 @@ export default async function GalleryPage({ params }: PageProps<"/[lang]/gallery
           lang={lang}
           items={mixed}
           filters={[
-            { id: "rooms", label: ui.rooms[lang] },
-            { id: "wellness", label: label("wellness") },
-            { id: "dining", label: label("dining") },
             { id: "hotel", label: ui.hotel[lang] },
+            { id: "dining", label: label("dining") },
+            { id: "rooms", label: label("rooms") },
+            { id: "wellness", label: label("wellness") },
           ]}
         />
       </section>

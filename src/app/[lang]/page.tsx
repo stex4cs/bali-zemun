@@ -12,7 +12,8 @@ import { home, meta, pages, ui } from "@/content/copy";
 import { offers } from "@/content/offers";
 import { rooms } from "@/content/rooms";
 import { hasLocale } from "@/lib/i18n";
-import { photos, roomPhotos } from "@/lib/images";
+import { photos } from "@/lib/images";
+import { getInterior } from "@/content/interiors";
 import { href } from "@/lib/routes";
 import { pageMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
@@ -62,21 +63,20 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-      {/* Hero */}
+      {/* Hero — the guest's arrival */}
       <section className="relative flex h-svh min-h-[620px] flex-col text-white">
-        <HeroSlideshow lang={lang} photos={[photos.cave, photos.pool, roomPhotos.royal1, photos.restaurant]} />
+        <HeroSlideshow
+          lang={lang}
+          photos={[photos.lobby, photos.restaurant, getInterior("zlatni-apartman").photos[0], photos.cave]}
+        />
         <div className="container-x relative z-10 flex flex-1 flex-col items-center justify-center pt-24 pb-20 text-center md:pb-44">
-          <p className="eyebrow fade-up text-white/85">
-            {home.heroKicker[lang].split(" · ").map((part, i) => (
-              <span key={part} className={i ? "mt-2 block sm:mt-0 sm:inline" : ""}>
-                {i > 0 && <span className="hidden sm:inline"> · </span>}
-                {part}
-              </span>
-            ))}
-          </p>
-          <h1 className="fade-up mt-6 max-w-5xl text-[2.9rem] leading-[1.04] [animation-delay:150ms] sm:text-6xl md:text-7xl lg:text-[6.2rem]">
+          <p className="eyebrow fade-up text-white/85">{home.heroKicker[lang]}</p>
+          <h1 className="fade-up mt-6 max-w-5xl text-[3.1rem] leading-[1.04] [animation-delay:150ms] sm:text-7xl md:text-8xl lg:text-[7rem]">
             {home.heroTitle[lang]}
           </h1>
+          <p className="fade-up mt-5 font-display text-xl text-white/90 italic [animation-delay:250ms] sm:text-2xl md:text-3xl">
+            {home.heroSub[lang]}
+          </p>
           <Link href="#dobrodosli" className="fade-up mt-10 eyebrow flex flex-col items-center gap-3 text-white/80 [animation-delay:400ms] hover:text-white">
             {ui.discoverMore[lang]}
             <span className="block h-10 w-px animate-pulse bg-white/70" aria-hidden />
@@ -94,9 +94,6 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         <div className="mx-auto max-w-4xl text-center" data-reveal>
           <p className="eyebrow text-bronze-dark">{home.introTitle[lang]}</p>
           <p className="mt-8 font-display text-[1.4rem] leading-snug text-ink/90 sm:text-[1.7rem] md:text-[1.95rem]">{home.introText[lang]}</p>
-          <Link href={href(lang, "wellness")} className="link-line mt-10">
-            {ui.discoverMore[lang]}
-          </Link>
         </div>
         <dl className="mx-auto mt-20 grid max-w-5xl grid-cols-2 gap-y-10 border-t border-stone pt-12 md:grid-cols-4" data-reveal>
           {home.stats.map((s) => (
@@ -110,6 +107,75 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
           ))}
         </dl>
       </section>
+
+      {/* 1. Reception & lobby */}
+      <SplitFeature
+        lang={lang}
+        photo={photos.lobby2}
+        photo2={photos.reception}
+        kicker={home.welcomeKicker[lang]}
+        title={home.welcomeTitle[lang]}
+        text={home.welcomeText[lang]}
+      />
+      <section className="container-x pb-24 md:pb-32">
+        <Gallery
+          lang={lang}
+          layout="strip"
+          items={[photos.lobby3, photos.ship, photos.lobby5, photos.hall, photos.hall2].map((photo) => ({ photo }))}
+        />
+      </section>
+
+      {/* 2. Restaurant */}
+      <SplitFeature
+        dark
+        reverse
+        lang={lang}
+        photo={photos.restaurant2}
+        photo2={photos.bar}
+        kicker={pages.dining.title[lang]}
+        title={home.diningTitle[lang]}
+        text={home.diningText[lang]}
+        cta={{ href: href(lang, "dining"), label: ui.discoverMore[lang] }}
+      />
+
+      {/* 3. Rooms */}
+      <section className="container-x py-24 md:py-32">
+        <RoomsFilter
+          lang={lang}
+          header={<SectionHeading kicker={pages.rooms.kicker[lang]} title={home.roomsTitle[lang]} text={home.roomsText[lang]} />}
+          items={rooms.map((room) => ({
+            key: room.slug,
+            category: room.category,
+            node: <RoomCard room={room} lang={lang} />,
+          }))}
+        />
+        <div className="mt-14 text-center">
+          <Link href={href(lang, "rooms")} className="btn btn-outline">
+            {ui.viewAllRooms[lang]}
+          </Link>
+        </div>
+      </section>
+
+      {/* 4. Wellness & spa */}
+      <SplitFeature
+        dark
+        lang={lang}
+        photo={photos.pool}
+        photo2={photos.cave}
+        kicker={pages.wellness.title[lang]}
+        title={home.wellnessTitle[lang]}
+        text={home.wellnessText[lang]}
+        cta={{ href: href(lang, "wellness"), label: ui.discoverMore[lang] }}
+      >
+        <ul className="mt-8 grid grid-cols-2 gap-x-6 gap-y-3 text-sm text-ivory/80">
+          {pages.wellness.features.map((f) => (
+            <li key={f.title.en} className="flex items-center gap-3">
+              <span className="h-px w-5 shrink-0 bg-bronze" aria-hidden />
+              {f.title[lang]}
+            </li>
+          ))}
+        </ul>
+      </SplitFeature>
 
       {/* Offers */}
       <section className="bg-sand py-24 md:py-32">
@@ -140,57 +206,6 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         </div>
       </section>
 
-      {/* Rooms */}
-      <section className="container-x py-24 md:py-32">
-        <RoomsFilter
-          lang={lang}
-          header={<SectionHeading kicker={pages.rooms.kicker[lang]} title={home.roomsTitle[lang]} text={home.roomsText[lang]} />}
-          items={rooms.map((room) => ({
-            key: room.slug,
-            category: room.category,
-            node: <RoomCard room={room} lang={lang} />,
-          }))}
-        />
-        <div className="mt-14 text-center">
-          <Link href={href(lang, "rooms")} className="btn btn-outline">
-            {ui.viewAllRooms[lang]}
-          </Link>
-        </div>
-      </section>
-
-      {/* Wellness */}
-      <SplitFeature
-        dark
-        lang={lang}
-        photo={photos.pool}
-        photo2={roomPhotos.spaSuite2}
-        kicker={pages.wellness.title[lang]}
-        title={home.wellnessTitle[lang]}
-        text={home.wellnessText[lang]}
-        cta={{ href: href(lang, "wellness"), label: ui.discoverMore[lang] }}
-      >
-        <ul className="mt-8 grid grid-cols-2 gap-x-6 gap-y-3 text-sm text-ivory/80">
-          {pages.wellness.features.slice(0, 6).map((f) => (
-            <li key={f.title.en} className="flex items-center gap-3">
-              <span className="h-px w-5 bg-bronze" aria-hidden />
-              {f.title[lang]}
-            </li>
-          ))}
-        </ul>
-      </SplitFeature>
-
-      {/* Dining */}
-      <SplitFeature
-        reverse
-        lang={lang}
-        photo={photos.restaurant2}
-        photo2={photos.bar}
-        kicker={pages.dining.title[lang]}
-        title={home.diningTitle[lang]}
-        text={home.diningText[lang]}
-        cta={{ href: href(lang, "dining"), label: ui.discoverMore[lang] }}
-      />
-
       {/* Events */}
       <section className="relative flex min-h-[80svh] items-end overflow-hidden text-white">
         <Photo photo={photos.restaurant3} lang={lang} className="absolute inset-0" />
@@ -212,7 +227,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       {/* Location */}
       <section className="container-x grid gap-14 py-24 md:grid-cols-12 md:gap-10 md:py-32">
         <div className="md:col-span-5">
-          <SectionHeading kicker="Altina · Zemun" title={home.locationTitle[lang]} text={home.locationText[lang]} />
+          <SectionHeading kicker="Beograd · Zemun · Altina" title={home.locationTitle[lang]} text={home.locationText[lang]} />
           <div className="mt-10" data-reveal>
             <p className="eyebrow mb-4 text-muted">{home.distancesTitle[lang]}</p>
             <Distances lang={lang} />
@@ -238,12 +253,18 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
           <Gallery
             lang={lang}
             layout="strip"
-            items={[photos.cave, roomPhotos.royal1, photos.restaurant, photos.pool, photos.ringAbove, roomPhotos.presidential1].map((photo) => ({ photo }))}
+            items={[
+              photos.lobby,
+              photos.restaurant,
+              getInterior("apartman-baldahin").photos[0],
+              photos.cave,
+              photos.ringAbove,
+            ].map((photo) => ({ photo }))}
           />
         </div>
       </section>
 
-      <CtaBand lang={lang} photo={photos.lobby} />
+      <CtaBand lang={lang} photo={photos.lobby3} />
     </>
   );
 }

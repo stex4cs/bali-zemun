@@ -1,6 +1,6 @@
 import Image from "next/image";
 import type { Locale } from "@/lib/i18n";
-import { isRemote, type Photo as PhotoT } from "@/lib/images";
+import { PHOTO_QUALITY, isRemote, type Photo as PhotoT } from "@/lib/images";
 
 type Props = {
   photo: PhotoT;
@@ -22,6 +22,7 @@ export function Photo({ photo, lang, sizes = "100vw", priority, className = "", 
         sizes={sizes}
         priority={priority}
         unoptimized={isRemote(photo)}
+        quality={PHOTO_QUALITY}
         className={`object-cover ${imgClassName}`}
       />
     </div>

@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Locale } from "@/lib/i18n";
-import { isRemote, type Photo } from "@/lib/images";
+import { PHOTO_QUALITY, isRemote, type Photo } from "@/lib/images";
 import { ui } from "@/content/copy";
 import { IconChevronLeft, IconChevronRight, IconClose } from "./Icons";
 
@@ -84,6 +84,7 @@ export function Gallery({
                 alt={item.photo.alt[lang]}
                 width={900}
                 unoptimized={isRemote(item.photo)}
+        quality={PHOTO_QUALITY}
                 height={1100}
                 sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
                 className="h-auto w-full transition-transform duration-[1200ms] ease-(--ease-lux) group-hover:scale-[1.04]"
@@ -109,6 +110,7 @@ export function Gallery({
                 alt={item.photo.alt[lang]}
                 fill
                 unoptimized={isRemote(item.photo)}
+        quality={PHOTO_QUALITY}
                 sizes={i === 0 ? "(min-width: 768px) 50vw, 100vw" : "(min-width: 768px) 25vw, 50vw"}
                 className="object-cover transition-transform duration-[1200ms] ease-(--ease-lux) group-hover:scale-105"
               />
@@ -127,7 +129,8 @@ export function Gallery({
         {current && (
           <div className="relative flex h-full w-full items-center justify-center" onClick={(e) => e.target === e.currentTarget && close()}>
             <div className="relative h-[78vh] w-[92vw] md:w-[80vw]">
-              <Image src={current.photo.src} alt={current.photo.alt[lang]} fill sizes="90vw" unoptimized={isRemote(current.photo)} className="object-contain" />
+              <Image src={current.photo.src} alt={current.photo.alt[lang]} fill sizes="90vw" unoptimized={isRemote(current.photo)}
+        quality={PHOTO_QUALITY} className="object-contain" />
             </div>
             <p className="absolute bottom-6 left-1/2 -translate-x-1/2 text-center text-sm text-white/75">
               {current.photo.alt[lang]} · {open! + 1} / {visible.length}

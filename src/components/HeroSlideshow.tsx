@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import type { Locale } from "@/lib/i18n";
-import { isRemote, type Photo } from "@/lib/images";
+import { PHOTO_QUALITY, isRemote, type Photo } from "@/lib/images";
 
 /** Full-bleed cross-fading slideshow with a slow Ken Burns zoom. */
 export function HeroSlideshow({ photos, lang, interval = 6500 }: { photos: Photo[]; lang: Locale; interval?: number }) {
@@ -31,6 +31,7 @@ export function HeroSlideshow({ photos, lang, interval = 6500 }: { photos: Photo
             sizes="100vw"
             priority={i === 0}
             unoptimized={isRemote(photo)}
+        quality={PHOTO_QUALITY}
             className={`object-cover ${i === index ? "kenburns" : ""}`}
           />
         </div>

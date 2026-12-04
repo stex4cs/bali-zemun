@@ -6,7 +6,10 @@ import { CtaBand, Intro, PageHero } from "@/components/Sections";
 import { pages, ui } from "@/content/copy";
 import { offers } from "@/content/offers";
 import { hasLocale } from "@/lib/i18n";
-import { photos, roomPhotos } from "@/lib/images";
+import { photos } from "@/lib/images";
+import { getInterior } from "@/content/interiors";
+
+const hero = getInterior("spa-apartman").photos[1];
 import { href } from "@/lib/routes";
 import { pageMetadata } from "@/lib/seo";
 import { bookingUrl } from "@/lib/site";
@@ -16,7 +19,7 @@ const copy = pages.offers;
 export async function generateMetadata({ params }: PageProps<"/[lang]/offers">) {
   const { lang } = await params;
   if (!hasLocale(lang)) return {};
-  return pageMetadata({ lang, route: "offers", title: copy.title[lang], description: copy.metaDescription[lang], photo: roomPhotos.spaSuite2 });
+  return pageMetadata({ lang, route: "offers", title: copy.title[lang], description: copy.metaDescription[lang], photo: hero });
 }
 
 export default async function OffersPage({ params }: PageProps<"/[lang]/offers">) {
@@ -25,7 +28,7 @@ export default async function OffersPage({ params }: PageProps<"/[lang]/offers">
 
   return (
     <>
-      <PageHero lang={lang} photo={roomPhotos.spaSuite2} kicker={copy.kicker[lang]} title={copy.title[lang]} />
+      <PageHero lang={lang} photo={hero} kicker={copy.kicker[lang]} title={copy.title[lang]} />
       <Intro kicker={copy.kicker[lang]} text={copy.intro[lang]} />
 
       <div className="pb-16">
