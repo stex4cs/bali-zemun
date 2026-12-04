@@ -48,6 +48,8 @@ export type Room = {
   photos: Photo[];
   /** Empty = price on request. */
   prices: Price[];
+  /** Part of the Royal collection (Caesar Palace, Kleopatra). */
+  royal?: boolean;
 };
 
 /** `bathroom: true` adds the best bathroom photo (folder 11) after the room photos. */
@@ -110,7 +112,7 @@ export const rooms: Room[] = [
     ),
     highlights: list(),
     prices: [{ guests: 2, breakfast: 50, noBreakfast: 45 }],
-    folders: ["24", "05", "06", "10", "27", "28", "33", "19", "20"],
+    folders: ["33", "24", "05", "06", "10", "27", "28", "19", "20"],
     bathroom: true,
   }),
   room({
@@ -132,7 +134,7 @@ export const rooms: Room[] = [
       "Трёхместные номера отеля Bali Colosseum дают достаточно пространства для спокойного отдыха троих гостей. Каждый оформлен по-своему, все оснащены кондиционером, мини-баром, телевизором, сейфом, рабочим столом, шкафом и ванной комнатой.",
     ),
     highlights: list(),
-    prices: [],
+    prices: [{ guests: 3, breakfast: 70, noBreakfast: 60 }],
     folders: ["29", "22", "23", "30", "32", "19", "20"],
   }),
   room({
@@ -266,7 +268,8 @@ export const rooms: Room[] = [
   room({
     slug: "caesar-palace",
     category: "suite",
-    name: l("Apartman Caesar Palace", "Caesar Palace Suite", "Caesar-Palace-Suite", "Люкс Caesar Palace"),
+    name: l("Royal apartman Caesar Palace", "Caesar Palace Royal Suite", "Royal-Suite Caesar Palace", "Королевский люкс Caesar Palace"),
+    royal: true,
     guests: 4,
     beds: l("Četiri ležaja", "Four beds", "Vier Schlafplätze", "Четыре спальных места"),
     short: l(
@@ -276,10 +279,10 @@ export const rooms: Room[] = [
       "Наш самый роскошный люкс с собственным бассейном, сауной и джакузи.",
     ),
     description: l(
-      "Apartman Caesar Palace kruna je hotela Bali Colosseum: zidovi tapacirani u zlatnim tonovima, kristalni luster i sopstveni bazen, sauna i đakuzi, samo za Vas. Za posebne prilike i goste kojima je privatnost na prvom mestu.",
-      "The Caesar Palace Suite is the crown of Bali Colosseum: walls upholstered in golden tones, a crystal chandelier and a pool, sauna and jacuzzi of your own. For special occasions and guests for whom privacy comes first.",
-      "Die Caesar-Palace-Suite ist die Krone des Bali Colosseum: in Goldtönen gepolsterte Wände, ein Kristallleuchter sowie eigener Pool, Sauna und Whirlpool, ganz für Sie allein. Für besondere Anlässe und Gäste, denen Privatsphäre am wichtigsten ist.",
-      "Люкс Caesar Palace — жемчужина отеля Bali Colosseum: стены, обитые в золотых тонах, хрустальная люстра и собственные бассейн, сауна и джакузи только для Вас. Для особых случаев и гостей, для которых приватность важнее всего.",
+      "Apartman Caesar Palace, zajedno sa apartmanom Kleopatra, čini Royal kolekciju hotela Bali Colosseum: zidovi tapacirani u zlatnim tonovima, kristalni luster i sopstveni bazen, sauna i đakuzi, samo za Vas. Za posebne prilike i goste kojima je privatnost na prvom mestu.",
+      "Together with the Cleopatra Suite, the Caesar Palace Suite forms the Royal Collection of Bali Colosseum: walls upholstered in golden tones, a crystal chandelier and a pool, sauna and jacuzzi of your own. For special occasions and guests for whom privacy comes first.",
+      "Gemeinsam mit der Suite Kleopatra bildet die Caesar-Palace-Suite die Royal-Kollektion des Bali Colosseum: in Goldtönen gepolsterte Wände, ein Kristallleuchter sowie eigener Pool, Sauna und Whirlpool, ganz für Sie allein. Für besondere Anlässe und Gäste, denen Privatsphäre am wichtigsten ist.",
+      "Вместе с люксом «Клеопатра» люкс Caesar Palace образует королевскую коллекцию отеля Bali Colosseum: стены, обитые в золотых тонах, хрустальная люстра и собственные бассейн, сауна и джакузи только для Вас. Для особых случаев и гостей, для которых приватность важнее всего.",
     ),
     highlights: list("privatePool", "privateSauna", "jacuzzi", "robes"),
     prices: [
@@ -288,6 +291,29 @@ export const rooms: Room[] = [
       { guests: 2, breakfast: 200 },
     ],
     folders: ["18"],
+  }),
+  room({
+    slug: "kleopatra",
+    category: "suite",
+    royal: true,
+    name: l("Royal apartman Kleopatra", "Cleopatra Royal Suite", "Royal-Suite Kleopatra", "Королевский люкс «Клеопатра»"),
+    guests: 2,
+    beds: l("Bračni krevet i sofa", "Double bed and sofa", "Doppelbett und Sofa", "Двуспальная кровать и диван"),
+    short: l(
+      "Apartman u zlatnim tonovima, sa sopstvenim wellnessom u ambijentu pećine.",
+      "A suite in golden tones, with its own wellness area set in a grotto.",
+      "Eine Suite in Goldtönen mit eigenem Wellnessbereich in einer Grotte.",
+      "Люкс в золотых тонах с собственной велнес-зоной в гроте.",
+    ),
+    description: l(
+      "Apartman Kleopatra, zajedno sa apartmanom Caesar Palace, čini Royal kolekciju hotela Bali Colosseum. Tapacirani zidovi u zlatnim tonovima, kristalni luster i salon otvaraju se ka privatnom wellnessu u ambijentu pećine, sa bazenom, đakuzijem i slapom.",
+      "Together with the Caesar Palace Suite, the Cleopatra Suite forms the Royal Collection of Bali Colosseum. Walls upholstered in golden tones, a crystal chandelier and a lounge open onto a private wellness area set in a grotto, with a pool, jacuzzi and waterfall.",
+      "Gemeinsam mit der Caesar-Palace-Suite bildet die Suite Kleopatra die Royal-Kollektion des Bali Colosseum. In Goldtönen gepolsterte Wände, ein Kristallleuchter und ein Salon öffnen sich zu einem privaten Wellnessbereich in einer Grotte, mit Pool, Whirlpool und Wasserfall.",
+      "Вместе с люксом Caesar Palace люкс «Клеопатра» образует королевскую коллекцию отеля Bali Colosseum. Стены в золотых тонах, хрустальная люстра и салон открываются в приватную велнес-зону в гроте с бассейном, джакузи и водопадом.",
+    ),
+    highlights: list("privatePool", "jacuzzi", "robes"),
+    prices: [],
+    folders: ["34"],
   }),
 ];
 

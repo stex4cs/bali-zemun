@@ -15,9 +15,6 @@ export function Footer({ lang }: { lang: Locale }) {
             <Logo />
           </Link>
           <p className="mt-8 max-w-xs leading-relaxed text-ivory/65">{footer.tagline[lang]}</p>
-          <p className="mt-6 text-bronze" aria-label={`${site.stars} ★`}>
-            {"★".repeat(site.stars)}
-          </p>
         </div>
         <div className="md:col-span-3">
           <p className="eyebrow mb-6 text-bronze">{footer.explore[lang]}</p>

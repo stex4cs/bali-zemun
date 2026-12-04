@@ -36,15 +36,55 @@ PICKS = {
 # Room photos: EVERY photo of each sorted room folder (as the hotel asked), exported to
 # public/images/sobe/<NN>/<nnn>.jpg, plus a manifest the site reads (src/content/room-photos.json).
 ROOM_FOLDERS = ["03", "04", "05", "06", "07", "08", "09", "10", "11", "18", "19", "20", "21", "22",
-                "23", "24", "25", "26", "27", "28", "29", "30", "31", "32", "33"]
+                "23", "24", "25", "26", "27", "28", "29", "30", "31", "32", "33", "34"]
 # Photos with a finger/hand in frame — never published.
 SKIP = {"003", "056", "104", "106", "111", "121", "215", "088", "170"}
 # Photo shown first for a folder (the best overview shot).
 LEAD = {"03": "055", "04": "031", "05": "004", "06": "024", "07": "045", "08": "051", "09": "058",
         "10": "218", "11": "204", "18": "079", "19": "137", "20": "208", "21": "063", "22": "069",
         "23": "099", "24": "103", "25": "108", "26": "114", "27": "119", "28": "127", "29": "134",
-        "30": "146", "31": "154", "32": "200", "33": "213"}
+        "30": "146", "31": "154", "32": "200", "33": "213", "34": "220"}
+# Near-duplicate threshold: photos of the same scene shot twice (aligned correlation >= this) are dropped.
+DUP_NCC = 0.5
 ROOM_SIDE = 2200
+
+_orb = None
+
+
+def _small(path):
+    import cv2
+    im = cv2.imread(path, cv2.IMREAD_GRAYSCALE)
+    h, w = im.shape
+    return cv2.resize(im, (320, int(h * 320 / w)), interpolation=cv2.INTER_AREA)
+
+
+def near_duplicate(a, b):
+    """True when b shows the same scene as a from (almost) the same spot."""
+    import cv2
+    import numpy as np
+    global _orb
+    _orb = _orb or cv2.ORB_create(1500)
+    A, B = _small(a), _small(b)
+    h = min(A.shape[0], B.shape[0])
+    A, B = A[:h], B[:h]
+    ka, da = _orb.detectAndCompute(A, None)
+    kb, db = _orb.detectAndCompute(B, None)
+    if da is None or db is None:
+        return False
+    m = cv2.BFMatcher(cv2.NORM_HAMMING, crossCheck=True).match(da, db)
+    if len(m) < 10:
+        return False
+    pa = np.float32([ka[x.queryIdx].pt for x in m])
+    pb = np.float32([kb[x.trainIdx].pt for x in m])
+    M, _ = cv2.estimateAffinePartial2D(pa, pb, ransacReprojThreshold=3)
+    if M is None:
+        return False
+    warped = cv2.warpAffine(A, M, (B.shape[1], B.shape[0]))
+    mask = cv2.warpAffine(np.ones_like(A), M, (B.shape[1], B.shape[0])) > 0
+    if mask.mean() < 0.7:
+        return False
+    return float(np.corrcoef(warped[mask].astype(float), B[mask].astype(float))[0, 1]) >= DUP_NCC
+
 
 def export(src_file, out, side=MAX_SIDE):
     im = Image.open(src_file).convert("RGB")
@@ -78,8 +118,13 @@ if __name__ == "__main__":
             nums.remove(lead)
             nums.insert(0, lead)
         manifest[key] = []
+        kept = []
         for n in nums:
             f = next(f for f in files if os.path.basename(f).startswith(n + "_"))
+            if any(near_duplicate(k, f) for k in kept):
+                print(f"  {key}: skip {n} (near-duplicate)")
+                continue
+            kept.append(f)
             out = os.path.join(dst, "sobe", key, n + ".jpg")
             export(f, out, ROOM_SIDE)
             total += os.path.getsize(out)

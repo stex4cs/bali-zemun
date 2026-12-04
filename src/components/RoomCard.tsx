@@ -33,7 +33,7 @@ export function RoomCard({ room, lang, sizes = "(min-width: 1024px) 33vw, (min-w
           imgClassName="transition-transform duration-[1400ms] ease-(--ease-lux) group-hover:scale-105"
         />
         <span className="eyebrow absolute top-4 left-4 bg-ivory/90 px-3 py-1.5 text-[0.6rem] text-ink">
-          {room.category === "suite" ? ui.suites[lang] : ui.rooms[lang]}
+          {room.royal ? "Royal" : room.category === "suite" ? ui.suites[lang] : ui.rooms[lang]}
         </span>
         <PriceBadge room={room} lang={lang} />
       </Link>

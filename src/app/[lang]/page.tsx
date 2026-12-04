@@ -5,7 +5,7 @@ import { Carousel } from "@/components/Carousel";
 import { HeroSlideshow } from "@/components/HeroSlideshow";
 import { Gallery } from "@/components/Lightbox";
 import { Photo } from "@/components/Photo";
-import { RoomCard } from "@/components/RoomCard";
+import { PriceBadge, RoomCard } from "@/components/RoomCard";
 import { RoomsFilter } from "@/components/RoomsFilter";
 import { CtaBand, Distances, MapEmbed, SectionHeading, SplitFeature } from "@/components/Sections";
 import { home, meta, pages, ui } from "@/content/copy";
@@ -39,8 +39,6 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
     url: site.url,
     telephone: [site.phone, ...site.mobiles.map((m) => m.display)],
     email: site.email,
-    starRating: { "@type": "Rating", ratingValue: site.stars },
-    numberOfRooms: site.rooms,
     checkinTime: site.checkIn,
     checkoutTime: site.checkOut,
     petsAllowed: site.petFriendly,
@@ -156,9 +154,37 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         </div>
       </section>
 
+      {/* Royal collection */}
+      <section className="bg-forest py-24 text-ivory md:py-32">
+        <div className="container-x">
+          <SectionHeading light align="center" kicker={home.royalKicker[lang]} title={home.royalTitle[lang]} text={home.royalText[lang]} />
+          <div className="mt-16 grid gap-10 md:grid-cols-2">
+            {rooms
+              .filter((r) => r.royal)
+              .map((r) => (
+                <Link key={r.slug} href={href(lang, "rooms", r.slug)} className="group block" data-reveal>
+                  <span className="relative block aspect-[4/3] overflow-hidden">
+                    <Photo
+                      photo={r.photos[0]}
+                      lang={lang}
+                      sizes="(min-width: 768px) 50vw, 100vw"
+                      className="absolute inset-0"
+                      imgClassName="transition-transform duration-[1400ms] ease-(--ease-lux) group-hover:scale-105"
+                    />
+                    <span className="eyebrow absolute top-4 left-4 bg-bronze px-3 py-1.5 text-[0.6rem] text-white">Royal</span>
+                    <PriceBadge room={r} lang={lang} />
+                  </span>
+                  <span className="mt-6 block font-display text-3xl transition-colors group-hover:text-bronze md:text-4xl">{r.name[lang]}</span>
+                  <span className="mt-3 block max-w-xl leading-relaxed text-ivory/70">{r.short[lang]}</span>
+                  <span className="link-line mt-6 text-ivory">{ui.details[lang]}</span>
+                </Link>
+              ))}
+          </div>
+        </div>
+      </section>
+
       {/* 4. Wellness & spa */}
       <SplitFeature
-        dark
         lang={lang}
         photo={photos.pool}
         photo2={photos.cave}
@@ -167,7 +193,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         text={home.wellnessText[lang]}
         cta={{ href: href(lang, "wellness"), label: ui.discoverMore[lang] }}
       >
-        <ul className="mt-8 grid grid-cols-2 gap-x-6 gap-y-3 text-sm text-ivory/80">
+        <ul className="mt-8 grid grid-cols-2 gap-x-6 gap-y-3 text-sm text-ink/75">
           {pages.wellness.features.map((f) => (
             <li key={f.title.en} className="flex items-center gap-3">
               <span className="h-px w-5 shrink-0 bg-bronze" aria-hidden />
