@@ -1,6 +1,7 @@
 import { l, type L10n } from "@/lib/i18n";
 import { photos, type Photo } from "@/lib/images";
-import { getInterior } from "./interiors";
+import { photo } from "./room-photos";
+import { getRoom } from "./rooms";
 
 export type Offer = {
   id: string;
@@ -49,7 +50,7 @@ export const offers: Offer[] = [
       ["Eine Nacht in der Suite mit Sauna und Whirlpool", "Sekt und frisches Obst in der Suite", "Abendessen zu zweit im Restaurant", "Später Check-out, nach Verfügbarkeit"],
       ["Ночь в люксе с сауной и джакузи", "Игристое вино и свежие фрукты в номере", "Ужин на двоих в ресторане", "Поздний выезд при наличии возможности"],
     ),
-    photo: getInterior("spa-apartman").photos[1],
+    photo: photo("03", "057", getRoom("presidential-suite")!.name),
   },
   {
     id: "spa-day",
@@ -78,12 +79,12 @@ export const offers: Offer[] = [
       "Просторные семейные номера и бассейны, которые дети обязательно полюбят. Дети до пяти лет размещаются бесплатно.",
     ),
     includes: items(
-      ["Porodična soba do 45 m²", "Deca do pet godina besplatno", "Pristup bazenima za celu porodicu", "Besplatan bežični internet"],
-      ["A family room of up to 45 m²", "Children up to five years stay free", "Pool access for the whole family", "Complimentary Wi-Fi"],
-      ["Familienzimmer bis 45 m²", "Kinder bis fünf Jahre kostenfrei", "Poolzugang für die ganze Familie", "Kostenfreies WLAN"],
-      ["Семейный номер площадью до 45 м²", "Дети до пяти лет бесплатно", "Доступ к бассейнам для всей семьи", "Бесплатный Wi-Fi"],
+      ["Četvorokrevetna soba za celu porodicu", "Deca do pet godina besplatno", "Pristup bazenima za celu porodicu", "Besplatan bežični internet"],
+      ["A quadruple room for the whole family", "Children up to five years stay free", "Pool access for the whole family", "Complimentary Wi-Fi"],
+      ["Vierbettzimmer für die ganze Familie", "Kinder bis fünf Jahre kostenfrei", "Poolzugang für die ganze Familie", "Kostenfreies WLAN"],
+      ["Четырёхместный номер для всей семьи", "Дети до пяти лет бесплатно", "Доступ к бассейнам для всей семьи", "Бесплатный Wi-Fi"],
     ),
-    photo: getInterior("narandzasta").photos[0],
+    photo: getRoom("quadruple")!.photos[0],
   },
   {
     id: "business",
@@ -100,6 +101,6 @@ export const offers: Offer[] = [
       ["Flughafentransfer gegen Aufpreis", "Frühes Frühstück auf Wunsch", "Kostenfreies WLAN", "Zugang zu Pools und Sauna"],
       ["Трансфер из аэропорта за доплату", "Ранний завтрак по запросу", "Бесплатный Wi-Fi", "Доступ к бассейнам и сауне"],
     ),
-    photo: getInterior("srebrno-bela").photos[0],
+    photo: getRoom("standard-double")!.photos[0],
   },
 ];

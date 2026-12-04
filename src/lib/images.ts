@@ -70,14 +70,3 @@ export const photos = {
 } satisfies Record<string, Photo>;
 
 export type PhotoKey = keyof typeof photos;
-
-/** Photo n (1-based) of an interior exported as sobe/<id>-<n>.jpg; alt = the interior's name. */
-export const interiorPhoto = (id: string, n: number, name: L10n): Photo => ({
-  src: `/images/sobe/${id}-${n}.jpg`,
-  alt: name,
-});
-
-const bath = (path: string) =>
-  p(`sobe/${path}`, "Kupatilo", "Bathroom", "Badezimmer", "Ванная комната");
-
-export const bathrooms = [bath("kupatilo"), bath("kupatilo-mozaik"), bath("kupatilo-2"), bath("kupatilo-3")];

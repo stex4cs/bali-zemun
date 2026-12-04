@@ -31,45 +31,24 @@ PICKS = {
     # dining
     "restoran/sala": "173", "restoran/sala-2": "175", "restoran/sala-3": "165", "restoran/kamin": "168",
     "restoran/sto": "181", "restoran/sto-2": "183", "restoran/bar": "185",
-    # bathrooms
-    "sobe/kupatilo": "204", "sobe/kupatilo-mozaik": "159", "sobe/kupatilo-2": "151", "sobe/kupatilo-3": "061",
 }
 
-# Every room/suite (one entry per physical interior) -> sobe/<id>-<n>.jpg
-INTERIORS = {
-    "spa-apartman": ["055", "057", "053", "054"],
-    "apartman-baldahin": ["031", "028", "030", "026"],
-    "zlatni-apartman": ["079", "072", "082", "083"],
-    "beli-apartman": ["137", "140", "141", "143"],
-    "studio": ["208", "205", "206", "210"],
-    "kamena": ["063", "067", "065", "068"],
-    "crvena": ["004", "007", "009", "006"],
-    "plava": ["024", "023", "025"],
-    "bordo": ["058", "060", "059"],
-    "crno-zlatna": ["045", "044", "046", "049"],
-    "stuko": ["200", "197", "198", "201"],
-    "zlatno-bela": ["069", "070", "071"],
-    "srebrna": ["218", "219", "001"],
-    "srebrno-bela": ["213", "214", "216", "217"],
-    "maslinasta": ["099", "101", "102"],
-    "siva": ["103", "105", "107"],
-    "crni-krevet": ["108", "109", "110"],
-    "oslikana": ["114", "113", "116"],
-    "ljubicasta": ["119", "118", "120"],
-    "dvokrevetna": ["127", "125", "128"],
-    "belo-crna": ["134", "131", "135"],
-    "belo-crna-fotelje": ["146", "145", "148"],
-    "narandzasta": ["154", "156", "152", "155"],
-    "zelena": ["051", "052"],
-}
-for rid, nums in INTERIORS.items():
-    for i, n in enumerate(nums, 1):
-        PICKS[f"sobe/{rid}-{i}"] = n
+# Room photos: EVERY photo of each sorted room folder (as the hotel asked), exported to
+# public/images/sobe/<NN>/<nnn>.jpg, plus a manifest the site reads (src/content/room-photos.json).
+ROOM_FOLDERS = ["03", "04", "05", "06", "07", "08", "09", "10", "11", "18", "19", "20", "21", "22",
+                "23", "24", "25", "26", "27", "28", "29", "30", "31", "32", "33"]
+# Photos with a finger/hand in frame — never published.
+SKIP = {"003", "056", "104", "106", "111", "121", "215", "088", "170"}
+# Photo shown first for a folder (the best overview shot).
+LEAD = {"03": "055", "04": "031", "05": "004", "06": "024", "07": "045", "08": "051", "09": "058",
+        "10": "218", "11": "204", "18": "079", "19": "137", "20": "208", "21": "063", "22": "069",
+        "23": "099", "24": "103", "25": "108", "26": "114", "27": "119", "28": "127", "29": "134",
+        "30": "146", "31": "154", "32": "200", "33": "213"}
+ROOM_SIDE = 2200
 
-
-def export(src_file, out):
+def export(src_file, out, side=MAX_SIDE):
     im = Image.open(src_file).convert("RGB")
-    im.thumbnail((MAX_SIDE, MAX_SIDE), Image.LANCZOS)
+    im.thumbnail((side, side), Image.LANCZOS)
     # sharpen at the final size: fine detail, low threshold so walls/skin stay clean
     im = im.filter(ImageFilter.UnsharpMask(radius=1.1, percent=70, threshold=3))
     os.makedirs(os.path.dirname(out), exist_ok=True)
@@ -85,4 +64,28 @@ if __name__ == "__main__":
         out = os.path.join(dst, name + ".jpg")
         export(f[0], out)
         total += os.path.getsize(out)
-    print(f"{len(PICKS)} photos, {total/1e6:.1f} MB")
+    # rooms: whole folders
+    import json, shutil
+    shutil.rmtree(os.path.join(dst, "sobe"), ignore_errors=True)
+    manifest = {}
+    for key in ROOM_FOLDERS:
+        folder = glob.glob(os.path.join(src, f"{key}_*"))
+        assert len(folder) == 1, (key, folder)
+        files = sorted(glob.glob(os.path.join(folder[0], "*.jpg")))
+        nums = [os.path.basename(f)[:3] for f in files if os.path.basename(f)[:3] not in SKIP]
+        lead = LEAD.get(key)
+        if lead in nums:
+            nums.remove(lead)
+            nums.insert(0, lead)
+        manifest[key] = []
+        for n in nums:
+            f = next(f for f in files if os.path.basename(f).startswith(n + "_"))
+            out = os.path.join(dst, "sobe", key, n + ".jpg")
+            export(f, out, ROOM_SIDE)
+            total += os.path.getsize(out)
+            manifest[key].append(f"/images/sobe/{key}/{n}.jpg")
+    mpath = os.path.join(os.path.dirname(__file__), "..", "src", "content", "room-photos.json")
+    with open(mpath, "w") as fh:
+        json.dump(manifest, fh, indent=1)
+    n_rooms = sum(len(v) for v in manifest.values())
+    print(f"{len(PICKS)} photos + {n_rooms} room photos in {len(manifest)} folders, {total/1e6:.1f} MB")

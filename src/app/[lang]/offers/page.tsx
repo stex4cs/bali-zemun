@@ -7,9 +7,10 @@ import { pages, ui } from "@/content/copy";
 import { offers } from "@/content/offers";
 import { hasLocale } from "@/lib/i18n";
 import { photos } from "@/lib/images";
-import { getInterior } from "@/content/interiors";
+import { photo } from "@/content/room-photos";
+import { getRoom } from "@/content/rooms";
 
-const hero = getInterior("spa-apartman").photos[1];
+const hero = photo("03", "057", getRoom("presidential-suite")!.name);
 import { href } from "@/lib/routes";
 import { pageMetadata } from "@/lib/seo";
 import { bookingUrl } from "@/lib/site";

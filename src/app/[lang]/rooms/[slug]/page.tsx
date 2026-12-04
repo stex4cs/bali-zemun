@@ -4,14 +4,15 @@ import { BookingForm } from "@/components/BookingForm";
 import { Carousel } from "@/components/Carousel";
 import { IconCheck } from "@/components/Icons";
 import { Gallery } from "@/components/Lightbox";
-import { RoomCard, RoomMeta } from "@/components/RoomCard";
+import { RateTable, RoomCard, RoomMeta } from "@/components/RoomCard";
+import { IconWhatsApp } from "@/components/Icons";
 import { PageHero } from "@/components/Sections";
 import { pages, ui } from "@/content/copy";
-import { getRoom, rooms } from "@/content/rooms";
+import { fromPrice, getRoom, rooms } from "@/content/rooms";
 import { hasLocale, locales } from "@/lib/i18n";
 import { href } from "@/lib/routes";
 import { pageMetadata } from "@/lib/seo";
-import { site } from "@/lib/site";
+import { messenger, site } from "@/lib/site";
 
 export const dynamicParams = false;
 
@@ -28,7 +29,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/rooms/[slu
     route: "rooms",
     sub: room.slug,
     title: room.name[lang],
-    description: `${room.short[lang]} ${room.size} m², ${ui.upTo[lang]} ${room.guests} ${ui.guestsCount[lang]}.`,
+    description: `${room.short[lang]} ${fromPrice(room) !== null ? `${ui.from[lang]} ${fromPrice(room)} € ${ui.perNight[lang]}.` : ""}`,
     photo: room.photos[0],
   });
 }
@@ -83,16 +84,22 @@ export default async function RoomPage({ params }: PageProps<"/[lang]/rooms/[slu
         <aside id="rezervacija" className="scroll-mt-28 md:col-span-4 md:col-start-9">
           <div className="sticky top-28 bg-sand p-8 md:p-10">
             <p className="eyebrow text-bronze-dark">{site.shortName}</p>
-            <h2 className="mt-3 text-3xl">{ui.checkAvailability[lang]}</h2>
-            <div className="mt-8">
+            <h2 className="mt-3 text-3xl">{ui.ratesTitle[lang]}</h2>
+            <div className="mt-6">
+              <RateTable room={room} lang={lang} />
+            </div>
+            <h3 className="mt-10 text-2xl">{ui.checkAvailability[lang]}</h3>
+            <div className="mt-6">
               <BookingForm lang={lang} variant="stacked" />
             </div>
-            <p className="mt-6 text-sm text-muted">
-              {ui.callUs[lang]}:{" "}
-              <a href={site.phoneHref} className="text-ink hover:underline">
-                {site.phone}
-              </a>
-            </p>
+            <a
+              href={messenger.whatsapp(site.mobiles[0], `${ui.whatsappGreeting[lang]} ${room.name[lang]}.`)}
+              target="_blank"
+              rel="noopener"
+              className="mt-6 flex items-center gap-2 text-sm text-ink hover:text-bronze-dark"
+            >
+              <IconWhatsApp width={18} height={18} /> {ui.messageUs[lang]}
+            </a>
           </div>
         </aside>
       </section>

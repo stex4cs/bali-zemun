@@ -2,12 +2,19 @@ import { notFound } from "next/navigation";
 import { Gallery, type GalleryItem } from "@/components/Lightbox";
 import { CtaBand, PageHero } from "@/components/Sections";
 import { nav, pages, ui } from "@/content/copy";
-import { interiors } from "@/content/interiors";
+import { rooms } from "@/content/rooms";
+import { folderPhotos } from "@/content/room-photos";
 import { hasLocale } from "@/lib/i18n";
-import { bathrooms, photos as ph } from "@/lib/images";
+import { l } from "@/lib/i18n";
+import { photos as ph } from "@/lib/images";
 import { pageMetadata } from "@/lib/seo";
 
 const copy = pages.gallery;
+
+function dedupe<T extends { src: string }>(list: T[]): T[] {
+  const seen = new Set<string>();
+  return list.filter((p) => (seen.has(p.src) ? false : (seen.add(p.src), true)));
+}
 
 // Order follows the guest's journey: arrival, restaurant, rooms, spa.
 const order = ["hotel", "dining", "rooms", "wellness"] as const;
@@ -17,7 +24,9 @@ const items: GalleryItem[] = [
     (photo) => ({ photo, category: "hotel" }),
   ),
   ...[ph.restaurant, ph.restaurant2, ph.restaurant3, ph.fireplace, ph.table, ph.table2, ph.bar].map((photo) => ({ photo, category: "dining" })),
-  ...[...interiors.flatMap((i) => i.photos), ...bathrooms].map((photo) => ({ photo, category: "rooms" })),
+  ...dedupe([...rooms.flatMap((r) => r.photos), ...folderPhotos(["11"], l("Kupatilo", "Bathroom", "Badezimmer", "Ванная комната"))]).map(
+    (photo) => ({ photo, category: "rooms" }),
+  ),
   ...[ph.cave, ph.pool, ph.cave2, ph.poolWaterfall, ph.caveJacuzzi, ph.poolLoungers, ph.caveWater, ph.poolPalm, ph.caveWater2, ph.poolLounge, ph.caveLounge, ph.spaEntrance, ph.ring, ph.ringAbove, ph.punchBag, ph.ring2].map(
     (photo) => ({ photo, category: "wellness" }),
   ),

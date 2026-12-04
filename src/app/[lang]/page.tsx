@@ -10,10 +10,9 @@ import { RoomsFilter } from "@/components/RoomsFilter";
 import { CtaBand, Distances, MapEmbed, SectionHeading, SplitFeature } from "@/components/Sections";
 import { home, meta, pages, ui } from "@/content/copy";
 import { offers } from "@/content/offers";
-import { rooms } from "@/content/rooms";
+import { getRoom, rooms } from "@/content/rooms";
 import { hasLocale } from "@/lib/i18n";
 import { photos } from "@/lib/images";
-import { getInterior } from "@/content/interiors";
 import { href } from "@/lib/routes";
 import { pageMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
@@ -45,6 +44,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
     checkinTime: site.checkIn,
     checkoutTime: site.checkOut,
     petsAllowed: site.petFriendly,
+    priceRange: "€40 – €400",
     address: {
       "@type": "PostalAddress",
       streetAddress: site.address.street,
@@ -67,7 +67,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       <section className="relative flex h-svh min-h-[620px] flex-col text-white">
         <HeroSlideshow
           lang={lang}
-          photos={[photos.lobby, photos.restaurant, getInterior("zlatni-apartman").photos[0], photos.cave]}
+          photos={[photos.lobby, photos.restaurant, getRoom("caesar-palace")!.photos[0], photos.cave]}
         />
         <div className="container-x relative z-10 flex flex-1 flex-col items-center justify-center pt-24 pb-20 text-center md:pb-44">
           <p className="eyebrow fade-up text-white/85">{home.heroKicker[lang]}</p>
@@ -256,7 +256,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
             items={[
               photos.lobby,
               photos.restaurant,
-              getInterior("apartman-baldahin").photos[0],
+              getRoom("suite-private-spa")!.photos[0],
               photos.cave,
               photos.ringAbove,
             ].map((photo) => ({ photo }))}

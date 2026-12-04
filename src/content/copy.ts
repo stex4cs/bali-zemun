@@ -65,6 +65,18 @@ export const ui = {
   checkInFrom: l("Prijava od", "Check-in from", "Check-in ab", "Заезд с"),
   checkOutBy: l("Odjava do", "Check-out by", "Check-out bis", "Выезд до"),
   hotel: l("Hotel", "Hotel", "Hotel", "Отель"),
+  from: l("od", "from", "ab", "от"),
+  perNight: l("po noći", "per night", "pro Nacht", "за ночь"),
+  withBreakfast: l("sa doručkom", "with breakfast", "mit Frühstück", "с завтраком"),
+  withoutBreakfast: l("bez doručka", "without breakfast", "ohne Frühstück", "без завтрака"),
+  ratesTitle: l("Cene po noći", "Nightly rates", "Preise pro Nacht", "Цены за ночь"),
+  onRequest: l("Cena na upit", "Rate on request", "Preis auf Anfrage", "Цена по запросу"),
+  ratesNote: l(
+    "Cene su izražene u evrima, po noći, za ceo smeštaj.",
+    "Rates are in euros, per night, for the whole room.",
+    "Preise in Euro, pro Nacht, für die gesamte Unterkunft.",
+    "Цены указаны в евро за ночь за весь номер.",
+  ),
   landline: l("Fiksni telefon", "Landline", "Festnetz", "Городской телефон"),
   mobile: l("Mobilni · WhatsApp · Viber · Telegram", "Mobile · WhatsApp · Viber · Telegram", "Mobil · WhatsApp · Viber · Telegram", "Мобильный · WhatsApp · Viber · Telegram"),
   messageUs: l("Pišite nam na WhatsApp", "Message us on WhatsApp", "Schreiben Sie uns auf WhatsApp", "Напишите нам в WhatsApp"),
@@ -217,13 +229,6 @@ export const pages = {
       "Каждый из тридцати семи номеров отеля Bali Colosseum оформлен в собственном стиле, от классических двухместных номеров до люксов с собственной сауной, джакузи или кухней. Во всех номерах есть кондиционер, ванная комната, халаты и бесплатный Wi-Fi. Домашние животные приветствуются.",
     ),
     typesTitle: l("Kategorije smeštaja", "Room categories", "Zimmerkategorien", "Категории номеров"),
-    interiorsTitle: l("Svaka soba je priča za sebe", "Every room tells its own story", "Jedes Zimmer erzählt seine eigene Geschichte", "У каждого номера своя история"),
-    interiorsText: l(
-      "Pogledajte sve naše sobe i apartmane. Svaki od njih uređen je drugačije, u sopstvenim bojama i materijalima.",
-      "Browse all our rooms and suites. Each one is designed differently, in its own colours and materials.",
-      "Entdecken Sie alle unsere Zimmer und Suiten. Jedes ist anders gestaltet, in eigenen Farben und Materialien.",
-      "Посмотрите все наши номера и люксы. Каждый оформлен по-своему, в собственных цветах и материалах.",
-    ),
     bathroomsTitle: l("Kupatila", "Bathrooms", "Badezimmer", "Ванные комнаты"),
     metaDescription: l(
       "Sobe i apartmani hotela Bali Colosseum u Zemunu: 37 individualno uređenih smeštajnih jedinica, od dvokrevetnih soba do apartmana sa saunom, đakuzijem i privatnim bazenom.",
@@ -524,3 +529,14 @@ export const pages = {
     ),
   },
 };
+
+/** "2 osobe" / "2 guests" / "2 Personen" / "2 гостя" (counts 1–4). */
+export function persons(n: number, lang: keyof typeof ui.from): string {
+  const forms = {
+    sr: n === 1 ? "osoba" : "osobe",
+    en: n === 1 ? "guest" : "guests",
+    de: n === 1 ? "Person" : "Personen",
+    ru: n === 1 ? "гость" : "гостя",
+  };
+  return `${n} ${forms[lang]}`;
+}

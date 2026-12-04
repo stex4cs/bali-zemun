@@ -1,286 +1,294 @@
 import { l, locales, type L10n } from "@/lib/i18n";
 import type { Photo } from "@/lib/images";
-import { getInterior } from "./interiors";
+import { folderPhotos, leadPhoto, type RoomFolder } from "./room-photos";
 
-const photosOf = (id: string) => getInterior(id).photos.slice(0, 3);
+/*
+ * Room categories, prices and photo folders as provided by the hotel (2026-12-04).
+ * Folder numbers refer to ~/Downloads/Bali_sortirano (photos come from the corrected set).
+ * Prices are per night, in euros, for the whole unit.
+ */
 
 const amenity = {
-  ac: l("Klima uređaj", "Air conditioning", "Klimaanlage", "Кондиционер"),
-  tv: l("TV ravnog ekrana", "Flat-screen TV", "Flachbild-TV", "Телевизор с плоским экраном"),
+  ac: l("Klima-uređaj", "Air conditioning", "Klimaanlage", "Кондиционер"),
   minibar: l("Mini-bar", "Minibar", "Minibar", "Мини-бар"),
-  safe: l("Sef", "In-room safe", "Zimmersafe", "Сейф"),
+  bathroom: l("Kupatilo", "Private bathroom", "Eigenes Bad", "Ванная комната"),
+  tv: l("Televizor", "Television", "Fernseher", "Телевизор"),
+  safe: l("Sef", "Safe", "Safe", "Сейф"),
   desk: l("Radni sto", "Work desk", "Schreibtisch", "Рабочий стол"),
-  wifi: l("Besplatan bežični internet", "Complimentary Wi-Fi", "Kostenfreies WLAN", "Бесплатный Wi-Fi"),
-  robes: l("Kućni ogrtači i papuče", "Bathrobes & slippers", "Bademäntel & Hausschuhe", "Халаты и тапочки"),
-  sofa: l("Sofa na razvlačenje", "Sofa bed", "Schlafsofa", "Диван-кровать"),
-  extraToilet: l("Dodatni toalet", "Additional toilet", "Zusätzliches WC", "Дополнительный туалет"),
-  cot: l("Krevetac na zahtev", "Cot on request", "Kinderbett auf Anfrage", "Детская кроватка по запросу"),
-  king: l("King krevet", "King bed", "Kingsize-Bett", "Кровать king-size"),
-  seating: l("Zona za sedenje", "Seating area", "Sitzecke", "Зона отдыха"),
-  privateSpa: l("Privatni spa pristup", "Private spa access", "Privater Spa-Zugang", "Приватный доступ в спа"),
-  livingRoom: l("Dnevni boravak", "Living room", "Wohnbereich", "Гостиная"),
-  lounge: l("Salon", "Lounge", "Salon", "Салон"),
+  wifi: l("Bežični internet", "Wi-Fi", "WLAN", "Wi-Fi"),
+  wardrobe: l("Ormar", "Wardrobe", "Kleiderschrank", "Шкаф"),
+  kitchen: l("Privatna kuhinja", "Private kitchen", "Eigene Küche", "Собственная кухня"),
+  sofaBed: l("Sofa na razvlačenje", "Sofa bed", "Schlafsofa", "Диван-кровать"),
   privateSauna: l("Privatna sauna", "Private sauna", "Private Sauna", "Собственная сауна"),
-  saunaIncl: l("Sauna uključena", "Sauna included", "Sauna inklusive", "Сауна включена"),
-  roomServiceIncl: l("Usluga u sobi uključena", "Room service included", "Zimmerservice inklusive", "Обслуживание в номере включено"),
-  dining: l("Trpezarija", "Dining area", "Essbereich", "Обеденная зона"),
-  twoKing: l("2 king kreveta", "2 king beds", "2 Kingsize-Betten", "2 кровати king-size"),
+  jacuzzi: l("Privatni đakuzi", "Private jacuzzi", "Privater Whirlpool", "Собственное джакузи"),
+  poolAccess: l("Privatni ulaz u bazen", "Private access to the pool", "Privater Zugang zum Pool", "Отдельный вход в бассейн"),
   privatePool: l("Privatni bazen", "Private pool", "Privater Pool", "Собственный бассейн"),
-  sauna: l("Sauna", "Sauna", "Sauna", "Сауна"),
-  roomService: l("Usluga u sobi", "Room service", "Zimmerservice", "Обслуживание в номере"),
+  robes: l("Kućni ogrtači i papuče", "Bathrobes & slippers", "Bademäntel & Hausschuhe", "Халаты и тапочки"),
 };
 type AmenityKey = keyof typeof amenity;
 
-const list = (...keys: AmenityKey[]): L10n<string[]> =>
-  Object.fromEntries(locales.map((lang) => [lang, keys.map((k) => amenity[k][lang])])) as L10n<string[]>;
-
-const beds = {
-  queen: l("Bračni krevet", "Queen bed", "Queensize-Bett", "Двуспальная кровать"),
-  queenSofa: l("Bračni krevet + sofa na razvlačenje", "Queen bed + sofa bed", "Queensize-Bett + Schlafsofa", "Двуспальная кровать + диван-кровать"),
-  queensSofa: l("Bračni kreveti + sofa", "Queen beds + sofa bed", "Queensize-Betten + Schlafsofa", "Двуспальные кровати + диван-кровать"),
-  kingQueenSofa: l("King + bračni krevet + sofa", "King + queen bed + sofa bed", "Kingsize- + Queensize-Bett + Schlafsofa", "King-size + двуспальная кровать + диван"),
-  kingSofa: l("King krevet + sofa", "King bed + sofa bed", "Kingsize-Bett + Schlafsofa", "Кровать king-size + диван-кровать"),
-  twoKing: l("2 king kreveta", "2 king beds", "2 Kingsize-Betten", "2 кровати king-size"),
+/** The hotel's standard room equipment, followed by any extras. */
+const STANDARD: AmenityKey[] = ["ac", "minibar", "bathroom", "tv", "safe", "desk", "wifi", "wardrobe"];
+const list = (...extra: AmenityKey[]): L10n<string[]> => {
+  const keys = [...extra, ...STANDARD];
+  return Object.fromEntries(locales.map((lang) => [lang, keys.map((k) => amenity[k][lang])])) as L10n<string[]>;
 };
+
+export type Price = { guests: number; breakfast: number; noBreakfast?: number };
 
 export type Room = {
   slug: string;
   category: "room" | "suite";
   name: L10n;
-  size: number; // m²
   guests: number;
   beds: L10n;
   short: L10n;
   description: L10n;
   highlights: L10n<string[]>;
   photos: Photo[];
+  /** Empty = price on request. */
+  prices: Price[];
 };
 
-/**
- * Room types and sizes follow the hotel's current OTA listings.
- * TODO: confirm sizes, occupancy, bed setup — and which real room each photo set shows — with the hotel.
- */
+/** `bathroom: true` adds the best bathroom photo (folder 11) after the room photos. */
+const room = (r: Omit<Room, "photos"> & { folders: RoomFolder[]; bathroom?: boolean }): Room => {
+  const { folders, bathroom, ...rest } = r;
+  const photos = folderPhotos(folders, r.name);
+  return { ...rest, photos: bathroom ? [...photos, leadPhoto("11", r.name)] : photos };
+};
+
+/** Lowest nightly price of a room, or null when on request. */
+export const fromPrice = (r: Room) =>
+  r.prices.length ? Math.min(...r.prices.flatMap((p) => [p.breakfast, p.noBreakfast ?? p.breakfast])) : null;
+
 export const rooms: Room[] = [
-  {
+  room({
+    slug: "standard-single",
+    category: "room",
+    name: l("Standardna jednokrevetna soba", "Standard Single Room", "Standard-Einzelzimmer", "Стандартный одноместный номер"),
+    guests: 1,
+    beds: l("Krevet za jednu osobu", "Bed for one guest", "Bett für eine Person", "Кровать для одного гостя"),
+    short: l(
+      "Mirna i udobna soba za jednu osobu, idealna za poslovni boravak.",
+      "A quiet, comfortable room for one guest, ideal for a business stay.",
+      "Ein ruhiges, komfortables Zimmer für eine Person, ideal für Geschäftsreisende.",
+      "Тихий и уютный номер для одного гостя, идеальный для деловой поездки.",
+    ),
+    description: l(
+      "Standardna jednokrevetna soba namenjena je gostima koji putuju sami, poslovno ili radi odmora. Soba je opremljena klima-uređajem, mini-barom, televizorom, sefom, radnim stolom, ormarom i sopstvenim kupatilom, uz besplatan bežični internet.",
+      "The Standard Single Room is designed for guests travelling alone, whether for business or leisure. It is equipped with air conditioning, a minibar, television, safe, work desk, wardrobe and a private bathroom, with complimentary Wi-Fi.",
+      "Das Standard-Einzelzimmer richtet sich an Alleinreisende, ob geschäftlich oder privat. Es verfügt über Klimaanlage, Minibar, Fernseher, Safe, Schreibtisch, Kleiderschrank und ein eigenes Bad, dazu kostenfreies WLAN.",
+      "Стандартный одноместный номер предназначен для гостей, путешествующих в одиночку, по делам или на отдых. В номере есть кондиционер, мини-бар, телевизор, сейф, рабочий стол, шкаф и собственная ванная комната, а также бесплатный Wi-Fi.",
+    ),
+    highlights: list(),
+    prices: [{ guests: 1, breakfast: 45, noBreakfast: 40 }],
+    folders: ["24", "05", "06", "10", "27"],
+    bathroom: true,
+  }),
+  room({
     slug: "standard-double",
     category: "room",
     name: l("Standardna dvokrevetna soba", "Standard Double Room", "Standard-Doppelzimmer", "Стандартный двухместный номер"),
-    size: 25,
     guests: 2,
-    beds: beds.queen,
+    beds: l(
+      "Bračni krevet ili dva odvojena kreveta",
+      "Double bed or two separate beds",
+      "Doppelbett oder zwei Einzelbetten",
+      "Двуспальная кровать или две отдельные",
+    ),
     short: l(
-      "Elegantna i mirna soba za dvoje, uređena sa pažnjom prema svakom detalju.",
-      "An elegant, quiet room for two, furnished with attention to every detail.",
-      "Ein elegantes, ruhiges Zimmer für zwei, mit Liebe zum Detail eingerichtet.",
-      "Элегантный и тихий номер для двоих, оформленный с вниманием к каждой детали.",
+      "Elegantna soba za dvoje, sa bračnim krevetom ili dva odvojena kreveta, po Vašem izboru.",
+      "An elegant room for two, with a double bed or two separate beds, as you prefer.",
+      "Ein elegantes Zimmer für zwei, nach Wunsch mit Doppelbett oder zwei Einzelbetten.",
+      "Элегантный номер для двоих, с двуспальной кроватью или двумя отдельными, по Вашему выбору.",
     ),
     description: l(
-      "Standardna dvokrevetna soba namenjena je parovima i poslovnim gostima. Raspolaže udobnim bračnim krevetom, radnim stolom i kupatilom sa tušem, a mirna lokacija omogućava kvalitetan odmor nakon dana provedenog u gradu.",
-      "The Standard Double Room is designed for couples and business travellers. It offers a comfortable queen bed, a work desk and a bathroom with shower, while the quiet location ensures restful nights after a day in the city.",
-      "Das Standard-Doppelzimmer richtet sich an Paare und Geschäftsreisende. Es bietet ein bequemes Queensize-Bett, einen Schreibtisch und ein Duschbad, und die ruhige Lage sorgt nach einem Tag in der Stadt für erholsame Nächte.",
-      "Стандартный двухместный номер предназначен для пар и деловых гостей. Удобная двуспальная кровать, рабочий стол и ванная комната с душем, а спокойное расположение обеспечивает полноценный отдых после дня в городе.",
+      "Standardna dvokrevetna soba dostupna je u dve varijante, sa bračnim krevetom ili sa dva odvojena kreveta. Svaka soba uređena je u sopstvenom stilu i opremljena klima-uređajem, mini-barom, televizorom, sefom, radnim stolom, ormarom i kupatilom, uz besplatan bežični internet.",
+      "The Standard Double Room is available in two configurations, with a double bed or with two separate beds. Each room is designed in its own style and equipped with air conditioning, a minibar, television, safe, work desk, wardrobe and a private bathroom, with complimentary Wi-Fi.",
+      "Das Standard-Doppelzimmer gibt es in zwei Varianten, mit Doppelbett oder mit zwei Einzelbetten. Jedes Zimmer ist in eigenem Stil gestaltet und mit Klimaanlage, Minibar, Fernseher, Safe, Schreibtisch, Kleiderschrank und eigenem Bad ausgestattet, dazu kostenfreies WLAN.",
+      "Стандартный двухместный номер доступен в двух вариантах: с двуспальной кроватью или с двумя отдельными кроватями. Каждый номер оформлен в собственном стиле и оснащён кондиционером, мини-баром, телевизором, сейфом, рабочим столом, шкафом и ванной комнатой, а также бесплатным Wi-Fi.",
     ),
-    highlights: list("ac", "tv", "minibar", "safe", "desk", "wifi"),
-    photos: photosOf("srebrno-bela"),
-  },
-  {
-    slug: "double-with-sauna",
-    category: "room",
-    name: l("Dvokrevetna soba sa saunom", "Double Room with Sauna", "Doppelzimmer mit Sauna", "Двухместный номер с сауной"),
-    size: 25,
-    guests: 2,
-    beds: beds.queen,
-    short: l(
-      "Privatna sauna u sobi, za wellness ritual u potpunoj privatnosti.",
-      "A private in-room sauna, for a wellness ritual in complete privacy.",
-      "Eine private Sauna im Zimmer – für Ihr Wellness-Ritual in vollkommener Privatsphäre.",
-      "Собственная сауна в номере для велнес-ритуала в полной приватности.",
-    ),
-    description: l(
-      "Soba sa sopstvenom saunom namenjena je gostima koji wellness žele da dožive bez napuštanja sobe. Nakon saune čekaju Vas mekani kućni ogrtači, papuče i udoban bračni krevet.",
-      "A room with its own sauna, for guests who wish to enjoy wellness without leaving their room. After the sauna, soft bathrobes, slippers and a comfortable queen bed await you.",
-      "Ein Zimmer mit eigener Sauna für Gäste, die Wellness genießen möchten, ohne ihr Zimmer zu verlassen. Danach erwarten Sie weiche Bademäntel, Hausschuhe und ein bequemes Queensize-Bett.",
-      "Номер с собственной сауной для гостей, желающих наслаждаться велнесом, не покидая номера. После сауны Вас ждут мягкие халаты, тапочки и удобная двуспальная кровать.",
-    ),
-    highlights: list("privateSauna", "robes", "ac", "tv", "minibar", "wifi"),
-    photos: photosOf("crni-krevet"),
-  },
-  {
+    highlights: list(),
+    prices: [{ guests: 2, breakfast: 50, noBreakfast: 45 }],
+    folders: ["24", "05", "06", "10", "27", "28", "33", "19", "20"],
+    bathroom: true,
+  }),
+  room({
     slug: "triple",
     category: "room",
     name: l("Trokrevetna soba", "Triple Room", "Dreibettzimmer", "Трёхместный номер"),
-    size: 30,
     guests: 3,
-    beds: beds.queenSofa,
+    beds: l("Tri ležaja", "Three beds", "Drei Schlafplätze", "Три спальных места"),
     short: l(
-      "Prostrana soba za troje, pogodna za porodice i prijatelje na putovanju.",
-      "A spacious room for three, ideal for families and friends travelling together.",
-      "Ein geräumiges Zimmer für drei, ideal für Familien und Freunde auf Reisen.",
-      "Просторный номер для троих, идеальный для семей и друзей.",
+      "Prostrana soba za troje, za porodice i prijatelje na putovanju.",
+      "A spacious room for three, for families and friends travelling together.",
+      "Ein geräumiges Zimmer für drei, für Familien und Freunde auf Reisen.",
+      "Просторный номер для троих, для семей и друзей в путешествии.",
     ),
     description: l(
-      "Trokrevetna soba od 30 m² raspolaže bračnim krevetom i sofom na razvlačenje, sa dovoljno prostora za opušten boravak i kupatilom sa tušem.",
-      "At 30 m², the Triple Room offers a queen bed and a sofa bed, ample space for a relaxed stay and a bathroom with shower.",
-      "Das 30 m² große Dreibettzimmer bietet ein Queensize-Bett, ein Schlafsofa, viel Raum für einen entspannten Aufenthalt und ein Duschbad.",
-      "Трёхместный номер площадью 30 м² с двуспальной кроватью и диваном-кроватью, просторный для комфортного отдыха, с ванной комнатой с душем.",
+      "Trokrevetne sobe hotela Bali Colosseum pružaju dovoljno prostora za opušten boravak troje gostiju. Svaka je uređena drugačije, a sve su opremljene klima-uređajem, mini-barom, televizorom, sefom, radnim stolom, ormarom i kupatilom.",
+      "The triple rooms at Bali Colosseum offer ample space for a relaxed stay for three guests. Each is designed differently, and all are equipped with air conditioning, a minibar, television, safe, work desk, wardrobe and a private bathroom.",
+      "Die Dreibettzimmer des Bali Colosseum bieten drei Gästen viel Raum für einen entspannten Aufenthalt. Jedes ist anders gestaltet, alle verfügen über Klimaanlage, Minibar, Fernseher, Safe, Schreibtisch, Kleiderschrank und eigenes Bad.",
+      "Трёхместные номера отеля Bali Colosseum дают достаточно пространства для спокойного отдыха троих гостей. Каждый оформлен по-своему, все оснащены кондиционером, мини-баром, телевизором, сейфом, рабочим столом, шкафом и ванной комнатой.",
     ),
-    highlights: list("sofa", "ac", "tv", "minibar", "safe", "wifi"),
-    photos: photosOf("belo-crna"),
-  },
-  {
-    slug: "deluxe-quadruple",
+    highlights: list(),
+    prices: [],
+    folders: ["29", "22", "23", "30", "32", "19", "20"],
+  }),
+  room({
+    slug: "quadruple",
     category: "room",
-    name: l("Deluxe četvorokrevetna soba", "Deluxe Quadruple Room", "Deluxe-Vierbettzimmer", "Четырёхместный номер Делюкс"),
-    size: 45,
+    name: l("Četvorokrevetna soba", "Quadruple Room", "Vierbettzimmer", "Четырёхместный номер"),
     guests: 4,
-    beds: beds.queensSofa,
+    beds: l("Četiri ležaja", "Four beds", "Vier Schlafplätze", "Четыре спальных места"),
     short: l(
-      "Četrdeset pet kvadratnih metara udobnosti za celu porodicu.",
-      "Forty-five square metres of comfort for the whole family.",
-      "Fünfundvierzig Quadratmeter Komfort für die ganze Familie.",
-      "Сорок пять квадратных метров комфорта для всей семьи.",
+      "Udobnost za celu porodicu, za dve do četiri osobe.",
+      "Comfort for the whole family, for two to four guests.",
+      "Komfort für die ganze Familie, für zwei bis vier Personen.",
+      "Комфорт для всей семьи, для двух–четырёх гостей.",
     ),
     description: l(
-      "Deluxe četvorokrevetna soba uređena je za porodični boravak: prostrana i svetla, sa više ležajeva i dodatnim toaletom. Deca do pet godina borave besplatno, u dečjem krevecu.",
-      "The Deluxe Quadruple Room is designed for family stays: spacious and bright, with several beds and an additional toilet. Children up to five years of age stay free of charge in a cot.",
-      "Das Deluxe-Vierbettzimmer ist für Familienaufenthalte eingerichtet: geräumig und hell, mit mehreren Betten und einem zusätzlichen WC. Kinder bis fünf Jahre übernachten kostenfrei im Kinderbett.",
-      "Четырёхместный номер Делюкс создан для семейного отдыха: просторный и светлый, с несколькими кроватями и дополнительным туалетом. Дети до пяти лет размещаются бесплатно в детской кроватке.",
+      "Četvorokrevetna soba namenjena je porodicama i manjim grupama. Prostrana je i svetla, a opremljena klima-uređajem, mini-barom, televizorom, sefom, radnim stolom, ormarom i kupatilom. Pojedine sobe ove kategorije imaju i sofu na razvlačenje i privatnu kuhinju.",
+      "The Quadruple Room is designed for families and small groups. It is spacious and bright, equipped with air conditioning, a minibar, television, safe, work desk, wardrobe and a private bathroom. Some rooms in this category also offer a sofa bed and a private kitchen.",
+      "Das Vierbettzimmer ist für Familien und kleine Gruppen gedacht. Es ist geräumig und hell und mit Klimaanlage, Minibar, Fernseher, Safe, Schreibtisch, Kleiderschrank und eigenem Bad ausgestattet. Einige Zimmer dieser Kategorie bieten zudem ein Schlafsofa und eine eigene Küche.",
+      "Четырёхместный номер предназначен для семей и небольших компаний. Он просторный и светлый, оснащён кондиционером, мини-баром, телевизором, сейфом, рабочим столом, шкафом и ванной комнатой. В некоторых номерах этой категории есть также диван-кровать и собственная кухня.",
     ),
-    highlights: list("extraToilet", "sofa", "ac", "tv", "minibar", "cot"),
-    photos: photosOf("crno-zlatna"),
-  },
-  {
-    slug: "premium-quadruple",
-    category: "room",
-    name: l("Premium četvorokrevetna soba", "Premium Quadruple Room", "Premium-Vierbettzimmer", "Четырёхместный номер Премиум"),
-    size: 45,
-    guests: 4,
-    beds: beds.kingQueenSofa,
-    short: l(
-      "Komfor za četvoro, sa king krevetom i zasebnim prostorom za sedenje.",
-      "Comfort for four, with a king bed and a separate seating area.",
-      "Komfort für vier, mit Kingsize-Bett und separater Sitzecke.",
-      "Комфорт для четверых, с кроватью king-size и отдельной зоной отдыха.",
-    ),
-    description: l(
-      "Premium četvorokrevetna soba spaja prostranost i eleganciju: king krevet, dodatni bračni krevet, sofa i zona za sedenje čine je idealnom za porodice i prijatelje koji putuju zajedno.",
-      "The Premium Quadruple Room combines space and elegance: a king bed, an additional queen bed, a sofa and a seating area make it ideal for families and friends travelling together.",
-      "Das Premium-Vierbettzimmer verbindet Großzügigkeit und Eleganz: Kingsize-Bett, zusätzliches Queensize-Bett, Sofa und Sitzecke machen es ideal für Familien und Freunde, die gemeinsam reisen.",
-      "Четырёхместный номер Премиум сочетает простор и элегантность: кровать king-size, дополнительная двуспальная кровать, диван и зона отдыха делают его идеальным для семей и друзей.",
-    ),
-    highlights: list("king", "seating", "extraToilet", "ac", "tv", "minibar"),
-    photos: photosOf("narandzasta"),
-  },
-  {
-    slug: "junior-suite-spa",
+    highlights: list(),
+    prices: [
+      { guests: 4, breakfast: 80 },
+      { guests: 3, breakfast: 70 },
+      { guests: 2, breakfast: 60 },
+    ],
+    folders: ["07", "19", "20"],
+  }),
+  room({
+    slug: "junior-suite",
     category: "suite",
-    name: l("Junior apartman sa privatnim spa pristupom", "Junior Suite with Private Spa Access", "Juniorsuite mit privatem Spa-Zugang", "Джуниор-сьют с приватным спа"),
-    size: 35,
+    name: l("Junior apartman", "Junior Suite", "Juniorsuite", "Джуниор-сьют"),
     guests: 2,
-    beds: beds.queen,
+    beds: l("Bračni krevet", "Double bed", "Doppelbett", "Двуспальная кровать"),
     short: l(
-      "Romantičan junior apartman sa privatnim terminom u spa centru.",
-      "A romantic junior suite with a private session in the spa.",
-      "Eine romantische Juniorsuite mit privater Zeit im Spa.",
-      "Романтичный джуниор-сьют с приватным временем в спа.",
+      "Apartman sa privatnim ulazom u bazen i sopstvenom saunom.",
+      "A suite with private access to the pool and its own sauna.",
+      "Eine Suite mit privatem Zugang zum Pool und eigener Sauna.",
+      "Люкс с отдельным входом в бассейн и собственной сауной.",
     ),
     description: l(
-      "Junior apartman zamišljen je za parove. Uz boravak je uključen privatni termin u spa centru, kada su bazen, sauna i đakuzi rezervisani isključivo za Vas.",
-      "The Junior Suite is conceived for couples. Your stay includes a private spa session, during which the pool, sauna and jacuzzi are reserved exclusively for you.",
-      "Die Juniorsuite ist für Paare gedacht. Zu Ihrem Aufenthalt gehört eine private Spa-Zeit, in der Pool, Sauna und Whirlpool ausschließlich Ihnen vorbehalten sind.",
-      "Джуниор-сьют задуман для пар. В проживание входит приватное время в спа, когда бассейн, сауна и джакузи забронированы исключительно для Вас.",
+      "Junior apartman spaja privatnost i wellness: raspolaže privatnim ulazom u bazen i sopstvenom saunom, a uređen je za boravak jedne ili dve osobe. Idealan izbor za romantičan vikend ili predah posvećen opuštanju.",
+      "The Junior Suite combines privacy and wellness: it offers private access to the pool and a sauna of its own, and is designed for one or two guests. An ideal choice for a romantic weekend or a break devoted to relaxation.",
+      "Die Juniorsuite verbindet Privatsphäre und Wellness: mit privatem Zugang zum Pool und eigener Sauna, eingerichtet für eine oder zwei Personen. Die ideale Wahl für ein romantisches Wochenende oder eine Auszeit voller Entspannung.",
+      "Джуниор-сьют сочетает приватность и велнес: отдельный вход в бассейн и собственная сауна, рассчитан на одного или двух гостей. Идеальный выбор для романтических выходных или отдыха, посвящённого расслаблению.",
     ),
-    highlights: list("privateSpa", "robes", "ac", "tv", "minibar", "wifi"),
-    photos: photosOf("kamena"),
-  },
-  {
-    slug: "suite-spa",
+    highlights: list("poolAccess", "privateSauna", "robes"),
+    prices: [
+      { guests: 2, breakfast: 100 },
+      { guests: 1, breakfast: 90 },
+    ],
+    folders: ["09", "21"],
+  }),
+  room({
+    slug: "suite-private-spa",
     category: "suite",
-    name: l("Apartman sa saunom i đakuzijem", "Suite with Sauna and Jacuzzi", "Suite mit Sauna und Whirlpool", "Люкс с сауной и джакузи"),
-    size: 50,
-    guests: 3,
-    beds: beds.queenSofa,
-    short: l(
-      "Pedeset kvadratnih metara elegancije, sa sopstvenom saunom i đakuzijem.",
-      "Fifty square metres of elegance, with a private sauna and jacuzzi.",
-      "Fünfzig Quadratmeter Eleganz mit eigener Sauna und Whirlpool.",
-      "Пятьдесят квадратных метров элегантности с собственной сауной и джакузи.",
-    ),
-    description: l(
-      "Prostrani apartman sa zasebnim dnevnim boravkom, privatnom saunom i đakuzijem u okviru apartmana. Idealan za proslavu godišnjice ili vikend posvećen potpunom opuštanju.",
-      "A spacious suite with a separate living area, a private sauna and a jacuzzi within the suite. Ideal for an anniversary or a weekend devoted entirely to relaxation.",
-      "Eine großzügige Suite mit separatem Wohnbereich, privater Sauna und Whirlpool in der Suite. Ideal für einen Jahrestag oder ein Wochenende ganz im Zeichen der Entspannung.",
-      "Просторный люкс с отдельной гостиной, собственной сауной и джакузи. Идеален для годовщины или выходных, полностью посвящённых отдыху.",
-    ),
-    highlights: list("privateSauna", "privateSpa", "livingRoom", "robes", "ac", "tv"),
-    photos: photosOf("spa-apartman"),
-  },
-  {
-    slug: "royal-suite",
-    category: "suite",
-    name: l("Zlatni apartman", "Golden Suite", "Goldene Suite", "Золотой люкс"),
-    size: 37,
+    name: l("Apartman sa privatnim ulazom u bazen", "Suite with Private Spa Access", "Suite mit privatem Spa-Zugang", "Люкс с отдельным входом в спа"),
     guests: 4,
-    beds: beds.kingSofa,
+    beds: l("Četiri ležaja, krevet sa baldahinom", "Four beds, incl. a four-poster bed", "Vier Schlafplätze, darunter ein Himmelbett", "Четыре места, в т. ч. кровать с балдахином"),
     short: l(
-      "Raskošan apartman u zlatnim tonovima, sa king krevetom i salonom.",
-      "A lavish suite in golden tones, with a king bed and a lounge.",
-      "Eine prachtvolle Suite in Goldtönen, mit Kingsize-Bett und Salon.",
-      "Роскошный люкс в золотых тонах с кроватью king-size и салоном.",
+      "Četvorokrevetni apartman sa krevetom sa baldahinom i privatnim ulazom u bazen.",
+      "A four-guest suite with a four-poster bed and private access to the pool.",
+      "Eine Suite für vier mit Himmelbett und privatem Zugang zum Pool.",
+      "Люкс для четверых с кроватью с балдахином и отдельным входом в бассейн.",
     ),
     description: l(
-      "Zlatni apartman spaja raskoš i toplinu: tapacirani zidovi, kristalni luster, king krevet i salon sa sofom. Za goste koji od boravka očekuju nešto više.",
-      "The Golden Suite unites opulence and warmth: upholstered walls, a crystal chandelier, a king bed and a lounge with sofa. For guests who expect a little more from their stay.",
-      "Die Goldene Suite vereint Pracht und Wärme: gepolsterte Wände, ein Kristallleuchter, ein Kingsize-Bett und ein Salon mit Sofa. Für Gäste, die etwas mehr erwarten.",
-      "Золотой люкс сочетает роскошь и уют: обитые стены, хрустальная люстра, кровать king-size и салон с диваном. Для гостей, которые ждут от отдыха большего.",
+      "Prostrani apartman za do četiri osobe, sa upečatljivim krevetom sa baldahinom, salonom i privatnim ulazom u bazen. Savršen za porodični boravak ili proslavu u potpunoj privatnosti.",
+      "A spacious suite for up to four guests, with a striking four-poster bed, a lounge and private access to the pool. Perfect for a family stay or a celebration in complete privacy.",
+      "Eine großzügige Suite für bis zu vier Personen, mit eindrucksvollem Himmelbett, Salon und privatem Zugang zum Pool. Perfekt für einen Familienaufenthalt oder eine Feier in völliger Privatsphäre.",
+      "Просторный люкс для четырёх гостей с впечатляющей кроватью с балдахином, салоном и отдельным входом в бассейн. Идеален для семейного отдыха или праздника в полной приватности.",
     ),
-    highlights: list("king", "lounge", "robes", "ac", "tv", "minibar"),
-    photos: photosOf("zlatni-apartman"),
-  },
-  {
+    highlights: list("poolAccess", "robes"),
+    prices: [
+      { guests: 4, breakfast: 130, noBreakfast: 120 },
+      { guests: 3, breakfast: 120, noBreakfast: 110 },
+    ],
+    folders: ["04"],
+  }),
+  room({
+    slug: "deluxe-sauna",
+    category: "suite",
+    name: l("Deluxe apartman sa privatnom saunom", "Deluxe Suite with Private Sauna", "Deluxe-Suite mit privater Sauna", "Делюкс-люкс с собственной сауной"),
+    guests: 4,
+    beds: l("Četiri ležaja", "Four beds", "Vier Schlafplätze", "Четыре спальных места"),
+    short: l(
+      "Četvorokrevetni apartman sa sopstvenom saunom, za dve do četiri osobe.",
+      "A four-guest suite with its own sauna, for two to four guests.",
+      "Eine Suite für zwei bis vier Personen mit eigener Sauna.",
+      "Люкс с собственной сауной для двух–четырёх гостей.",
+    ),
+    description: l(
+      "Deluxe apartman nudi prostor za do četiri osobe i privatnu saunu u okviru apartmana. Wellness ritual bez napuštanja sobe, uz kućne ogrtače i papuče, čini ga omiljenim izborom porodica i prijatelja.",
+      "The Deluxe Suite offers space for up to four guests and a private sauna within the suite. A wellness ritual without leaving your room, with bathrobes and slippers provided, makes it a favourite with families and friends.",
+      "Die Deluxe-Suite bietet Platz für bis zu vier Personen und eine private Sauna in der Suite. Wellness, ohne das Zimmer zu verlassen, mit Bademänteln und Hausschuhen, macht sie zum Favoriten von Familien und Freunden.",
+      "Делюкс-люкс рассчитан на четырёх гостей и имеет собственную сауну. Велнес-ритуал, не выходя из номера, с халатами и тапочками, делает его любимым выбором семей и друзей.",
+    ),
+    highlights: list("privateSauna", "robes"),
+    prices: [
+      { guests: 4, breakfast: 120 },
+      { guests: 3, breakfast: 110 },
+      { guests: 2, breakfast: 100 },
+    ],
+    folders: ["25", "26", "31", "07"],
+  }),
+  room({
     slug: "presidential-suite",
     category: "suite",
     name: l("Predsednički apartman", "Presidential Suite", "Präsidentensuite", "Президентский люкс"),
-    size: 70,
     guests: 4,
-    beds: beds.twoKing,
+    beds: l("Četiri ležaja", "Four beds", "Vier Schlafplätze", "Четыре спальных места"),
     short: l(
-      "Sedamdeset kvadratnih metara, krevet sa baldahinom i sauna uključena u cenu.",
-      "Seventy square metres, a four-poster bed and the sauna included.",
-      "Siebzig Quadratmeter, ein Himmelbett und Sauna inklusive.",
-      "Семьдесят квадратных метров, кровать с балдахином и сауна включена.",
+      "Apartman sa privatnom saunom i đakuzijem, za dve do četiri osobe.",
+      "A suite with a private sauna and jacuzzi, for two to four guests.",
+      "Eine Suite mit privater Sauna und Whirlpool, für zwei bis vier Personen.",
+      "Люкс с собственной сауной и джакузи для двух–четырёх гостей.",
     ),
     description: l(
-      "Predsednički apartman od 70 m² raspolaže sa dve spavaće zone, među kojima je i upečatljiv krevet sa baldahinom, kao i prostranim salonom. Sauna i usluga u sobi uključeni su u cenu, za boravak bez ijedne brige.",
-      "The 70 m² Presidential Suite offers two sleeping areas, including a striking four-poster bed, and a spacious lounge. Sauna and room service are included, for an entirely carefree stay.",
-      "Die 70 m² große Präsidentensuite bietet zwei Schlafbereiche, darunter ein eindrucksvolles Himmelbett, sowie einen großzügigen Salon. Sauna und Zimmerservice sind inklusive – für einen völlig sorgenfreien Aufenthalt.",
-      "Президентский люкс площадью 70 м² включает две спальные зоны, в том числе впечатляющую кровать с балдахином, и просторный салон. Сауна и обслуживание в номере включены в стоимость.",
+      "Predsednički apartman raspolaže privatnom saunom i đakuzijem u okviru apartmana, kao i zasebnom spavaćom sobom sa dva kreveta. Za proslavu, godišnjicu ili boravak u kome je svaki detalj posvećen Vama.",
+      "The Presidential Suite features a private sauna and jacuzzi within the suite, as well as a separate bedroom with two beds. For a celebration, an anniversary or a stay in which every detail is devoted to you.",
+      "Die Präsidentensuite verfügt über private Sauna und Whirlpool in der Suite sowie ein separates Schlafzimmer mit zwei Betten. Für eine Feier, einen Jahrestag oder einen Aufenthalt, bei dem jedes Detail Ihnen gewidmet ist.",
+      "Президентский люкс располагает собственной сауной и джакузи, а также отдельной спальней с двумя кроватями. Для праздника, годовщины или пребывания, где каждая деталь посвящена Вам.",
     ),
-    highlights: list("saunaIncl", "roomServiceIncl", "lounge", "twoKing", "tv", "robes"),
-    photos: photosOf("apartman-baldahin"),
-  },
-  {
-    slug: "suite-private-pool",
+    highlights: list("privateSauna", "jacuzzi", "robes"),
+    prices: [
+      { guests: 4, breakfast: 300 },
+      { guests: 3, breakfast: 250 },
+      { guests: 2, breakfast: 200 },
+    ],
+    folders: ["03", "08"],
+  }),
+  room({
+    slug: "caesar-palace",
     category: "suite",
-    name: l("Apartman sa privatnim bazenom", "Suite with Private Pool", "Suite mit privatem Pool", "Люкс с собственным бассейном"),
-    size: 200,
-    guests: 3,
-    beds: beds.kingSofa,
+    name: l("Apartman Caesar Palace", "Caesar Palace Suite", "Caesar-Palace-Suite", "Люкс Caesar Palace"),
+    guests: 4,
+    beds: l("Četiri ležaja", "Four beds", "Vier Schlafplätze", "Четыре спальных места"),
     short: l(
-      "Dvesta kvadratnih metara privatnosti, sa sopstvenim bazenom.",
-      "Two hundred square metres of privacy, with a pool of your own.",
-      "Zweihundert Quadratmeter Privatsphäre mit eigenem Pool.",
-      "Двести квадратных метров приватности с собственным бассейном.",
+      "Naš najraskošniji apartman, sa privatnim bazenom, saunom i đakuzijem.",
+      "Our most lavish suite, with a private pool, sauna and jacuzzi.",
+      "Unsere prachtvollste Suite, mit privatem Pool, Sauna und Whirlpool.",
+      "Наш самый роскошный люкс с собственным бассейном, сауной и джакузи.",
     ),
     description: l(
-      "Naš najekskluzivniji smeštaj: 200 m² sa privatnim bazenom, saunom i prostranim salonom. Za posebne prilike, proslave i goste kojima je privatnost na prvom mestu.",
-      "Our most exclusive accommodation: 200 m² with a private pool, sauna and a spacious lounge. For special occasions, celebrations and guests for whom privacy comes first.",
-      "Unsere exklusivste Unterkunft: 200 m² mit privatem Pool, Sauna und großzügigem Salon. Für besondere Anlässe, Feiern und Gäste, denen Privatsphäre am wichtigsten ist.",
-      "Наше самое эксклюзивное размещение: 200 м² с собственным бассейном, сауной и просторным салоном. Для особых случаев, праздников и гостей, для которых приватность важнее всего.",
+      "Apartman Caesar Palace kruna je hotela Bali Colosseum: zidovi tapacirani u zlatnim tonovima, kristalni luster i sopstveni bazen, sauna i đakuzi, samo za Vas. Za posebne prilike i goste kojima je privatnost na prvom mestu.",
+      "The Caesar Palace Suite is the crown of Bali Colosseum: walls upholstered in golden tones, a crystal chandelier and a pool, sauna and jacuzzi of your own. For special occasions and guests for whom privacy comes first.",
+      "Die Caesar-Palace-Suite ist die Krone des Bali Colosseum: in Goldtönen gepolsterte Wände, ein Kristallleuchter sowie eigener Pool, Sauna und Whirlpool, ganz für Sie allein. Für besondere Anlässe und Gäste, denen Privatsphäre am wichtigsten ist.",
+      "Люкс Caesar Palace — жемчужина отеля Bali Colosseum: стены, обитые в золотых тонах, хрустальная люстра и собственные бассейн, сауна и джакузи только для Вас. Для особых случаев и гостей, для которых приватность важнее всего.",
     ),
-    highlights: list("privatePool", "sauna", "roomService", "lounge", "king", "robes"),
-    photos: photosOf("beli-apartman"),
-  },
+    highlights: list("privatePool", "privateSauna", "jacuzzi", "robes"),
+    prices: [
+      { guests: 4, breakfast: 400 },
+      { guests: 3, breakfast: 300 },
+      { guests: 2, breakfast: 200 },
+    ],
+    folders: ["18"],
+  }),
 ];
 
 export const getRoom = (slug: string) => rooms.find((room) => room.slug === slug);
