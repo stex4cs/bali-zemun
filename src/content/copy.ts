@@ -71,6 +71,12 @@ export const ui = {
   withoutBreakfast: l("bez doručka", "without breakfast", "ohne Frühstück", "без завтрака"),
   ratesTitle: l("Cene po noći", "Nightly rates", "Preise pro Nacht", "Цены за ночь"),
   onRequest: l("Cena na upit", "Rate on request", "Preis auf Anfrage", "Цена по запросу"),
+  ratesConverted: l(
+    "Cene su po noći, za ceo smeštaj, preračunate iz evra po današnjem kursu i informativne su.",
+    "Rates are per night for the whole room, converted from euros at today's exchange rate, for guidance only.",
+    "Preise pro Nacht für die gesamte Unterkunft, zum heutigen Kurs aus Euro umgerechnet und unverbindlich.",
+    "Цены за ночь за весь номер, пересчитаны из евро по сегодняшнему курсу и носят справочный характер.",
+  ),
   ratesNote: l(
     "Cene su izražene u evrima, po noći, za ceo smeštaj.",
     "Rates are in euros, per night, for the whole room.",

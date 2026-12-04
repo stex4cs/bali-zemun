@@ -24,6 +24,12 @@ export function Header({ lang }: { lang: Locale }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const message = enquiryForPath(pathname, lang);
 
+  // Focus the panel itself, so the close button doesn't open with a focus ring.
+  const openBooking = () => {
+    dialogRef.current?.showModal();
+    dialogRef.current?.focus();
+  };
+
   useEffect(() => {
     // The phone booking bar slides away while scrolling down and returns on the way up
     // (and at the very top/bottom). Besides being less intrusive, this keeps it out of
@@ -126,7 +132,7 @@ export function Header({ lang }: { lang: Locale }) {
             </a>
             <button
               type="button"
-              onClick={() => dialogRef.current?.showModal()}
+              onClick={openBooking}
               className={`btn min-h-0! px-6! py-2.5! ${solid ? "btn-primary" : "btn-outline-light"}`}
             >
               {ui.book[lang]}
@@ -143,7 +149,7 @@ export function Header({ lang }: { lang: Locale }) {
       >
         <button
           type="button"
-          onClick={() => dialogRef.current?.showModal()}
+          onClick={openBooking}
           className="flex-1 bg-bronze pt-[1.15rem] pb-[calc(1.15rem+env(safe-area-inset-bottom))] text-[0.85rem] font-normal tracking-[0.2em] text-white uppercase active:bg-bronze-dark"
         >
           {ui.bookStay[lang]}
@@ -223,7 +229,8 @@ export function Header({ lang }: { lang: Locale }) {
       {/* Booking panel */}
       <dialog
         ref={dialogRef}
-        className="m-0 ml-auto h-dvh max-h-none w-full max-w-md bg-ivory p-0 text-ink backdrop:bg-black/50 backdrop:backdrop-blur-sm"
+        tabIndex={-1}
+        className="m-0 ml-auto outline-none h-dvh max-h-none w-full max-w-md bg-ivory p-0 text-ink backdrop:bg-black/50 backdrop:backdrop-blur-sm"
         onClick={(e) => e.target === dialogRef.current && dialogRef.current?.close()}
         aria-labelledby="booking-title"
       >

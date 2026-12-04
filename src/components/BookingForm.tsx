@@ -5,6 +5,7 @@ import type { Locale } from "@/lib/i18n";
 import { useCurrency } from "@/lib/currency";
 import { bookingUrl } from "@/lib/site";
 import { ui } from "@/content/copy";
+import { DateField } from "./DateField";
 
 const iso = (d: Date) =>
   `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
@@ -22,8 +23,11 @@ export function BookingForm({ lang, variant = "bar", onDone }: Props) {
   const id = useId();
   // Today's date on the client only (empty during server render).
   const today = useSyncExternalStore(noop, () => iso(new Date()), () => "");
-  const [checkin, setCheckin] = useState("");
-  const [checkout, setCheckout] = useState("");
+  const [checkinInput, setCheckin] = useState("");
+  const [checkoutInput, setCheckout] = useState("");
+  // Prefilled with tonight (today → tomorrow) until the guest picks other dates.
+  const checkin = checkinInput || today;
+  const checkout = checkoutInput || (checkin ? addDays(checkin, 1) : "");
   const [adults, setAdults] = useState(2);
   const [children, setChildren] = useState(0);
   const currency = useCurrency();
@@ -53,15 +57,14 @@ export function BookingForm({ lang, variant = "bar", onDone }: Props) {
           <label htmlFor={`${id}-in`} className={label}>
             {ui.checkIn[lang]}
           </label>
-          <input
+          <DateField
+            compact
             id={`${id}-in`}
-            type="date"
-            className="field border-0! py-1!"
             min={today}
             value={checkin}
-            onChange={(e) => {
-              setCheckin(e.target.value);
-              if (!checkout || checkout <= e.target.value) setCheckout(addDays(e.target.value, 1));
+            onChange={(v) => {
+              setCheckin(v);
+              if (v && checkout <= v) setCheckout(addDays(v, 1));
             }}
           />
         </div>
@@ -69,14 +72,7 @@ export function BookingForm({ lang, variant = "bar", onDone }: Props) {
           <label htmlFor={`${id}-out`} className={label}>
             {ui.checkOut[lang]}
           </label>
-          <input
-            id={`${id}-out`}
-            type="date"
-            className="field border-0! py-1!"
-            min={checkin ? addDays(checkin, 1) : today}
-            value={checkout}
-            onChange={(e) => setCheckout(e.target.value)}
-          />
+          <DateField compact id={`${id}-out`} min={checkin ? addDays(checkin, 1) : today} value={checkout} onChange={setCheckout} />
         </div>
       </div>
       <div className={bar ? "grid grid-cols-2 border-t border-stone md:contents" : "grid grid-cols-2 gap-4"}>

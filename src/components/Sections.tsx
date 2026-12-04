@@ -281,7 +281,7 @@ export function Faq({ lang, className = "" }: { lang: Locale; className?: string
                     <span className="absolute top-0 left-1/2 h-full w-px bg-current transition-transform duration-300 group-open:scale-y-0" />
                   </span>
                 </summary>
-                <p className="max-w-2xl pb-6 leading-relaxed text-ink/75">{f.a[lang]}</p>
+                <p className="max-w-2xl pb-6 leading-relaxed text-ink/75">{linkContacts(f.a[lang], lang)}</p>
               </details>
             ))}
           </div>
@@ -289,4 +289,28 @@ export function Faq({ lang, className = "" }: { lang: Locale; className?: string
       </div>
     </section>
   );
+}
+
+/** Turns the hotel's phone numbers (→ WhatsApp) and e-mail address in a text into links. */
+function linkContacts(text: string, lang: Locale): ReactNode[] {
+  const escape = (v: string) => v.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const tokens = [...site.mobiles.map((m) => m.display), site.email];
+  const parts = text.split(new RegExp(`(${tokens.map(escape).join("|")})`));
+  const link = "text-ink underline decoration-bronze/60 underline-offset-4 hover:text-bronze-dark";
+  return parts.map((part, i) => {
+    const mobile = site.mobiles.find((m) => m.display === part);
+    if (mobile)
+      return (
+        <a key={i} href={messenger.whatsapp(mobile, ui.whatsappGreeting[lang])} target="_blank" rel="noopener" className={`${link} whitespace-nowrap`}>
+          {part}
+        </a>
+      );
+    if (part === site.email)
+      return (
+        <a key={i} href={`mailto:${site.email}`} className={`${link} break-all`}>
+          {part}
+        </a>
+      );
+    return part;
+  });
 }

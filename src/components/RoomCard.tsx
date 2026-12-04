@@ -5,6 +5,7 @@ import { fromPrice, type Room } from "@/content/rooms";
 import { persons, ui } from "@/content/copy";
 import { Photo } from "./Photo";
 import { IconBed, IconGuests } from "./Icons";
+import { Money, RatesNote } from "./Money";
 
 export function RoomMeta({ room, lang, className = "" }: { room: Room; lang: Locale; className?: string }) {
   return (
@@ -68,7 +69,7 @@ export function PriceBadge({ room, lang }: { room: Room; lang: Locale }) {
       ) : (
         <>
           <span className="text-[0.7rem] tracking-[0.12em] text-ivory/70 uppercase">{ui.from[lang]} </span>
-          <span className="font-display text-2xl">{p} €</span>
+          <span className="font-display text-2xl"><Money eur={p} lang={lang} /></span>
           <span className="text-[0.7rem] text-ivory/70"> / {ui.perNight[lang]}</span>
         </>
       )}
@@ -94,13 +95,13 @@ export function RateTable({ room, lang }: { room: Room; lang: Locale }) {
           {room.prices.map((p) => (
             <tr key={p.guests} className="border-b border-stone/70">
               <td className="py-3">{persons(p.guests, lang)}</td>
-              <td className="py-3 text-right font-display text-xl">{p.breakfast} €</td>
-              {anyNoBreakfast && <td className="py-3 text-right font-display text-xl text-ink/70">{p.noBreakfast ? `${p.noBreakfast} €` : "–"}</td>}
+              <td className="py-3 text-right font-display text-xl"><Money eur={p.breakfast} lang={lang} /></td>
+              {anyNoBreakfast && <td className="py-3 text-right font-display text-xl text-ink/70">{p.noBreakfast ? <Money eur={p.noBreakfast} lang={lang} /> : "–"}</td>}
             </tr>
           ))}
         </tbody>
       </table>
-      <p className="mt-3 text-xs text-muted">{ui.ratesNote[lang]}</p>
+      <RatesNote lang={lang} className="mt-3 text-xs text-muted" />
     </div>
   );
 }

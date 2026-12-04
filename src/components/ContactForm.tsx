@@ -1,6 +1,9 @@
 "use client";
 
-import { useId, useState, type FormEvent } from "react";
+import { useId, useState, useSyncExternalStore, type FormEvent } from "react";
+import { DateField, dmy } from "./DateField";
+
+const noop = () => () => {};
 import type { Locale } from "@/lib/i18n";
 import { messenger, site } from "@/lib/site";
 import { IconWhatsApp } from "./Icons";
@@ -15,6 +18,9 @@ const copy = pages.contact;
 export function ContactForm({ lang }: { lang: Locale }) {
   const id = useId();
   const [topic, setTopic] = useState<keyof typeof copy.topics>("stay");
+  const [checkin, setCheckin] = useState("");
+  const [checkout, setCheckout] = useState("");
+  const today = useSyncExternalStore(noop, () => new Date().toLocaleDateString("sv-SE"), () => "");
 
   function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -24,8 +30,8 @@ export function ContactForm({ lang }: { lang: Locale }) {
       [copy.name[lang], get("name")],
       [copy.email[lang], get("email")],
       [copy.phone[lang], get("phone")],
-      [ui.checkIn[lang], get("checkin")],
-      [ui.checkOut[lang], get("checkout")],
+      [ui.checkIn[lang], dmy(get("checkin"))],
+      [ui.checkOut[lang], dmy(get("checkout"))],
       [ui.guests[lang], get("guests")],
     ];
     const lines = [...fields.filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`), "", get("message")];
@@ -81,13 +87,16 @@ export function ContactForm({ lang }: { lang: Locale }) {
         <label htmlFor={`${id}-in`} className={label}>
           {ui.checkIn[lang]}
         </label>
-        <input id={`${id}-in`} name="checkin" type="date" className="field" />
+        <DateField id={`${id}-in`} name="checkin" value={checkin} min={today} onChange={(v) => {
+          setCheckin(v);
+          if (v && checkout && checkout <= v) setCheckout("");
+        }} />
       </div>
       <div>
         <label htmlFor={`${id}-out`} className={label}>
           {ui.checkOut[lang]}
         </label>
-        <input id={`${id}-out`} name="checkout" type="date" className="field" />
+        <DateField id={`${id}-out`} name="checkout" value={checkout} min={checkin || today} onChange={setCheckout} />
       </div>
       <div className="sm:col-span-2">
         <label htmlFor={`${id}-guests`} className={label}>
