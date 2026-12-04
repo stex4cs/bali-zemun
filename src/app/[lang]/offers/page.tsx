@@ -1,6 +1,6 @@
-import Link from "next/link";
 import { notFound } from "next/navigation";
-import { IconCheck } from "@/components/Icons";
+import { IconCheck, IconWhatsApp } from "@/components/Icons";
+import { enquiryLink } from "@/content/enquiry";
 import { Photo } from "@/components/Photo";
 import { CtaBand, Intro, PageHero } from "@/components/Sections";
 import { pages, ui } from "@/content/copy";
@@ -11,8 +11,8 @@ import { photo } from "@/content/room-photos";
 import { getRoom } from "@/content/rooms";
 
 const hero = photo("03", "057", getRoom("presidential-suite")!.name);
-import { href } from "@/lib/routes";
 import { pageMetadata } from "@/lib/seo";
+import { breadcrumbSchema, jsonLd } from "@/lib/schema";
 import { bookingUrl } from "@/lib/site";
 
 const copy = pages.offers;
@@ -29,6 +29,7 @@ export default async function OffersPage({ params }: PageProps<"/[lang]/offers">
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(breadcrumbSchema(lang, "offers")) }} />
       <PageHero lang={lang} photo={hero} kicker={copy.kicker[lang]} title={copy.title[lang]} />
       <Intro kicker={copy.kicker[lang]} text={copy.intro[lang]} />
 
@@ -51,9 +52,9 @@ export default async function OffersPage({ params }: PageProps<"/[lang]/offers">
                 ))}
               </ul>
               <div className="mt-10 flex flex-wrap gap-4">
-                <Link href={href(lang, "contact")} className="btn btn-primary">
-                  {ui.enquire[lang]}
-                </Link>
+                <a href={enquiryLink(lang, "offer", o.title[lang])} target="_blank" rel="noopener" className="btn btn-primary">
+                  <IconWhatsApp width={18} height={18} /> {ui.enquire[lang]}
+                </a>
                 <a href={bookingUrl({ lang })} target="_blank" rel="noopener" className="btn btn-outline">
                   {ui.checkAvailability[lang]}
                 </a>

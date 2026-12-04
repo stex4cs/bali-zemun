@@ -5,7 +5,7 @@ import { l, type L10n, type Locale } from "./i18n";
  * Real hotel photos are in place; flip to `false` once the remaining content
  * (e-mail, room sizes, offers) is confirmed and the site goes live on bali.rs.
  */
-export const PLACEHOLDER_MODE = true;
+export const PLACEHOLDER_MODE = false;
 
 export const site = {
   name: "Bali Colosseum Hotel",

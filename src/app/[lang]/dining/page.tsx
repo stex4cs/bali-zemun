@@ -2,10 +2,12 @@ import { notFound } from "next/navigation";
 import { Gallery } from "@/components/Lightbox";
 import { Photo } from "@/components/Photo";
 import { CtaBand, Intro, PageHero } from "@/components/Sections";
+import { enquiryText } from "@/content/enquiry";
 import { pages } from "@/content/copy";
 import { hasLocale } from "@/lib/i18n";
 import { photos } from "@/lib/images";
 import { pageMetadata } from "@/lib/seo";
+import { breadcrumbSchema, jsonLd } from "@/lib/schema";
 
 const copy = pages.dining;
 const venuePhotos = [photos.restaurant, photos.poolLounge, photos.lobby2, photos.table];
@@ -22,6 +24,7 @@ export default async function DiningPage({ params }: PageProps<"/[lang]/dining">
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(breadcrumbSchema(lang, "dining")) }} />
       <PageHero lang={lang} photo={photos.restaurant2} kicker={copy.kicker[lang]} title={copy.title[lang]} />
       <Intro kicker={copy.kicker[lang]} text={copy.intro[lang]} />
 
@@ -46,7 +49,7 @@ export default async function DiningPage({ params }: PageProps<"/[lang]/dining">
         </div>
       </section>
 
-      <CtaBand lang={lang} photo={photos.fireplace} />
+      <CtaBand lang={lang} photo={photos.fireplace} message={enquiryText(lang, "dining")} />
     </>
   );
 }

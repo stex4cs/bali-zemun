@@ -7,7 +7,8 @@ import { Gallery } from "@/components/Lightbox";
 import { Photo } from "@/components/Photo";
 import { PriceBadge, RoomCard } from "@/components/RoomCard";
 import { RoomsFilter } from "@/components/RoomsFilter";
-import { CtaBand, Distances, MapEmbed, SectionHeading, SplitFeature } from "@/components/Sections";
+import { CtaBand, Distances, Faq, MapEmbed, SectionHeading, SplitFeature } from "@/components/Sections";
+import { faqSchema, hotelSchema, jsonLd, roomSchema, websiteSchema } from "@/lib/schema";
 import { home, meta, pages, ui } from "@/content/copy";
 import { offers } from "@/content/offers";
 import { getRoom, rooms } from "@/content/rooms";
@@ -16,6 +17,23 @@ import { photos } from "@/lib/images";
 import { href } from "@/lib/routes";
 import { pageMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
+import { l } from "@/lib/i18n";
+import type { Photo as PhotoT } from "@/lib/images";
+import { photo } from "@/content/room-photos";
+
+/** Royal cards: Kleopatra shows the suite, Caesar Palace its private grotto pool. */
+const royalCover: Record<string, PhotoT> = {
+  "caesar-palace": photo(
+    "15",
+    "191",
+    l(
+      "Privatni bazen u ambijentu pećine, Royal apartman Caesar Palace",
+      "Private grotto pool, Caesar Palace Royal Suite",
+      "Privater Grottenpool, Royal-Suite Caesar Palace",
+      "Собственный бассейн-грот, королевский люкс Caesar Palace",
+    ),
+  ),
+};
 
 export async function generateMetadata({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
@@ -32,34 +50,15 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Hotel",
-    name: site.name,
-    url: site.url,
-    telephone: site.mobiles.map((m) => m.display),
-    email: site.email,
-    checkinTime: site.checkIn,
-    checkoutTime: site.checkOut,
-    petsAllowed: site.petFriendly,
-    priceRange: "€50 – €400",
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: site.address.street,
-      addressLocality: "Zemun, Beograd",
-      postalCode: site.address.postalCode,
-      addressCountry: site.address.country,
-    },
-    geo: { "@type": "GeoCoordinates", latitude: site.geo.lat, longitude: site.geo.lng },
-    amenityFeature: ["Indoor pool", "Sauna", "Hot tub", "Spa", "Fitness centre", "Restaurant", "Boxing ring", "Free WiFi"].map(
-      (name) => ({ "@type": "LocationFeatureSpecification", name, value: true }),
-    ),
-    image: [photos.facade.src, photos.pool.src, photos.lobby.src],
-  };
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: jsonLd(websiteSchema(lang), hotelSchema(lang), ...rooms.map((r) => roomSchema(r, lang)), faqSchema(lang)),
+        }}
+      />
 
       {/* Hero — the guest's arrival */}
       <section className="relative flex h-svh min-h-[620px] flex-col text-white">
@@ -165,7 +164,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
                 <Link key={r.slug} href={href(lang, "rooms", r.slug)} className="group block" data-reveal>
                   <span className="relative block aspect-[4/3] overflow-hidden">
                     <Photo
-                      photo={r.photos[0]}
+                      photo={royalCover[r.slug] ?? r.photos[0]}
                       lang={lang}
                       sizes="(min-width: 768px) 50vw, 100vw"
                       className="absolute inset-0"
@@ -289,6 +288,8 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
           />
         </div>
       </section>
+
+      <Faq lang={lang} />
 
       <CtaBand lang={lang} photo={photos.hall4} />
     </>

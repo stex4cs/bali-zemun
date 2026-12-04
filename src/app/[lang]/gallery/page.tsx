@@ -8,6 +8,7 @@ import { hasLocale } from "@/lib/i18n";
 import { l } from "@/lib/i18n";
 import { photos as ph } from "@/lib/images";
 import { pageMetadata } from "@/lib/seo";
+import { breadcrumbSchema, jsonLd } from "@/lib/schema";
 
 const copy = pages.gallery;
 
@@ -52,6 +53,7 @@ export default async function GalleryPage({ params }: PageProps<"/[lang]/gallery
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(breadcrumbSchema(lang, "gallery")) }} />
       <PageHero lang={lang} photo={ph.pool2} kicker={copy.kicker[lang]} title={copy.title[lang]} />
       <section className="container-x py-20 md:py-28">
         <p className="mb-14 max-w-2xl text-[1.05rem] leading-relaxed text-ink/75">{copy.intro[lang]}</p>

@@ -5,6 +5,7 @@ import type { Photo as PhotoT } from "@/lib/images";
 import { messenger, site, type Mobile } from "@/lib/site";
 import { distances } from "@/content/location";
 import { home, ui } from "@/content/copy";
+import { faq, faqTitle } from "@/content/faq";
 import { Photo } from "./Photo";
 import { IconMail, IconPhone, IconPin, IconTelegram, IconViber, IconWhatsApp } from "./Icons";
 
@@ -239,7 +240,7 @@ export function ContactLines({ lang, light = false }: { lang: Locale; light?: bo
   );
 }
 
-export function CtaBand({ lang, photo }: { lang: Locale; photo: PhotoT }) {
+export function CtaBand({ lang, photo, message }: { lang: Locale; photo: PhotoT; message?: string }) {
   return (
     <section className="relative overflow-hidden text-white">
       <Photo photo={photo} lang={lang} className="absolute inset-0" />
@@ -249,12 +250,41 @@ export function CtaBand({ lang, photo }: { lang: Locale; photo: PhotoT }) {
         <h2 className="mx-auto mt-5 max-w-3xl text-[2.3rem] sm:text-5xl md:text-[3.4rem]">{home.ctaTitle[lang]}</h2>
         <p className="mx-auto mt-6 max-w-xl text-white/80">{home.ctaText[lang]}</p>
         <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
-          <a href={messenger.whatsapp(site.mobiles[0], ui.whatsappGreeting[lang])} target="_blank" rel="noopener" className="btn btn-primary">
+          <a href={messenger.whatsapp(site.mobiles[0], message ?? ui.whatsappGreeting[lang])} target="_blank" rel="noopener" className="btn btn-primary">
             <IconWhatsApp width={18} height={18} /> {ui.messageUs[lang]}
           </a>
           <a href={messenger.tel(site.mobiles[0])} className="btn btn-outline-light">
             <IconPhone width={16} height={16} /> {site.mobiles[0].display}
           </a>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/** Frequently asked questions (native <details>, so answers are in the HTML for crawlers). */
+export function Faq({ lang, className = "" }: { lang: Locale; className?: string }) {
+  return (
+    <section id="faq" className={`container-x scroll-mt-24 py-24 md:py-32 ${className}`}>
+      <div className="grid gap-12 md:grid-cols-12 md:gap-10">
+        <div className="md:col-span-4">
+          <SectionHeading kicker={site.shortName} title={faqTitle[lang]} />
+        </div>
+        <div className="md:col-span-8">
+          <div className="divide-y divide-stone border-y border-stone">
+            {faq.map((f) => (
+              <details key={f.q.en} className="group py-1">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 font-display text-xl leading-snug md:text-2xl [&::-webkit-details-marker]:hidden">
+                  {f.q[lang]}
+                  <span aria-hidden className="relative h-4 w-4 shrink-0 text-bronze-dark">
+                    <span className="absolute top-1/2 left-0 h-px w-full bg-current" />
+                    <span className="absolute top-0 left-1/2 h-full w-px bg-current transition-transform duration-300 group-open:scale-y-0" />
+                  </span>
+                </summary>
+                <p className="max-w-2xl pb-6 leading-relaxed text-ink/75">{f.a[lang]}</p>
+              </details>
+            ))}
+          </div>
         </div>
       </div>
     </section>

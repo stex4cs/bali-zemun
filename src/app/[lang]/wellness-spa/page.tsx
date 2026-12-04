@@ -7,7 +7,9 @@ import { hasLocale } from "@/lib/i18n";
 import { photos } from "@/lib/images";
 import { href } from "@/lib/routes";
 import { pageMetadata } from "@/lib/seo";
-import { messenger, site } from "@/lib/site";
+import { breadcrumbSchema, jsonLd } from "@/lib/schema";
+import { enquiryLink, enquiryText } from "@/content/enquiry";
+import { getOffer } from "@/content/offers";
 import { IconWhatsApp } from "@/components/Icons";
 
 const copy = pages.wellness;
@@ -24,6 +26,7 @@ export default async function WellnessPage({ params }: PageProps<"/[lang]/wellne
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(breadcrumbSchema(lang, "wellness")) }} />
       <PageHero lang={lang} photo={photos.poolWaterfall} kicker={copy.kicker[lang]} title={copy.title[lang]} />
       <Intro kicker={copy.kicker[lang]} text={copy.intro[lang]} />
 
@@ -53,7 +56,7 @@ export default async function WellnessPage({ params }: PageProps<"/[lang]/wellne
           ))}
         </ul>
         <a
-          href={messenger.whatsapp(site.mobiles[0], `${ui.whatsappGreeting[lang]} ${copy.massageKicker[lang]}.`)}
+          href={enquiryLink(lang, "massage")}
           target="_blank"
           rel="noopener"
           className="btn btn-primary mt-10"
@@ -87,9 +90,9 @@ export default async function WellnessPage({ params }: PageProps<"/[lang]/wellne
         text={copy.dayPassText[lang]}
       >
         <div className="mt-10 flex flex-wrap gap-4">
-          <Link href={href(lang, "contact")} className="btn btn-primary">
-            {ui.enquire[lang]}
-          </Link>
+          <a href={enquiryLink(lang, "offer", getOffer("spa-day").title[lang])} target="_blank" rel="noopener" className="btn btn-primary">
+            <IconWhatsApp width={18} height={18} /> {ui.enquire[lang]}
+          </a>
           <Link href={`${href(lang, "offers")}#spa-day`} className="btn btn-outline">
             {pages.offers.kicker[lang]}
           </Link>
@@ -104,7 +107,7 @@ export default async function WellnessPage({ params }: PageProps<"/[lang]/wellne
         />
       </section>
 
-      <CtaBand lang={lang} photo={photos.pool3} />
+      <CtaBand lang={lang} photo={photos.pool3} message={enquiryText(lang, "wellness")} />
     </>
   );
 }

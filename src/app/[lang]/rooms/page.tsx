@@ -9,6 +9,7 @@ import { getRoom, rooms } from "@/content/rooms";
 import { hasLocale } from "@/lib/i18n";
 import { photos } from "@/lib/images";
 import { pageMetadata } from "@/lib/seo";
+import { breadcrumbSchema, jsonLd } from "@/lib/schema";
 
 const copy = pages.rooms;
 const hero = getRoom("caesar-palace")!.photos[0];
@@ -25,6 +26,7 @@ export default async function RoomsPage({ params }: PageProps<"/[lang]/rooms">) 
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(breadcrumbSchema(lang, "rooms")) }} />
       <PageHero lang={lang} photo={hero} kicker={copy.kicker[lang]} title={copy.title[lang]} />
       <Intro kicker={copy.kicker[lang]} text={copy.intro[lang]} />
 

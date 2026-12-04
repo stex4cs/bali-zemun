@@ -8,6 +8,7 @@ import { localeNames, type Locale } from "@/lib/i18n";
 import { href } from "@/lib/routes";
 import { messenger, site } from "@/lib/site";
 import { nav, ui } from "@/content/copy";
+import { enquiryForPath } from "@/content/enquiry";
 import { BookingForm } from "./BookingForm";
 import { IconClose, IconMail, IconWhatsApp } from "./Icons";
 import { LanguagePicker } from "./LanguagePicker";
@@ -19,10 +20,24 @@ export function Header({ lang }: { lang: Locale }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [pickerOpen, setPickerOpen] = useState(false);
   const currency = useCurrency();
+  const [barHidden, setBarHidden] = useState(false);
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const message = enquiryForPath(pathname, lang);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
+    // The phone booking bar slides away while scrolling down and returns on the way up
+    // (and at the very top/bottom). Besides being less intrusive, this keeps it out of
+    // the way while iOS Safari collapses its toolbar, when fixed bottom bars can float
+    // above the screen edge with page content showing underneath.
+    let lastY = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      setScrolled(y > 40);
+      const nearEdge = y < 120 || window.innerHeight + y >= document.documentElement.scrollHeight - 160;
+      if (nearEdge || y - lastY < -8) setBarHidden(false);
+      else if (y - lastY > 8) setBarHidden(true);
+      if (Math.abs(y - lastY) > 8 || nearEdge) lastY = y;
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -100,7 +115,7 @@ export function Header({ lang }: { lang: Locale }) {
               {lang.toUpperCase()} · {currency}
             </button>
             <a
-              href={messenger.whatsapp(site.mobiles[0], ui.whatsappGreeting[lang])}
+              href={messenger.whatsapp(site.mobiles[0], message)}
               target="_blank"
               rel="noopener"
               className="hidden lg:flex items-center gap-2 eyebrow opacity-80 hover:opacity-100"
@@ -122,8 +137,8 @@ export function Header({ lang }: { lang: Locale }) {
 
       {/* Phone: sticky booking bar at the bottom of the screen */}
       <div
-        className={`fixed inset-x-0 bottom-0 z-30 flex transition-transform duration-500 ease-(--ease-lux) md:hidden ${
-          menuOpen ? "translate-y-full" : ""
+        className={`fixed inset-x-0 bottom-0 z-30 flex transition-[translate,opacity] duration-500 ease-(--ease-lux) md:hidden ${
+          menuOpen || barHidden ? "pointer-events-none translate-y-[calc(100%+3rem)] opacity-0" : ""
         }`}
       >
         <button
@@ -134,7 +149,7 @@ export function Header({ lang }: { lang: Locale }) {
           {ui.bookStay[lang]}
         </button>
         <a
-          href={messenger.whatsapp(site.mobiles[0], ui.whatsappGreeting[lang])}
+          href={messenger.whatsapp(site.mobiles[0], message)}
           target="_blank"
           rel="noopener"
           aria-label={ui.messageUs[lang]}
@@ -184,7 +199,7 @@ export function Header({ lang }: { lang: Locale }) {
             <div>
               <p className="eyebrow mb-2 text-bronze">{ui.reception[lang]}</p>
               {site.mobiles.map((m) => (
-                <a key={m.digits} href={messenger.whatsapp(m, ui.whatsappGreeting[lang])} target="_blank" rel="noopener" className="flex items-center gap-2 text-ivory/80 hover:text-ivory md:justify-end">
+                <a key={m.digits} href={messenger.whatsapp(m, message)} target="_blank" rel="noopener" className="flex items-center gap-2 text-ivory/80 hover:text-ivory md:justify-end">
                   <IconWhatsApp width={15} height={15} /> {m.display}
                 </a>
               ))}
@@ -231,7 +246,7 @@ export function Header({ lang }: { lang: Locale }) {
           <div className="mt-auto border-t border-stone pt-6 text-sm">
             <p className="eyebrow mb-3 text-muted">{ui.reception[lang]}</p>
             {site.mobiles.map((m) => (
-              <a key={m.digits} href={messenger.whatsapp(m, ui.whatsappGreeting[lang])} target="_blank" rel="noopener" className="flex items-center gap-3 py-1 hover:text-bronze-dark">
+              <a key={m.digits} href={messenger.whatsapp(m, message)} target="_blank" rel="noopener" className="flex items-center gap-3 py-1 hover:text-bronze-dark">
                 <IconWhatsApp width={18} height={18} /> {m.display}
               </a>
             ))}

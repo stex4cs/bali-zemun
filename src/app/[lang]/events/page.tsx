@@ -1,12 +1,13 @@
-import Link from "next/link";
 import { notFound } from "next/navigation";
+import { IconWhatsApp } from "@/components/Icons";
 import { Photo } from "@/components/Photo";
+import { enquiryLink, enquiryText } from "@/content/enquiry";
 import { CtaBand, Intro, PageHero, SplitFeature } from "@/components/Sections";
 import { pages, ui } from "@/content/copy";
 import { hasLocale } from "@/lib/i18n";
 import { photos } from "@/lib/images";
-import { href } from "@/lib/routes";
 import { pageMetadata } from "@/lib/seo";
+import { breadcrumbSchema, jsonLd } from "@/lib/schema";
 
 const copy = pages.events;
 const typePhotos = [photos.table2, photos.restaurant2, photos.lobby, photos.ringAbove];
@@ -23,6 +24,7 @@ export default async function EventsPage({ params }: PageProps<"/[lang]/events">
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(breadcrumbSchema(lang, "events")) }} />
       <PageHero lang={lang} photo={photos.restaurant3} kicker={copy.kicker[lang]} title={copy.title[lang]} />
       <Intro kicker={copy.kicker[lang]} text={copy.intro[lang]} />
 
@@ -53,12 +55,12 @@ export default async function EventsPage({ params }: PageProps<"/[lang]/events">
         title={copy.planTitle[lang]}
         text={copy.planText[lang]}
       >
-        <Link href={href(lang, "contact")} className="btn btn-primary mt-10">
-          {ui.enquire[lang]}
-        </Link>
+        <a href={enquiryLink(lang, "events")} target="_blank" rel="noopener" className="btn btn-primary mt-10">
+          <IconWhatsApp width={18} height={18} /> {ui.enquire[lang]}
+        </a>
       </SplitFeature>
 
-      <CtaBand lang={lang} photo={photos.lobby2} />
+      <CtaBand lang={lang} photo={photos.lobby2} message={enquiryText(lang, "events")} />
     </>
   );
 }

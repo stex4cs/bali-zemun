@@ -104,3 +104,9 @@ export const offers: Offer[] = [
     photo: getRoom("standard-double")!.photos[0],
   },
 ];
+
+export const getOffer = (id: string) => {
+  const offer = offers.find((o) => o.id === id);
+  if (!offer) throw new Error(`offer ${id} not found`);
+  return offer;
+};

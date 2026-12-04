@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { ContactForm } from "@/components/ContactForm";
-import { ContactLines, Distances, MapEmbed, PageHero } from "@/components/Sections";
+import { ContactLines, Distances, Faq, MapEmbed, PageHero } from "@/components/Sections";
+import { breadcrumbSchema, hotelSchema, jsonLd } from "@/lib/schema";
 import { home, pages, ui } from "@/content/copy";
 import { hasLocale } from "@/lib/i18n";
 import { photos } from "@/lib/images";
@@ -21,6 +22,7 @@ export default async function ContactPage({ params }: PageProps<"/[lang]/contact
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(hotelSchema(lang), breadcrumbSchema(lang, "contact")) }} />
       <PageHero lang={lang} photo={photos.facade} kicker={copy.kicker[lang]} title={copy.title[lang]} />
 
       <section className="container-x grid gap-16 py-20 md:grid-cols-12 md:gap-10 md:py-28">
@@ -60,6 +62,8 @@ export default async function ContactPage({ params }: PageProps<"/[lang]/contact
           </div>
         </div>
       </section>
+
+      <Faq lang={lang} />
     </>
   );
 }

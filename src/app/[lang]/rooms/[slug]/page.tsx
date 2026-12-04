@@ -12,7 +12,9 @@ import { fromPrice, getRoom, rooms } from "@/content/rooms";
 import { hasLocale, locales } from "@/lib/i18n";
 import { href } from "@/lib/routes";
 import { pageMetadata } from "@/lib/seo";
-import { messenger, site } from "@/lib/site";
+import { breadcrumbSchema, jsonLd, roomSchema } from "@/lib/schema";
+import { site } from "@/lib/site";
+import { enquiryLink } from "@/content/enquiry";
 
 export const dynamicParams = false;
 
@@ -43,6 +45,12 @@ export default async function RoomPage({ params }: PageProps<"/[lang]/rooms/[slu
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: jsonLd(roomSchema(room, lang), breadcrumbSchema(lang, "rooms", { slug: room.slug, name: room.name[lang] })),
+        }}
+      />
       <PageHero
         lang={lang}
         photo={room.photos[0]}
@@ -93,7 +101,7 @@ export default async function RoomPage({ params }: PageProps<"/[lang]/rooms/[slu
               <BookingForm lang={lang} variant="stacked" />
             </div>
             <a
-              href={messenger.whatsapp(site.mobiles[0], `${ui.whatsappGreeting[lang]} ${room.name[lang]}.`)}
+              href={enquiryLink(lang, "room", room.name[lang])}
               target="_blank"
               rel="noopener"
               className="mt-6 flex items-center gap-2 text-sm text-ink hover:text-bronze-dark"
