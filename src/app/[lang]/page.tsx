@@ -42,7 +42,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
     checkinTime: site.checkIn,
     checkoutTime: site.checkOut,
     petsAllowed: site.petFriendly,
-    priceRange: "€40 – €400",
+    priceRange: "€50 – €400",
     address: {
       "@type": "PostalAddress",
       streetAddress: site.address.street,
@@ -119,7 +119,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         <Gallery
           lang={lang}
           layout="strip"
-          items={[photos.lobby3, photos.ship, photos.lobby5, photos.hall, photos.hall2].map((photo) => ({ photo }))}
+          items={[photos.lobby4, photos.ship, photos.lobby5, photos.hall, photos.hall2].map((photo) => ({ photo }))}
         />
       </section>
 
@@ -290,7 +290,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         </div>
       </section>
 
-      <CtaBand lang={lang} photo={photos.lobby3} />
+      <CtaBand lang={lang} photo={photos.hall4} />
     </>
   );
 }

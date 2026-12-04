@@ -285,10 +285,10 @@ export const pages = {
       {
         title: l("Masaže i tretmani", "Massages & treatments", "Massagen & Anwendungen", "Массаж и процедуры"),
         text: l(
-          "Relaks masaže i tretmani lica i tela, uz prethodnu rezervaciju.",
-          "Relaxing massages and face and body treatments, by prior reservation.",
-          "Entspannungsmassagen sowie Gesichts- und Körperbehandlungen nach Voranmeldung.",
-          "Расслабляющий массаж, процедуры для лица и тела по предварительной записи.",
+          "Relaks masaže, limfna drenaža i tretmani lica i tela, uz prethodnu rezervaciju.",
+          "Relaxing massages, lymphatic drainage and face and body treatments, by prior reservation.",
+          "Entspannungsmassagen, Lymphdrainage sowie Gesichts- und Körperbehandlungen nach Voranmeldung.",
+          "Расслабляющий массаж, лимфодренаж, процедуры для лица и тела по предварительной записи.",
         ),
       },
       {
@@ -310,6 +310,20 @@ export const pages = {
         ),
       },
     ],
+    massageKicker: l("Masaže i tretmani", "Massages & treatments", "Massagen & Anwendungen", "Массаж и процедуры"),
+    massageTitle: l("Vreme posvećeno Vama", "Time devoted to you", "Zeit nur für Sie", "Время, посвящённое Вам"),
+    massageText: l(
+      "U okviru wellness centra nudimo masaže i tretmane koje izvode iskusni terapeuti, u mirnom ambijentu prilagođenom potpunom opuštanju. Termin je moguće rezervisati na recepciji ili putem WhatsApp poruke.",
+      "Within the wellness centre we offer massages and treatments performed by experienced therapists, in a calm setting designed for complete relaxation. Appointments can be booked at reception or by WhatsApp message.",
+      "In unserem Wellnessbereich bieten wir Massagen und Anwendungen erfahrener Therapeuten in einer ruhigen Atmosphäre, die ganz der Entspannung dient. Termine vereinbaren Sie an der Rezeption oder per WhatsApp.",
+      "В велнес-центре мы предлагаем массаж и процедуры, которые выполняют опытные специалисты, в спокойной обстановке для полного расслабления. Записаться можно на ресепшене или через WhatsApp.",
+    ),
+    massageList: {
+      sr: ["Relaks masaža", "Limfna drenaža", "Masaža leđa i vrata", "Tretmani lica", "Tretmani tela"],
+      en: ["Relaxing massage", "Lymphatic drainage", "Back and neck massage", "Facial treatments", "Body treatments"],
+      de: ["Entspannungsmassage", "Lymphdrainage", "Rücken- und Nackenmassage", "Gesichtsbehandlungen", "Körperbehandlungen"],
+      ru: ["Расслабляющий массаж", "Лимфодренаж", "Массаж спины и шеи", "Уход за лицом", "Уход за телом"],
+    },
     gymKicker: l("Teretana", "Gym", "Fitness", "Тренажёрный зал"),
     gymTitle: l(
       "Profesionalni bokserski ring u hotelu",

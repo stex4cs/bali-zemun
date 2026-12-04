@@ -77,7 +77,7 @@ export default async function RoomPage({ params }: PageProps<"/[lang]/rooms/[slu
           </ul>
 
           <div className="mt-14">
-            <Gallery lang={lang} items={room.photos.map((photo) => ({ photo }))} />
+            <Gallery lang={lang} layout="grid" items={room.photos.map((photo) => ({ photo }))} />
           </div>
         </div>
 

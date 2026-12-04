@@ -7,6 +7,8 @@ import { hasLocale } from "@/lib/i18n";
 import { photos } from "@/lib/images";
 import { href } from "@/lib/routes";
 import { pageMetadata } from "@/lib/seo";
+import { messenger, site } from "@/lib/site";
+import { IconWhatsApp } from "@/components/Icons";
 
 const copy = pages.wellness;
 
@@ -33,6 +35,32 @@ export default async function WellnessPage({ params }: PageProps<"/[lang]/wellne
           <FeatureGrid dark lang={lang} items={copy.features} />
         </div>
       </section>
+
+      <SplitFeature
+        lang={lang}
+        photo={photos.massage}
+        photo2={photos.spaEntrance}
+        kicker={copy.massageKicker[lang]}
+        title={copy.massageTitle[lang]}
+        text={copy.massageText[lang]}
+      >
+        <ul className="mt-8 grid grid-cols-1 gap-y-3 text-[0.95rem] text-ink/80 sm:grid-cols-2 sm:gap-x-6">
+          {copy.massageList[lang].map((m) => (
+            <li key={m} className="flex items-center gap-3">
+              <span className="h-px w-5 shrink-0 bg-bronze" aria-hidden />
+              {m}
+            </li>
+          ))}
+        </ul>
+        <a
+          href={messenger.whatsapp(site.mobiles[0], `${ui.whatsappGreeting[lang]} ${copy.massageKicker[lang]}.`)}
+          target="_blank"
+          rel="noopener"
+          className="btn btn-primary mt-10"
+        >
+          <IconWhatsApp width={18} height={18} /> {ui.messageUs[lang]}
+        </a>
+      </SplitFeature>
 
       <SplitFeature
         reverse

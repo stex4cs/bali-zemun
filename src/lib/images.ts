@@ -46,6 +46,7 @@ export const photos = {
   pool3: p("wellness/bazen-3", "Bazen i ležaljke", "Pool and loungers", "Pool und Liegen", "Бассейн и шезлонги"),
   poolLounge: p("wellness/bazen-lounge", "Zona za odmor", "Lounge area", "Ruhezone", "Зона отдыха"),
 
+  massage: p("wellness/masaze", "Masaže i tretmani", "Massages and treatments", "Massagen und Anwendungen", "Массаж и процедуры"),
   spaEntrance: p("wellness/spa-ulaz", "Ulaz u spa centar", "Spa entrance", "Eingang zum Spa", "Вход в спа"),
 
   // Gym

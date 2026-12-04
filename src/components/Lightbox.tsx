@@ -18,7 +18,7 @@ export function Gallery({
 }: {
   items: GalleryItem[];
   lang: Locale;
-  layout?: "masonry" | "strip";
+  layout?: "masonry" | "strip" | "grid";
   filters?: { id: string; label: string }[];
 }) {
   const [active, setActive] = useState<string>("all");
@@ -69,7 +69,30 @@ export function Gallery({
         </div>
       )}
 
-      {layout === "masonry" ? (
+      {layout === "grid" ? (
+        <div className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4">
+          {visible.map((item, i) => (
+            <button
+              key={item.photo.src + i}
+              type="button"
+              onClick={() => show(i)}
+              className={`group relative overflow-hidden bg-stone ${i === 0 ? "col-span-2 row-span-2 aspect-[3/2] md:aspect-auto" : "aspect-[3/2]"}`}
+              aria-label={item.photo.alt[lang]}
+            >
+              <Image
+                src={item.photo.src}
+                alt={item.photo.alt[lang]}
+                fill
+                unoptimized={isRemote(item.photo)}
+                quality={PHOTO_QUALITY}
+                sizes={i === 0 ? "(min-width: 768px) 45vw, 100vw" : "(min-width: 768px) 22vw, 50vw"}
+                className="object-cover transition-transform duration-[1200ms] ease-(--ease-lux) group-hover:scale-105"
+              />
+              <span className="absolute inset-0 bg-black/0 transition-colors duration-500 group-hover:bg-black/15" />
+            </button>
+          ))}
+        </div>
+      ) : layout === "masonry" ? (
         <div className="columns-1 gap-4 sm:columns-2 lg:columns-3 [&>*]:mb-4">
           {visible.map((item, i) => (
             <button

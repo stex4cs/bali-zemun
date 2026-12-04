@@ -24,7 +24,7 @@ PICKS = {
     "wellness/bazen-palma": "016", "wellness/bazen-lounge": "021", "wellness/bazen-2": "012",
     "wellness/bazen-3": "014",
     # (the cave pool, folder 15, belongs to the Caesar Palace suite — exported with the rooms, never as public spa)
-    "wellness/spa-ulaz": "211",
+    "wellness/spa-ulaz": "211", "wellness/masaze": "212",
     # gym
     "teretana/ring": "036", "teretana/ring-odozgo": "043", "teretana/dzak": "040", "teretana/ring-2": "039",
     # dining
