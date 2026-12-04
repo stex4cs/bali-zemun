@@ -15,8 +15,13 @@ export const site = {
   rooms: 37,
   phone: "+381 11 4088 510",
   phoneHref: "tel:+381114088510",
-  // TODO: confirm the real e-mail address with the hotel.
-  email: "info@bali.rs",
+  email: "balicolosseum.hotel@gmail.com",
+  /** Mobile numbers — both reachable on WhatsApp, Viber and Telegram. The first is the main one. */
+  mobiles: [
+    { display: "+381 66 939 6781", digits: "381669396781" },
+    { display: "+381 64 469 1147", digits: "381644691147" },
+  ],
+  petFriendly: true,
   address: {
     // Official street address — kept in Serbian Latin in every language so it matches GPS/taxi apps.
     street: "Ugrinovački put 22. deo, br. 31",
@@ -69,3 +74,13 @@ export function bookingUrl({ checkin, checkout, adults = 2, children = 0, curren
   if (currency) url.searchParams.set("selected_currency", currency);
   return url.toString();
 }
+
+export type Mobile = (typeof site.mobiles)[number];
+
+export const messenger = {
+  whatsapp: (m: Mobile, text?: string) =>
+    `https://wa.me/${m.digits}${text ? `?text=${encodeURIComponent(text)}` : ""}`,
+  viber: (m: Mobile) => `viber://chat?number=%2B${m.digits}`,
+  telegram: (m: Mobile) => `https://t.me/+${m.digits}`,
+  tel: (m: Mobile) => `tel:+${m.digits}`,
+};

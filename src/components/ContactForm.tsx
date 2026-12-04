@@ -2,14 +2,15 @@
 
 import { useId, useState, type FormEvent } from "react";
 import type { Locale } from "@/lib/i18n";
-import { site } from "@/lib/site";
+import { messenger, site } from "@/lib/site";
+import { IconWhatsApp } from "./Icons";
 import { pages, ui } from "@/content/copy";
 
 const copy = pages.contact;
 
 /**
- * Enquiry form without a backend: it composes an e-mail in the visitor's mail app.
- * TODO: switch to a server action + e-mail service (e.g. Resend) when ready.
+ * Enquiry form without a backend. The main button opens WhatsApp (hotel's main
+ * mobile) with the enquiry pre-filled; the secondary button composes an e-mail.
  */
 export function ContactForm({ lang }: { lang: Locale }) {
   const id = useId();
@@ -28,8 +29,14 @@ export function ContactForm({ lang }: { lang: Locale }) {
       [ui.guests[lang], get("guests")],
     ];
     const lines = [...fields.filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`), "", get("message")];
-    const subject = `${copy.topics[topic][lang]} — ${get("name")}`;
-    window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join("\n"))}`;
+    const via = ((e.nativeEvent as SubmitEvent).submitter as HTMLButtonElement | null)?.value;
+    if (via === "email") {
+      const subject = `${copy.topics[topic][lang]} — ${get("name")}`;
+      window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join("\n"))}`;
+      return;
+    }
+    const text = [`${copy.enquiryHeading[lang]} — ${copy.topics[topic][lang]}`, "", ...lines].join("\n");
+    window.open(messenger.whatsapp(site.mobiles[0], text), "_blank", "noopener");
   }
 
   const label = "eyebrow block text-[0.62rem] text-muted";
@@ -60,9 +67,9 @@ export function ContactForm({ lang }: { lang: Locale }) {
       </div>
       <div>
         <label htmlFor={`${id}-email`} className={label}>
-          {copy.email[lang]} *
+          {copy.email[lang]}
         </label>
-        <input id={`${id}-email`} name="email" type="email" required autoComplete="email" className="field" />
+        <input id={`${id}-email`} name="email" type="email" autoComplete="email" className="field" />
       </div>
       <div>
         <label htmlFor={`${id}-phone`} className={label}>
@@ -94,11 +101,16 @@ export function ContactForm({ lang }: { lang: Locale }) {
         </label>
         <textarea id={`${id}-msg`} name="message" required rows={5} className="field resize-y" />
       </div>
-      <div className="flex flex-col gap-4 sm:col-span-2 sm:flex-row sm:items-center">
-        <button type="submit" className="btn btn-primary">
-          {copy.send[lang]}
-        </button>
-        <p className="text-xs text-muted">{copy.formNote[lang]}</p>
+      <div className="sm:col-span-2">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
+          <button type="submit" value="whatsapp" className="btn btn-primary">
+            <IconWhatsApp width={18} height={18} /> {copy.send[lang]}
+          </button>
+          <button type="submit" value="email" className="link-line self-start text-ink sm:self-auto">
+            {copy.sendEmail[lang]}
+          </button>
+        </div>
+        <p className="mt-4 text-xs text-muted">{copy.formNote[lang]}</p>
       </div>
     </form>
   );

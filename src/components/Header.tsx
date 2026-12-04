@@ -6,10 +6,10 @@ import { useEffect, useRef, useState } from "react";
 import { useCurrency } from "@/lib/currency";
 import { localeNames, type Locale } from "@/lib/i18n";
 import { href } from "@/lib/routes";
-import { site } from "@/lib/site";
+import { messenger, site } from "@/lib/site";
 import { nav, ui } from "@/content/copy";
 import { BookingForm } from "./BookingForm";
-import { IconClose, IconMail, IconPhone } from "./Icons";
+import { IconClose, IconMail, IconPhone, IconWhatsApp } from "./Icons";
 import { LanguagePicker } from "./LanguagePicker";
 import { Logo } from "./Logo";
 
@@ -99,9 +99,15 @@ export function Header({ lang }: { lang: Locale }) {
               </svg>
               {lang.toUpperCase()} · {currency}
             </button>
-            <a href={site.phoneHref} className="hidden lg:flex items-center gap-2 eyebrow opacity-80 hover:opacity-100" aria-label={ui.callUs[lang]}>
-              <IconPhone width={16} height={16} />
-              <span className="tracking-[0.12em]">{site.phone}</span>
+            <a
+              href={messenger.whatsapp(site.mobiles[0], ui.whatsappGreeting[lang])}
+              target="_blank"
+              rel="noopener"
+              className="hidden lg:flex items-center gap-2 eyebrow opacity-80 hover:opacity-100"
+              aria-label={`WhatsApp ${site.mobiles[0].display}`}
+            >
+              <IconWhatsApp width={17} height={17} />
+              <span className="tracking-[0.12em]">{site.mobiles[0].display}</span>
             </a>
             <button
               type="button"
@@ -128,11 +134,13 @@ export function Header({ lang }: { lang: Locale }) {
           {ui.bookStay[lang]}
         </button>
         <a
-          href={site.phoneHref}
-          aria-label={ui.callUs[lang]}
+          href={messenger.whatsapp(site.mobiles[0], ui.whatsappGreeting[lang])}
+          target="_blank"
+          rel="noopener"
+          aria-label={ui.messageUs[lang]}
           className="flex w-[4.5rem] items-center justify-center bg-[#3c3c3b] pb-[env(safe-area-inset-bottom)] text-white active:bg-ink"
         >
-          <IconPhone width={22} height={22} />
+          <IconWhatsApp width={24} height={24} />
         </a>
       </div>
 
@@ -175,6 +183,11 @@ export function Header({ lang }: { lang: Locale }) {
             </div>
             <div>
               <p className="eyebrow mb-2 text-bronze">{ui.reception[lang]}</p>
+              {site.mobiles.map((m) => (
+                <a key={m.digits} href={messenger.whatsapp(m, ui.whatsappGreeting[lang])} target="_blank" rel="noopener" className="flex items-center gap-2 text-ivory/80 hover:text-ivory md:justify-end">
+                  <IconWhatsApp width={15} height={15} /> {m.display}
+                </a>
+              ))}
               <a href={site.phoneHref} className="block text-ivory/80 hover:text-ivory">
                 {site.phone}
               </a>
@@ -220,6 +233,11 @@ export function Header({ lang }: { lang: Locale }) {
           </div>
           <div className="mt-auto border-t border-stone pt-6 text-sm">
             <p className="eyebrow mb-3 text-muted">{ui.reception[lang]}</p>
+            {site.mobiles.map((m) => (
+              <a key={m.digits} href={messenger.whatsapp(m, ui.whatsappGreeting[lang])} target="_blank" rel="noopener" className="flex items-center gap-3 py-1 hover:text-bronze-dark">
+                <IconWhatsApp width={18} height={18} /> {m.display}
+              </a>
+            ))}
             <a href={site.phoneHref} className="flex items-center gap-3 py-1 hover:text-bronze-dark">
               <IconPhone width={18} height={18} /> {site.phone}
             </a>

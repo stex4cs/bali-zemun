@@ -2,11 +2,11 @@ import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
 import { htmlLang, type L10n, type Locale } from "@/lib/i18n";
 import type { Photo as PhotoT } from "@/lib/images";
-import { site } from "@/lib/site";
+import { messenger, site, type Mobile } from "@/lib/site";
 import { distances } from "@/content/location";
 import { home, ui } from "@/content/copy";
 import { Photo } from "./Photo";
-import { IconMail, IconPhone, IconPin } from "./Icons";
+import { IconMail, IconPhone, IconPin, IconTelegram, IconViber, IconWhatsApp } from "./Icons";
 
 export function PageHero({
   photo,
@@ -182,10 +182,31 @@ export function MapEmbed({ lang, className = "" }: { lang: Locale; className?: s
   );
 }
 
+/** WhatsApp / Viber / Telegram buttons for one mobile number. */
+export function MessengerLinks({ mobile, lang, light = false }: { mobile: Mobile; lang: Locale; light?: boolean }) {
+  const cls = `flex h-9 w-9 items-center justify-center rounded-full border transition-colors ${
+    light ? "border-ivory/25 text-ivory/80 hover:border-bronze hover:text-bronze" : "border-stone text-ink/70 hover:border-bronze-dark hover:text-bronze-dark"
+  }`;
+  return (
+    <span className="mt-2 flex gap-2">
+      <a href={messenger.whatsapp(mobile, ui.whatsappGreeting[lang])} target="_blank" rel="noopener" aria-label={`WhatsApp ${mobile.display}`} className={cls}>
+        <IconWhatsApp width={18} height={18} />
+      </a>
+      <a href={messenger.viber(mobile)} aria-label={`Viber ${mobile.display}`} className={cls}>
+        <IconViber width={18} height={18} />
+      </a>
+      <a href={messenger.telegram(mobile)} target="_blank" rel="noopener" aria-label={`Telegram ${mobile.display}`} className={cls}>
+        <IconTelegram width={18} height={18} />
+      </a>
+    </span>
+  );
+}
+
 export function ContactLines({ lang, light = false }: { lang: Locale; light?: boolean }) {
   const muted = light ? "text-ivory/70" : "text-ink/70";
+  const label = `block text-[0.68rem] tracking-[0.14em] uppercase ${light ? "text-ivory/45" : "text-muted"}`;
   return (
-    <ul className="space-y-4">
+    <ul className="space-y-5">
       <li className="flex gap-4">
         <IconPin className="mt-0.5 shrink-0 text-bronze" />
         <a href={site.mapsUrl} target="_blank" rel="noopener" className={`${muted} hover:underline`}>
@@ -195,14 +216,31 @@ export function ContactLines({ lang, light = false }: { lang: Locale; light?: bo
         </a>
       </li>
       <li className="flex gap-4">
+        <IconWhatsApp className="mt-0.5 shrink-0 text-bronze" />
+        <div>
+          <span className={label}>{ui.mobile[lang]}</span>
+          {site.mobiles.map((m) => (
+            <div key={m.digits} className="mt-2">
+              <a href={messenger.tel(m)} className={`${muted} hover:underline`}>
+                {m.display}
+              </a>
+              <MessengerLinks mobile={m} lang={lang} light={light} />
+            </div>
+          ))}
+        </div>
+      </li>
+      <li className="flex gap-4">
         <IconPhone className="mt-0.5 shrink-0 text-bronze" />
-        <a href={site.phoneHref} className={`${muted} hover:underline`}>
-          {site.phone}
-        </a>
+        <div>
+          <span className={label}>{ui.landline[lang]}</span>
+          <a href={site.phoneHref} className={`${muted} hover:underline`}>
+            {site.phone}
+          </a>
+        </div>
       </li>
       <li className="flex gap-4">
         <IconMail className="mt-0.5 shrink-0 text-bronze" />
-        <a href={`mailto:${site.email}`} className={`${muted} hover:underline`}>
+        <a href={`mailto:${site.email}`} className={`${muted} break-all hover:underline`}>
           {site.email}
         </a>
       </li>
@@ -220,11 +258,11 @@ export function CtaBand({ lang, photo }: { lang: Locale; photo: PhotoT }) {
         <h2 className="mx-auto mt-5 max-w-3xl text-[2.3rem] sm:text-5xl md:text-[3.4rem]">{home.ctaTitle[lang]}</h2>
         <p className="mx-auto mt-6 max-w-xl text-white/80">{home.ctaText[lang]}</p>
         <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
-          <a href={site.phoneHref} className="btn btn-primary">
-            <IconPhone width={16} height={16} /> {site.phone}
+          <a href={messenger.whatsapp(site.mobiles[0], ui.whatsappGreeting[lang])} target="_blank" rel="noopener" className="btn btn-primary">
+            <IconWhatsApp width={18} height={18} /> {ui.messageUs[lang]}
           </a>
-          <a href={`mailto:${site.email}`} className="btn btn-outline-light">
-            {ui.writeUs[lang]}
+          <a href={messenger.tel(site.mobiles[0])} className="btn btn-outline-light">
+            <IconPhone width={16} height={16} /> {site.mobiles[0].display}
           </a>
         </div>
       </div>
