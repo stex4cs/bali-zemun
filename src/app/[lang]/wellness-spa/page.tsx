@@ -41,8 +41,8 @@ export default async function WellnessPage({ params }: PageProps<"/[lang]/wellne
 
       <SplitFeature
         lang={lang}
-        photo={photos.massage}
-        photo2={photos.spaEntrance}
+        photo={photos.massageCouple}
+        photo2={photos.facial}
         kicker={copy.massageKicker[lang]}
         title={copy.massageTitle[lang]}
         text={copy.massageText[lang]}
@@ -64,6 +64,14 @@ export default async function WellnessPage({ params }: PageProps<"/[lang]/wellne
           <IconWhatsApp width={18} height={18} /> {ui.messageUs[lang]}
         </a>
       </SplitFeature>
+
+      <section className="container-x pb-24 md:pb-32">
+        <Gallery
+          lang={lang}
+          layout="strip"
+          items={[photos.massageOil, photos.goldMask, photos.maderotherapy, photos.treatmentRoom, photos.massageCouple2, photos.pressotherapy, photos.massage].map((photo) => ({ photo }))}
+        />
+      </section>
 
       <SplitFeature
         reverse

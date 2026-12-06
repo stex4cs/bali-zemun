@@ -7,7 +7,7 @@ Images are exported at up to 2800 px (sharp on retina screens at full width),
 sharpened at their final size and saved at high JPEG quality. No EXIF/GPS is written.
 """
 import glob, os, sys
-from PIL import Image, ImageFilter
+from PIL import Image, ImageFilter, ImageOps
 
 MAX_SIDE = 2800
 QUALITY = 88
@@ -85,8 +85,26 @@ def near_duplicate(a, b):
     return float(np.corrcoef(warped[mask].astype(float), B[mask].astype(float))[0, 1]) >= DUP_NCC
 
 
+# Photos taken from folders whose files keep their original names (not NNN_ prefixed).
+EXTRA = {
+    "wellness/tretmani/masaza-za-dvoje": "35_MASAZE_IZNUTRA/1000205309.jpg",
+    "wellness/tretmani/masaza-za-dvoje-2": "35_MASAZE_IZNUTRA/1000205302.jpg",
+    "wellness/tretmani/masaza": "35_MASAZE_IZNUTRA/1000205290.jpg",
+    "wellness/tretmani/zlatna-maska": "35_MASAZE_IZNUTRA/1000205316.jpg",
+    "wellness/tretmani/maderoterapija": "35_MASAZE_IZNUTRA/1000205325.jpg",
+    "wellness/tretmani/tretman-lica": "35_MASAZE_IZNUTRA/1000205328.jpg",
+    "wellness/tretmani/salon": "35_MASAZE_IZNUTRA/1000205293.jpg",
+    "wellness/tretmani/presoterapija": "35_MASAZE_IZNUTRA/1000205303.jpg",
+}
+
+
+def export_extra(src, dst):
+    for name, rel in EXTRA.items():
+        export(os.path.join(src, rel), os.path.join(dst, name + ".jpg"))
+
+
 def export(src_file, out, side=MAX_SIDE):
-    im = Image.open(src_file).convert("RGB")
+    im = ImageOps.exif_transpose(Image.open(src_file)).convert("RGB")
     im.thumbnail((side, side), Image.LANCZOS)
     # sharpen at the final size: fine detail, low threshold so walls/skin stay clean
     im = im.filter(ImageFilter.UnsharpMask(radius=1.1, percent=70, threshold=3))
@@ -103,6 +121,7 @@ if __name__ == "__main__":
         out = os.path.join(dst, name + ".jpg")
         export(f[0], out)
         total += os.path.getsize(out)
+    export_extra(src, dst)
     # rooms: whole folders
     import json, shutil
     shutil.rmtree(os.path.join(dst, "sobe"), ignore_errors=True)

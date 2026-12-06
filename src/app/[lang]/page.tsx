@@ -186,7 +186,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       <SplitFeature
         lang={lang}
         photo={photos.pool}
-        photo2={photos.poolPalm}
+        photo2={photos.massageCouple}
         kicker={pages.wellness.title[lang]}
         title={home.wellnessTitle[lang]}
         text={home.wellnessText[lang]}
@@ -282,7 +282,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
               photos.lobby,
               photos.restaurant,
               getRoom("suite-private-spa")!.photos[0],
-              photos.pool2,
+              photos.massageOil,
               photos.ringAbove,
             ].map((photo) => ({ photo }))}
           />

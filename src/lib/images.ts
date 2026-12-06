@@ -47,6 +47,14 @@ export const photos = {
   poolLounge: p("wellness/bazen-lounge", "Zona za odmor", "Lounge area", "Ruhezone", "Зона отдыха"),
 
   massage: p("wellness/masaze", "Masaže i tretmani", "Massages and treatments", "Massagen und Anwendungen", "Массаж и процедуры"),
+  massageCouple: p("wellness/tretmani/masaza-za-dvoje", "Masaža za dvoje uz sveće", "Couples massage by candlelight", "Paarmassage bei Kerzenlicht", "Массаж для двоих при свечах"),
+  massageCouple2: p("wellness/tretmani/masaza-za-dvoje-2", "Masaža za dvoje", "Couples massage", "Paarmassage", "Массаж для двоих"),
+  massageOil: p("wellness/tretmani/masaza", "Masaža uljem", "Oil massage", "Ölmassage", "Массаж с маслом"),
+  goldMask: p("wellness/tretmani/zlatna-maska", "Tretman lica zlatnom maskom", "Gold-leaf facial", "Gesichtsbehandlung mit Blattgold", "Уход за лицом с золотой маской"),
+  maderotherapy: p("wellness/tretmani/maderoterapija", "Maderoterapija", "Maderotherapy", "Maderotherapie", "Мадеротерапия"),
+  facial: p("wellness/tretmani/tretman-lica", "Tretman lica", "Facial treatment", "Gesichtsbehandlung", "Уход за лицом"),
+  treatmentRoom: p("wellness/tretmani/salon", "Salon za masaže i tretmane", "Massage and treatment room", "Massage- und Behandlungsraum", "Кабинет массажа и процедур"),
+  pressotherapy: p("wellness/tretmani/presoterapija", "Presoterapija", "Pressotherapy", "Pressotherapie", "Прессотерапия"),
   spaEntrance: p("wellness/spa-ulaz", "Ulaz u spa centar", "Spa entrance", "Eingang zum Spa", "Вход в спа"),
 
   // Gym
