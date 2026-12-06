@@ -18,8 +18,12 @@ import { href } from "@/lib/routes";
 import { pageMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
 import { l } from "@/lib/i18n";
+import { enquiryLink } from "@/content/enquiry";
+import { IconWhatsApp } from "@/components/Icons";
 import type { Photo as PhotoT } from "@/lib/images";
 import { photo } from "@/content/room-photos";
+
+const massage = pages.wellness;
 
 /** Royal cards: Kleopatra shows the suite, Caesar Palace its private grotto pool. */
 const royalCover: Record<string, PhotoT> = {
@@ -186,7 +190,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       <SplitFeature
         lang={lang}
         photo={photos.pool}
-        photo2={photos.massageCouple}
+        photo2={photos.poolPalm}
         kicker={pages.wellness.title[lang]}
         title={home.wellnessTitle[lang]}
         text={home.wellnessText[lang]}
@@ -201,6 +205,52 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
           ))}
         </ul>
       </SplitFeature>
+
+      {/* 4b. Massages & treatments */}
+      <section className="overflow-hidden bg-sand py-24 md:py-32">
+        <div className="container-x">
+          <div className="grid gap-10 md:grid-cols-12 md:gap-10">
+            <div className="md:col-span-5">
+              <SectionHeading kicker={massage.massageKicker[lang]} title={massage.massageTitle[lang]} />
+            </div>
+            <div className="md:col-span-6 md:col-start-7" data-reveal>
+              <p className="text-[1.05rem] leading-relaxed text-ink/75">{massage.massageText[lang]}</p>
+              <ul className="mt-8 grid grid-cols-2 gap-x-5 gap-y-3 text-[0.9rem] leading-snug text-ink/80 sm:text-[0.95rem]">
+                {massage.massageList[lang].map((m) => (
+                  <li key={m} className="flex items-baseline gap-3">
+                    <span className="h-px w-4 shrink-0 translate-y-[-0.3em] bg-bronze" aria-hidden />
+                    {m}
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-5">
+                <a href={enquiryLink(lang, "massage")} target="_blank" rel="noopener" className="btn btn-primary">
+                  <IconWhatsApp width={18} height={18} /> {ui.bookTreatment[lang]}
+                </a>
+                <Link href={`${href(lang, "wellness")}#masaze`} className="link-line text-ink">
+                  {ui.discoverMore[lang]}
+                </Link>
+              </div>
+            </div>
+          </div>
+          <div className="mt-16 md:mt-20" data-reveal>
+            <Gallery
+              lang={lang}
+              layout="portrait"
+              items={[
+                photos.massageCouple,
+                photos.facial,
+                photos.massageOil,
+                photos.pressotherapy,
+                photos.goldMask,
+                photos.maderotherapy,
+                photos.massageCouple2,
+                photos.treatmentRoom,
+              ].map((photo) => ({ photo }))}
+            />
+          </div>
+        </div>
+      </section>
 
       {/* Offers */}
       <section className="bg-sand py-24 md:py-32">
@@ -282,7 +332,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
               photos.lobby,
               photos.restaurant,
               getRoom("suite-private-spa")!.photos[0],
-              photos.massageOil,
+              photos.pool2,
               photos.ringAbove,
             ].map((photo) => ({ photo }))}
           />

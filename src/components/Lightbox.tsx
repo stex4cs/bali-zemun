@@ -18,7 +18,7 @@ export function Gallery({
 }: {
   items: GalleryItem[];
   lang: Locale;
-  layout?: "masonry" | "strip" | "grid";
+  layout?: "masonry" | "strip" | "grid" | "portrait";
   filters?: { id: string; label: string }[];
 }) {
   const [active, setActive] = useState<string>("all");
@@ -69,7 +69,32 @@ export function Gallery({
         </div>
       )}
 
-      {layout === "grid" ? (
+      {layout === "portrait" ? (
+        // Tall 9:16 photos side by side (4 on desktop, swipeable row on phones);
+        // every other photo is set lower for a relaxed rhythm.
+        <div className="no-scrollbar -mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 md:mx-0 md:grid md:grid-cols-4 md:gap-5 md:overflow-visible md:px-0 md:pb-16">
+          {visible.slice(0, 4).map((item, i) => (
+            <button
+              key={item.photo.src + i}
+              type="button"
+              onClick={() => show(i)}
+              className={`group relative aspect-[9/16] w-[68%] shrink-0 snap-start overflow-hidden bg-stone sm:w-[40%] md:w-auto ${i % 2 ? "md:translate-y-16" : ""}`}
+              aria-label={item.photo.alt[lang]}
+            >
+              <Image
+                src={item.photo.src}
+                alt={item.photo.alt[lang]}
+                fill
+                unoptimized={isRemote(item.photo)}
+                quality={PHOTO_QUALITY}
+                sizes="(min-width: 768px) 25vw, 70vw"
+                className="object-cover transition-transform duration-[1200ms] ease-(--ease-lux) group-hover:scale-105"
+              />
+              <span className="absolute inset-0 bg-black/0 transition-colors duration-500 group-hover:bg-black/15" />
+            </button>
+          ))}
+        </div>
+      ) : layout === "grid" ? (
         <div className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4">
           {visible.map((item, i) => (
             <button

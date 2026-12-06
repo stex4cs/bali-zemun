@@ -80,8 +80,10 @@ export function SplitFeature({
   cta,
   reverse = false,
   dark = false,
+  id,
   children,
 }: {
+  id?: string;
   photo: PhotoT;
   photo2?: PhotoT;
   lang: Locale;
@@ -94,7 +96,7 @@ export function SplitFeature({
   children?: ReactNode;
 }) {
   return (
-    <section className={dark ? "bg-forest text-ivory" : ""}>
+    <section id={id} className={`scroll-mt-20 ${dark ? "bg-forest text-ivory" : ""}`}>
       <div className="container-x grid items-center gap-12 py-24 md:grid-cols-12 md:gap-10 md:py-32">
         <div className={`relative md:col-span-7 ${reverse ? "md:order-2 md:col-start-6" : ""}`} data-reveal>
           <Photo photo={photo} lang={lang} sizes="(min-width: 768px) 58vw, 100vw" className="aspect-[4/5] sm:aspect-[5/4]" />

@@ -41,6 +41,7 @@ export default async function WellnessPage({ params }: PageProps<"/[lang]/wellne
 
       <SplitFeature
         lang={lang}
+        id="masaze"
         photo={photos.massageCouple}
         photo2={photos.facial}
         kicker={copy.massageKicker[lang]}

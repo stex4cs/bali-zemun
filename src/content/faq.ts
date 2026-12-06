@@ -51,10 +51,24 @@ export const faq: { q: L10n; a: L10n }[] = [
       "Что входит в велнес- и спа-центр?",
     ),
     a: l(
-      "Hotel ima tri unutrašnja bazena, 26 sauna i tri privatna đakuzija, kao i masaže i tretmane (relaks masaža, limfna drenaža, masaža leđa i vrata, tretmani lica i tela). Na raspolaganju je i teretana sa pravim bokserskim ringom.",
-      "The hotel has three indoor pools, 26 saunas and three private jacuzzis, plus massages and treatments (relaxing massage, lymphatic drainage, back and neck massage, facial and body treatments). There is also a gym with a full-size boxing ring.",
-      "Das Hotel verfügt über drei Innenpools, 26 Saunen und drei private Whirlpools sowie Massagen und Behandlungen (Entspannungsmassage, Lymphdrainage, Rücken- und Nackenmassage, Gesichts- und Körperbehandlungen). Außerdem gibt es einen Fitnessraum mit echtem Boxring.",
-      "В отеле три крытых бассейна, 26 саун и три приватных джакузи, а также массаж и процедуры (расслабляющий массаж, лимфодренаж, массаж спины и шеи, уход за лицом и телом). Есть и тренажёрный зал с настоящим боксёрским рингом.",
+      "Hotel ima tri unutrašnja bazena, 26 sauna i tri privatna đakuzija, salon za masaže i tretmane, kao i teretanu sa pravim bokserskim ringom.",
+      "The hotel has three indoor pools, 26 saunas and three private jacuzzis, a massage and treatment salon, and a gym with a full-size boxing ring.",
+      "Das Hotel verfügt über drei Innenpools, 26 Saunen und drei private Whirlpools, einen Salon für Massagen und Behandlungen sowie einen Fitnessraum mit echtem Boxring.",
+      "В отеле три крытых бассейна, 26 саун и три приватных джакузи, салон массажа и процедур, а также тренажёрный зал с настоящим боксёрским рингом.",
+    ),
+  },
+  {
+    q: l(
+      "Koje masaže i tretmane nudite?",
+      "Which massages and treatments do you offer?",
+      "Welche Massagen und Behandlungen bieten Sie an?",
+      "Какие массажи и процедуры вы предлагаете?",
+    ),
+    a: l(
+      "U salonu za masaže i tretmane nudimo relaks masažu, masažu za dvoje, masažu leđa i vrata, limfnu drenažu, presoterapiju, maderoterapiju, tretmane tela i lica, tretman lica zlatnom maskom i lasersku epilaciju. Termin se zakazuje unapred, na recepciji ili porukom na WhatsApp.",
+      "Our massage and treatment salon offers relaxing massage, couples massage, back and neck massage, lymphatic drainage, pressotherapy, maderotherapy, body treatments and facials, a gold-leaf facial and laser hair removal. Appointments are booked in advance at reception or by WhatsApp message.",
+      "In unserem Salon für Massagen und Behandlungen bieten wir Entspannungsmassage, Paarmassage, Rücken- und Nackenmassage, Lymphdrainage, Pressotherapie, Maderotherapie, Körper- und Gesichtsbehandlungen, eine Gesichtsbehandlung mit Blattgold sowie Laser-Haarentfernung. Termine vereinbaren Sie vorab an der Rezeption oder per WhatsApp.",
+      "В салоне массажа и процедур мы предлагаем расслабляющий массаж, массаж для двоих, массаж спины и шеи, лимфодренаж, прессотерапию, мадеротерапию, уход за телом и лицом, уход за лицом с золотой маской и лазерную эпиляцию. Запись — заранее на ресепшене или сообщением в WhatsApp.",
     ),
   },
   {

@@ -84,6 +84,7 @@ export const ui = {
     "Цены указаны в евро за ночь за весь номер.",
   ),
   mobile: l("Mobilni · WhatsApp · Viber · Telegram", "Mobile · WhatsApp · Viber · Telegram", "Mobil · WhatsApp · Viber · Telegram", "Мобильный · WhatsApp · Viber · Telegram"),
+  bookTreatment: l("Zakažite termin", "Book a treatment", "Termin buchen", "Записаться"),
   messageUs: l("Pišite nam na WhatsApp", "Message us on WhatsApp", "Schreiben Sie uns auf WhatsApp", "Напишите нам в WhatsApp"),
   whatsappGreeting: l(
     "Poštovani, zanima me smeštaj u hotelu Bali Colosseum.",
@@ -291,10 +292,10 @@ export const pages = {
       {
         title: l("Masaže i tretmani", "Massages & treatments", "Massagen & Anwendungen", "Массаж и процедуры"),
         text: l(
-          "Relaks masaže, limfna drenaža i tretmani lica i tela, uz prethodnu rezervaciju.",
-          "Relaxing massages, lymphatic drainage and face and body treatments, by prior reservation.",
-          "Entspannungsmassagen, Lymphdrainage sowie Gesichts- und Körperbehandlungen nach Voranmeldung.",
-          "Расслабляющий массаж, лимфодренаж, процедуры для лица и тела по предварительной записи.",
+          "Relaks masaže i masaže za dvoje, limfna drenaža, presoterapija, maderoterapija, tretmani lica (i zlatnom maskom) i laserska epilacija, uz prethodnu rezervaciju.",
+          "Relaxing and couples massages, lymphatic drainage, pressotherapy, maderotherapy, facials (including a gold-leaf facial) and laser hair removal, by prior reservation.",
+          "Entspannungs- und Paarmassagen, Lymphdrainage, Pressotherapie, Maderotherapie, Gesichtsbehandlungen (auch mit Blattgold) und Laser-Haarentfernung nach Voranmeldung.",
+          "Расслабляющий массаж и массаж для двоих, лимфодренаж, прессотерапия, мадеротерапия, уход за лицом (в том числе с золотой маской) и лазерная эпиляция по предварительной записи.",
         ),
       },
       {
@@ -325,10 +326,10 @@ export const pages = {
       "В велнес-центре мы предлагаем массаж и процедуры, которые выполняют опытные специалисты, в спокойной обстановке для полного расслабления. Записаться можно на ресепшене или через WhatsApp.",
     ),
     massageList: {
-      sr: ["Relaks masaža", "Limfna drenaža", "Masaža leđa i vrata", "Tretmani lica", "Tretmani tela"],
-      en: ["Relaxing massage", "Lymphatic drainage", "Back and neck massage", "Facial treatments", "Body treatments"],
-      de: ["Entspannungsmassage", "Lymphdrainage", "Rücken- und Nackenmassage", "Gesichtsbehandlungen", "Körperbehandlungen"],
-      ru: ["Расслабляющий массаж", "Лимфодренаж", "Массаж спины и шеи", "Уход за лицом", "Уход за телом"],
+      sr: ["Relaks masaža", "Masaža za dvoje", "Masaža leđa i vrata", "Limfna drenaža", "Presoterapija", "Maderoterapija", "Tretmani tela", "Tretmani lica", "Tretman lica zlatnom maskom", "Laserska epilacija"],
+      en: ["Relaxing massage", "Couples massage", "Back and neck massage", "Lymphatic drainage", "Pressotherapy", "Maderotherapy", "Body treatments", "Facial treatments", "Gold-leaf facial", "Laser hair removal"],
+      de: ["Entspannungsmassage", "Paarmassage", "Rücken- und Nackenmassage", "Lymphdrainage", "Pressotherapie", "Maderotherapie", "Körperbehandlungen", "Gesichtsbehandlungen", "Gesichtsbehandlung mit Blattgold", "Laser-Haarentfernung"],
+      ru: ["Расслабляющий массаж", "Массаж для двоих", "Массаж спины и шеи", "Лимфодренаж", "Прессотерапия", "Мадеротерапия", "Уход за телом", "Уход за лицом", "Уход за лицом с золотой маской", "Лазерная эпиляция"],
     },
     gymKicker: l("Teretana", "Gym", "Fitness", "Тренажёрный зал"),
     gymTitle: l(
