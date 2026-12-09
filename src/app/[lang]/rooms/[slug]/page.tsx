@@ -98,7 +98,7 @@ export default async function RoomPage({ params }: PageProps<"/[lang]/rooms/[slu
             </div>
             <h3 className="mt-10 text-2xl">{ui.checkAvailability[lang]}</h3>
             <div className="mt-6">
-              <BookingForm lang={lang} variant="stacked" />
+              <BookingForm lang={lang} variant="stacked" room={room.name[lang]} />
             </div>
             <a
               href={enquiryLink(lang, "room", room.name[lang])}

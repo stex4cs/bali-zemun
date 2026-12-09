@@ -121,10 +121,10 @@ export const faq: { q: L10n; a: L10n }[] = [
       "Как забронировать номер?",
     ),
     a: l(
-      `Najbrže je porukom na WhatsApp, Viber ili Telegram na brojeve ${m1} i ${m2}, ili e-poštom na ${site.email}. Raspoloživost možete proveriti i online, preko obrasca za rezervaciju na sajtu.`,
-      `The quickest way is a message on WhatsApp, Viber or Telegram to ${m1} or ${m2}, or an e-mail to ${site.email}. You can also check availability online with the booking form on this website.`,
-      `Am schnellsten per Nachricht über WhatsApp, Viber oder Telegram an ${m1} oder ${m2} oder per E-Mail an ${site.email}. Die Verfügbarkeit können Sie auch online über das Buchungsformular auf dieser Website prüfen.`,
-      `Быстрее всего — написать в WhatsApp, Viber или Telegram на номера ${m1} или ${m2} либо на почту ${site.email}. Наличие можно проверить и онлайн через форму бронирования на сайте.`,
+      `Najbrže je porukom na WhatsApp, Viber ili Telegram na brojeve ${m1} i ${m2}, ili e-poštom na ${site.email}. Možete koristiti i obrazac za rezervaciju na sajtu — on otvara WhatsApp poruku sa već upisanim datumima i brojem gostiju.`,
+      `The quickest way is a message on WhatsApp, Viber or Telegram to ${m1} or ${m2}, or an e-mail to ${site.email}. You can also use the booking form on this website — it opens a WhatsApp message with your dates and number of guests already filled in.`,
+      `Am schnellsten per Nachricht über WhatsApp, Viber oder Telegram an ${m1} oder ${m2} oder per E-Mail an ${site.email}. Sie können auch das Buchungsformular auf dieser Website nutzen — es öffnet eine WhatsApp-Nachricht mit bereits eingetragenen Daten und Gästezahl.`,
+      `Быстрее всего — написать в WhatsApp, Viber или Telegram на номера ${m1} или ${m2} либо на почту ${site.email}. Можно воспользоваться и формой бронирования на сайте — она откроет сообщение в WhatsApp с уже указанными датами и количеством гостей.`,
     ),
   },
   {

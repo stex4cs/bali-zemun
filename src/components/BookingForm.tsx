@@ -2,10 +2,10 @@
 
 import { useId, useState, useSyncExternalStore, type FormEvent } from "react";
 import type { Locale } from "@/lib/i18n";
-import { useCurrency } from "@/lib/currency";
-import { bookingUrl } from "@/lib/site";
 import { ui } from "@/content/copy";
+import { stayLink } from "@/content/enquiry";
 import { DateField } from "./DateField";
+import { IconWhatsApp } from "./Icons";
 
 const iso = (d: Date) =>
   `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
@@ -17,9 +17,10 @@ const addDays = (value: string, days: number) => {
 
 const noop = () => () => {};
 
-type Props = { lang: Locale; variant?: "bar" | "stacked"; onDone?: () => void };
+/** `room`: the room the guest is looking at, named in the WhatsApp message. */
+type Props = { lang: Locale; variant?: "bar" | "stacked"; room?: string; onDone?: () => void };
 
-export function BookingForm({ lang, variant = "bar", onDone }: Props) {
+export function BookingForm({ lang, variant = "bar", room, onDone }: Props) {
   const id = useId();
   // Today's date on the client only (empty during server render).
   const today = useSyncExternalStore(noop, () => iso(new Date()), () => "");
@@ -30,11 +31,10 @@ export function BookingForm({ lang, variant = "bar", onDone }: Props) {
   const checkout = checkoutInput || (checkin ? addDays(checkin, 1) : "");
   const [adults, setAdults] = useState(2);
   const [children, setChildren] = useState(0);
-  const currency = useCurrency();
 
   function submit(e: FormEvent) {
     e.preventDefault();
-    window.open(bookingUrl({ checkin, checkout, adults, children, currency, lang }), "_blank", "noopener");
+    window.open(stayLink(lang, { checkin, checkout, adults, children, room }), "_blank", "noopener");
     onDone?.();
   }
 
@@ -112,7 +112,7 @@ export function BookingForm({ lang, variant = "bar", onDone }: Props) {
         </div>
       </div>
       <button type="submit" className={`btn btn-primary ${bar ? "md:min-w-56" : "w-full"}`}>
-        {ui.checkAvailability[lang]}
+        <IconWhatsApp width={18} height={18} /> {ui.bookWhatsApp[lang]}
       </button>
     </form>
   );

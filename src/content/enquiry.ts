@@ -49,6 +49,29 @@ const templates = {
 
 export type EnquiryKind = keyof typeof templates | "general";
 
+/** A stay request from the booking form: dates and guests, optionally the room. */
+export type StayRequest = { checkin: string; checkout: string; adults: number; children: number; room?: string };
+
+const stayTemplate = {
+  sr: (r: StayRequest, d: (v: string) => string) =>
+    `Poštovani, želim da rezervišem smeštaj u hotelu Bali Colosseum${r.room ? ` — ${r.room}` : ""}. Dolazak: ${d(r.checkin)}, odlazak: ${d(r.checkout)}, odrasli: ${r.adults}${r.children ? `, deca: ${r.children}` : ""}. Molim Vas za potvrdu raspoloživosti i cenu.`,
+  en: (r: StayRequest, d: (v: string) => string) =>
+    `Hello, I would like to book a stay at Bali Colosseum Hotel${r.room ? ` — ${r.room}` : ""}. Arrival: ${d(r.checkin)}, departure: ${d(r.checkout)}, adults: ${r.adults}${r.children ? `, children: ${r.children}` : ""}. Could you please confirm availability and the rate?`,
+  de: (r: StayRequest, d: (v: string) => string) =>
+    `Guten Tag, ich möchte einen Aufenthalt im Bali Colosseum Hotel buchen${r.room ? ` – ${r.room}` : ""}. Anreise: ${d(r.checkin)}, Abreise: ${d(r.checkout)}, Erwachsene: ${r.adults}${r.children ? `, Kinder: ${r.children}` : ""}. Bitte bestätigen Sie mir Verfügbarkeit und Preis.`,
+  ru: (r: StayRequest, d: (v: string) => string) =>
+    `Здравствуйте, хочу забронировать проживание в отеле Bali Colosseum${r.room ? ` — ${r.room}` : ""}. Заезд: ${d(r.checkin)}, выезд: ${d(r.checkout)}, взрослых: ${r.adults}${r.children ? `, детей: ${r.children}` : ""}. Подтвердите, пожалуйста, наличие и стоимость.`,
+} satisfies Record<Locale, (r: StayRequest, d: (v: string) => string) => string>;
+
+/** YYYY-MM-DD → DD.MM.YYYY. */
+const dmy = (v: string) => (v ? v.split("-").reverse().join(".") : "—");
+
+/**
+ * Every reservation goes through WhatsApp (no third-party booking sites):
+ * the booking form opens a chat with the main mobile, dates and guests filled in.
+ */
+export const stayLink = (lang: Locale, r: StayRequest) => messenger.whatsapp(site.mobiles[0], stayTemplate[lang](r, dmy));
+
 export function enquiryText(lang: Locale, kind: EnquiryKind = "general", name?: string): string {
   if (kind === "general") return ui.whatsappGreeting[lang];
   return templates[kind][lang].replace("{name}", name ?? "");

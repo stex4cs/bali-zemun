@@ -59,7 +59,7 @@ function body() {
     "",
     `- Fastest: WhatsApp message to ${site.mobiles[0].display} — https://wa.me/${site.mobiles[0].digits}`,
     `- Also Viber/Telegram/phone: ${site.mobiles.map((m) => m.display).join(" or ")}; e-mail ${site.email}`,
-    `- Online availability: booking form on ${site.url} (Booking.com)`,
+    `- Booking form on ${site.url}: opens a pre-filled WhatsApp message with dates and guests. All reservations are made directly with the hotel (WhatsApp, phone, e-mail), not through booking platforms.`,
     "",
     "## Rooms & suites (nightly rates in EUR)",
     "",

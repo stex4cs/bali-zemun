@@ -13,7 +13,6 @@ import { getRoom } from "@/content/rooms";
 const hero = photo("03", "057", getRoom("presidential-suite")!.name);
 import { pageMetadata } from "@/lib/seo";
 import { breadcrumbSchema, jsonLd } from "@/lib/schema";
-import { bookingUrl } from "@/lib/site";
 
 const copy = pages.offers;
 
@@ -54,9 +53,6 @@ export default async function OffersPage({ params }: PageProps<"/[lang]/offers">
               <div className="mt-10 flex flex-wrap gap-4">
                 <a href={enquiryLink(lang, "offer", o.title[lang])} target="_blank" rel="noopener" className="btn btn-primary">
                   <IconWhatsApp width={18} height={18} /> {ui.enquire[lang]}
-                </a>
-                <a href={bookingUrl({ lang })} target="_blank" rel="noopener" className="btn btn-outline">
-                  {ui.checkAvailability[lang]}
                 </a>
               </div>
             </div>
